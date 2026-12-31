@@ -7,7 +7,7 @@
 <meta name="description" content="{% block descricao %}{{ site.resumo }}{% endblock %}">
 <meta property="og:title" content="{{ self.titulo() }} | {{ site.nome }}">
 <meta property="og:description" content="{{ self.descricao() }}">
-{% if site.endereco %}<meta property="og:image" content="{{ site.endereco }}estatico/img/bage-aerea.jpg">{% endif %}
+{% if site.endereco %}<meta property="og:image" content="{{ site.endereco }}estatico/img/compartilhar.jpg">{% endif %}
 {% if site.endereco and pagina != '404.html' %}
 <link rel="canonical" href="{{ site.endereco }}{{ '' if pagina == 'index.html' else pagina }}">
 <meta property="og:url" content="{{ site.endereco }}{{ '' if pagina == 'index.html' else pagina }}">

@@ -130,7 +130,7 @@ def gerar():
     (SAIDA / ".nojekyll").write_text("")
     gravar_dados(ind)
     for largura in (900, 1600):
-        reduzir("bage-aerea.jpg", f"abertura-{largura}.webp", largura, 68)
+        reduzir("abertura.png", f"abertura-{largura}.webp", largura, 68)
     for p in projetos:
         if p.get("imagem"):
             p["miniatura"] = "mini-" + Path(p["imagem"]).stem + ".webp"
