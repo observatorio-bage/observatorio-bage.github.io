@@ -1,0 +1,18 @@
+{% macro capa(titulo, texto, icone_svg='', cor='') %}
+<section class="capa"{% if cor %} style="--cor:{{ cor }}"{% endif %}><div class="caixa">{% if icone_svg %}<span class="capa-icone">{{ icone_svg }}</span>{% endif %}<h1>{{ titulo }}</h1><p>{{ texto }}</p></div></section>
+{% endmacro %}
+{% macro cartao_eixo(e, raiz, icone) %}
+<a class="eixo" href="{{ raiz }}eixos/{{ e.id }}.html" style="--cor:{{ e.cor }}">{{ icone(e.icone) }}<h3>{{ e.n }}. {{ e.nome }}</h3><p>{{ e.curto }}</p><span class="mais">Ver eixo {{ icone('arrow-right') }}</span></a>
+{% endmacro %}
+{% macro cartao_projeto(p, raiz, icone) %}
+<a class="projeto" href="{{ raiz }}projetos/{{ p.id }}.html" data-eixo="{{ p.eixo }} {{ p.get('outros_eixos', [])|join(' ') }}" style="--cor:{{ p.e.cor }}">
+{% if p.get('imagem') %}<img src="{{ raiz }}estatico/img/{{ p.imagem }}" alt="" loading="lazy">{% else %}<span class="projeto-icone">{{ icone(p.icone) }}</span>{% endif %}
+<div><h3>{{ p.nome }}</h3><p>{{ p.resumo }}</p><span class="situacao">{{ p.tipo }} · {{ p.situacao }}</span></div></a>
+{% endmacro %}
+{% macro publicacao(b, raiz, ano=True) %}
+<li class="pub" data-tipo="{{ b.tipo }}"><span class="pub-tipo">{{ b.tipo }}{% if ano %} · {{ b.ano }}{% endif %}</span><h3>{% if b.get('url') %}<a href="{{ b.url }}">{{ b.titulo }}</a>{% else %}{{ b.titulo }}{% endif %}</h3><p>{{ b.autores }}</p><p>{{ b.onde }}</p></li>
+{% endmacro %}
+{% macro barras(itens, unidade='', casas=0, cores=none) %}
+{% set maior = itens.values()|max %}
+<table class="barras">{% for k, v in itens.items() %}<tr><th scope="row">{{ k }}</th><td><span class="barra" style="width:{{ (v / maior * 100)|round(1) }}%{% if cores %};background:{{ cores[loop.index0] }}{% endif %}"></span></td><td class="valor">{{ v|num(casas) }}{{ unidade }}</td></tr>{% endfor %}</table>
+{% endmacro %}

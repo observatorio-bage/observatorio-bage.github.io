@@ -1,0 +1,185 @@
+- id: geovias
+  nome: GeoVias Bagé-RS
+  subtitulo: Vias e pavimentação urbana
+  eixo: infraestrutura
+  tipo: Sistema
+  situacao: No ar
+  destaque: true
+  imagem: geovias.jpg
+  legenda: Vias de Bagé por tipo de pavimento. Dados do GeoVias, com base no OpenStreetMap.
+  resumo: Base de dados, mapas e gráficos sobre a extensão e o pavimento das vias da cidade.
+  descricao:
+    - O GeoVias Bagé-RS é um sistema de informações sobre as vias e a pavimentação urbana de Bagé. Ele integra dados do OpenStreetMap, bases da Prefeitura, levantamentos de campo e imagens de satélite.
+    - Foi desenvolvido na Unipampa, com apoio do edital PROFEXT, e pode ser usado em pesquisas, relatórios técnicos e decisões de planejamento.
+  objetivos:
+    - Reunir e padronizar dados viários de diferentes fontes
+    - Atualizar a extensão e o tipo de pavimento das vias urbanas
+    - Oferecer mapas, gráficos e tabelas a gestores, pesquisadores, estudantes e cidadãos
+    - Apoiar o planejamento urbano e a manutenção viária
+  resultados:
+    - 526,4 km de vias mapeadas na área urbana
+    - 63,1% da extensão (332,3 km) não tem pavimento
+    - Entre as vias pavimentadas, 115,9 km são de asfalto, 57,9 km de paralelepípedo e 20,3 km de bloco intertravado
+    - Mais de 80% dos logradouros têm menos de 500 m
+  equipe: [Alexandro Gularte Schäfer, Camila Oliveira de Leon, Vitória Hobuss Ribeiro]
+  links:
+    - {rotulo: Abrir o GeoVias, url: "https://alexandrogschafer.github.io/GeoViasOS/"}
+    - {rotulo: Código no GitHub, url: "https://github.com/Alexandrogschafer/GeoViasOS"}
+- id: pluviah
+  nome: PLUVIAH
+  subtitulo: Plataforma de Análise Pluviométrica e Hidráulica
+  eixo: recursos-hidricos
+  tipo: Software
+  situacao: No ar
+  destaque: true
+  imagem: pluviah.jpg
+  legenda: Página inicial do PLUVIAH.
+  resumo: Software livre que vai da série de chuva ao dimensionamento de condutos, canais e reservatórios.
+  descricao:
+    - O PLUVIAH é um software livre para estudar e praticar hidrologia e drenagem urbana. Cada etapa traz a explicação e a memória de cálculo.
+    - O programa inclui a série horária de chuva da estação do INMET em Bagé (A827), de 2007 a 2025. Ele calcula seções pontuais e serve ao ensino e a análises preliminares; não dimensiona uma rede completa de drenagem.
+  objetivos:
+    - Apoiar disciplinas de hidrologia e hidráulica
+    - Gerar curvas IDF e equações de chuvas intensas a partir de séries reais
+    - Calcular vazões de projeto e verificar condutos, canais, sarjetas e reservatórios de detenção
+    - Padronizar cálculos e relatórios técnicos
+  resultados:
+    - "Registro de programa de computador no INPI: BR512026004361-1"
+    - Versão 1.0 arquivada no Zenodo, com DOI
+    - Uso direto no navegador, sem instalação
+  equipe: [Alexandro Gularte Schäfer, Heduardo Witkoski Barcelos da Rocha]
+  links:
+    - {rotulo: Abrir o PLUVIAH, url: "https://pluviah.streamlit.app"}
+    - {rotulo: Código no GitHub, url: "https://github.com/Alexandrogschafer/PLUVIAH"}
+    - {rotulo: DOI no Zenodo, url: "https://doi.org/10.5281/zenodo.21195629"}
+- id: sisgar
+  nome: SISGAR
+  subtitulo: Sistema de Gestão de Água em Reservatórios
+  eixo: recursos-hidricos
+  tipo: Software
+  situacao: Em desenvolvimento
+  destaque: true
+  imagem: sisgar-logo.jpg
+  legenda: Marca do SISGAR.
+  resumo: Estima área, cota e volume de reservatórios e simula cenários de consumo e depleção.
+  descricao:
+    - O SISGAR é uma plataforma aberta para análise, simulação e gestão de reservatórios. Ela combina imagens de satélite, curvas cota-volume e leituras de réguas.
+  objetivos:
+    - Estimar área, cota e volume do espelho d'água
+    - Detectar áreas alagadas em imagens de satélite
+    - Simular cenários de consumo, evaporação e depleção
+  resultados:
+    - Versão 0.1.0, de setembro de 2025, com código aberto
+  equipe: [Alexandro Gularte Schäfer]
+  links:
+    - {rotulo: Código no GitHub, url: "https://github.com/Alexandrogschafer/SISGAR"}
+- id: arvorezinha
+  nome: Bacia da Arvorezinha e mananciais
+  subtitulo: Fontes de abastecimento de água de Bagé
+  eixo: recursos-hidricos
+  outros_eixos: [meio-ambiente]
+  tipo: Pesquisa
+  situacao: Em andamento
+  destaque: true
+  icone: waves
+  resumo: Estudos das bacias que abastecem Bagé, como relevo, drenagem e uso da terra.
+  descricao:
+    - A pesquisa estuda as bacias de contribuição dos mananciais de abastecimento de Bagé, com destaque para a Barragem da Arvorezinha e a do Piraí.
+    - O trabalho delimita as bacias, caracteriza o relevo e a drenagem e acompanha as mudanças de uso e cobertura da terra, para apoiar a conservação da água.
+  objetivos:
+    - Delimitar as bacias de contribuição e a rede de drenagem
+    - Caracterizar a morfometria das bacias
+    - Mapear a dinâmica de uso e cobertura da terra
+    - Acompanhar a superfície de água das barragens
+  resultados:
+    - Dois trabalhos apresentados no XXI Simpósio Brasileiro de Sensoriamento Remoto, em 2025
+  equipe: [Alexandro Gularte Schäfer]
+  links:
+    - {rotulo: Repositório da pesquisa, url: "https://github.com/Alexandrogschafer/Bage_WaterSources_Research"}
+- id: hydrosafe
+  nome: HydroSafe
+  subtitulo: Inteligência para segurança hídrica
+  eixo: recursos-hidricos
+  tipo: Protótipo
+  situacao: Em desenvolvimento
+  imagem: hydrosafe.jpg
+  legenda: Protótipo do painel do HydroSafe.
+  resumo: Protótipo para acompanhar barragens, prever risco de escassez e informar a população.
+  descricao:
+    - O HydroSafe é uma plataforma em fase de testes, com Bagé como aplicação piloto. O município tem histórico de escassez de água e racionamento.
+    - A proposta combina o nível das barragens, o balanço hídrico e a previsão de chuva para apoiar gestores e avisar a população.
+  objetivos:
+    - Monitorar o nível dos reservatórios
+    - Analisar séries climáticas e eventos extremos
+    - Detectar o espelho d'água das barragens em imagens de satélite
+    - Gerar alertas para gestores e população
+  equipe: [Alexandro Gularte Schäfer, Camila Oliveira de Leon, Heduardo Witkoski Barcelos da Rocha, Pedro Gabriel Mota Pereira]
+  links:
+    - {rotulo: Código no GitHub, url: "https://github.com/Alexandrogschafer/hydrosafe"}
+- id: edificacoes-app
+  nome: Edificações em APP
+  subtitulo: Bacia do Arroio Tábua
+  eixo: meio-ambiente
+  tipo: Pesquisa
+  situacao: Resultados publicados
+  icone: leaf
+  resumo: Mapeamento de construções em Áreas de Preservação Permanente na bacia do Arroio Tábua.
+  descricao:
+    - O estudo mapeou edificações situadas em Áreas de Preservação Permanente (APPs) na bacia hidrográfica do Arroio Tábua, em Bagé.
+  resultados:
+    - Trabalho apresentado no Contecc 2025, em Vitória (ES)
+  equipe: [Camila Oliveira de Leon, Alexandro Gularte Schäfer]
+- id: portal-sig
+  nome: Portal SIG Municipal
+  subtitulo: Infraestrutura de dados espaciais de Bagé
+  eixo: governanca-dados
+  tipo: Sistema
+  situacao: Em desenvolvimento
+  destaque: true
+  icone: layers
+  resumo: Organização das bases cartográficas e das camadas temáticas do município.
+  descricao:
+    - O Portal SIG Municipal é a frente do Observatório de Bagé que estrutura a infraestrutura geoespacial do município, com bases cartográficas e camadas temáticas organizadas e documentadas.
+    - As primeiras camadas já podem ser vistas e baixadas neste site.
+  objetivos:
+    - Organizar e documentar os dados geoespaciais do município
+    - Oferecer mapas interativos ao público
+    - Publicar cada camada com fonte e licença
+  equipe: [Alexandro Gularte Schäfer]
+  links:
+    - {rotulo: Ver o mapa, url: "mapas.html"}
+    - {rotulo: Baixar os dados, url: "dados-e-sistemas.html"}
+- id: smartcity
+  nome: SmartCity Bagé
+  subtitulo: Gestão urbana orientada por dados
+  eixo: governanca-dados
+  tipo: Pesquisa
+  situacao: Integrado ao Observatório
+  icone: building-2
+  resumo: Projeto que propôs um SIG para a infraestrutura urbana e que antecede este observatório.
+  descricao:
+    - O SmartCity Bagé propõe uma base geoespacial integrada para compreender e monitorar a dinâmica urbana, com software livre e foco em infraestrutura.
+  objetivos:
+    - Levantar e sistematizar dados sobre a infraestrutura urbana
+    - Construir uma plataforma SIG com software livre
+    - Integrar dados espaciais e indicadores sociais, econômicos e ambientais
+    - Capacitar usuários e definir rotinas de atualização dos dados
+  equipe: [Alexandro Gularte Schäfer]
+  links:
+    - {rotulo: Repositório, url: "https://github.com/Alexandrogschafer/smartcity-bage"}
+- id: neab
+  nome: Site do NEAB
+  subtitulo: Núcleo dos Engenheiros e Arquitetos de Bagé
+  eixo: educacao-inovacao
+  tipo: Produto técnico
+  situacao: No ar
+  icone: landmark
+  resumo: Site institucional da entidade que reúne engenheiros e arquitetos da região de Bagé.
+  descricao:
+    - O site apresenta o núcleo, a diretoria, a agenda de atividades, os documentos e as notícias da entidade.
+  resultados:
+    - Site publicado em novembro de 2026, com DOI no Zenodo
+  equipe: [Alexandro Gularte Schäfer, Jerônimo Bazerque Pereira, Cecília Nunes Vieira Lacerda da Luz, Márcio Marun Gomes]
+  links:
+    - {rotulo: Abrir o site, url: "https://neab-bage.github.io/"}
+    - {rotulo: DOI no Zenodo, url: "https://doi.org/10.5281/zenodo.24011478"}

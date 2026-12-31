@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% import 'pecas.html' as x %}
+{% block titulo %}Sobre{% endblock %}
+{% block conteudo %}{{ x.capa('Sobre o ' ~ site.nome, 'Pesquisa, ensino e extensão com dados sobre o território de Bagé.') }}
+<section class="bloco"><div class="caixa texto">
+<h2>O que é</h2>
+<p>O {{ site.nome }} – Geointeligência e Sustentabilidade é uma iniciativa de pesquisa, desenvolvimento e inovação que reúne projetos voltados à produção de conhecimento, ao desenvolvimento de soluções tecnológicas e à geração de informações estratégicas para apoiar o planejamento e a gestão sustentável do município de Bagé.</p>
+<p>Com base em geotecnologias, ciência de dados, sistemas de informações geográficas e ferramentas computacionais, o {{ site.nome }} busca integrar dados, território e inovação para enfrentar desafios urbanos, ambientais, rurais e sociais.</p>
+<h2>O que o observatório oferece</h2>
+<ul><li>Projetos, pesquisas e sistemas desenvolvidos no âmbito do {{ site.nome }}</li><li>Mapas, indicadores e dados abertos sobre o município</li><li>Publicações científicas, técnicas e materiais educativos</li><li>Um canal entre a universidade, o poder público e a sociedade</li></ul>
+<h2>A quem se destina</h2>
+<p>À gestão pública municipal, a estudantes, professores e pesquisadores, a profissionais e empresas, a organizações da sociedade civil e a qualquer pessoa interessada em Bagé.</p>
+</div></section>
+<section class="bloco claro"><div class="caixa"><h2>História</h2><ol class="historia">{% for h in site.historia %}<li><b>{{ h.quando }}</b><div><h3>{{ h.titulo }}</h3><p>{{ h.texto }}</p></div></li>{% endfor %}</ol></div></section>
+<section class="bloco"><div class="caixa"><h2>Instituições</h2><div class="lista-2">{% for i in site.instituicoes %}<div><h3>{% if i.get('link') %}<a href="{{ i.link }}">{{ i.nome }}</a>{% else %}{{ i.nome }}{% endif %}</h3><p>{{ i.papel }}</p></div>{% endfor %}</div></div></section>
+{% endblock %}

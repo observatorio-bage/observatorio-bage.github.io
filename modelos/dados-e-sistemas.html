@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% import 'pecas.html' as x %}
+{% block titulo %}Dados e sistemas{% endblock %}
+{% block conteudo %}{{ x.capa('Dados e sistemas', 'Use os sistemas do ' ~ site.nome ~ ' e baixe os dados sobre o município.') }}
+<section class="bloco"><div class="caixa"><h2>Sistemas</h2><div class="projetos cinco">{% for p in projetos if p.tipo in ['Sistema','Software','Protótipo'] %}{{ x.cartao_projeto(p, raiz, icone) }}{% endfor %}</div></div></section>
+<section class="bloco claro"><div class="caixa"><h2>Dados para baixar</h2><ul class="arquivos">{% for c in camadas %}<li><div><h3>{{ c.nome }}</h3><p>{{ c.fonte }}</p><p>Licença: {{ c.licenca }}</p></div><a class="botao vazado" href="estatico/dados/{{ c.arquivo }}" download>{{ icone('download') }} {{ c.formato }}</a></li>{% endfor %}</ul><p class="nota">Ao usar os dados, cite a fonte indicada em cada item.</p></div></section>
+{% endblock %}

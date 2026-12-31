@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% import 'pecas.html' as x %}
+{% block titulo %}Mapas{% endblock %}
+{% block cabeca %}<link rel="stylesheet" href="estatico/leaflet/leaflet.css">{% endblock %}
+{% block conteudo %}{{ x.capa('Mapas', 'Consulte as vias e os limites de Bagé. Clique em uma via ou distrito para ver os dados.') }}
+<section class="bloco"><div class="caixa mapa-grade"><div class="mapa-lado"><fieldset><legend>Camadas</legend>
+<label><input type="checkbox" data-camada="vias" checked> Vias por pavimento</label><label><input type="checkbox" data-camada="distritos" checked> Distritos (2022)</label><label><input type="checkbox" data-camada="limite" checked> Limite municipal (2025)</label></fieldset>
+<div class="legenda"><h2>Pavimento</h2><p><i style="background:#00907f"></i>Asfalto</p><p><i style="background:#6d3fb0"></i>Paralelepípedo</p><p><i style="background:#e8671b"></i>Bloco intertravado</p><p><i style="background:#8d7a62"></i>Sem pavimento</p></div>
+<div class="botoes coluna"><button class="botao" type="button" data-ver="cidade">Ver a cidade</button><button class="botao vazado" type="button" data-ver="municipio">Ver o município</button></div></div>
+<div id="mapa" role="application" aria-label="Mapa interativo de Bagé"></div></div>
+<div class="caixa"><p class="nota">Fontes: vias do GeoVias Bagé-RS, com dados © colaboradores do OpenStreetMap (ODbL); distritos e limite do IBGE. As camadas estão disponíveis para baixar em <a href="dados-e-sistemas.html">Dados e sistemas</a>.</p></div></section>
+<section class="bloco claro"><div class="caixa"><h2>Mapas do GeoVias</h2><p>O sistema traz mais cinco mapas, com busca por rua e indicadores por bairro.</p><ul class="simples links">
+{% for n, t in [(1,'Rede viária'),(2,'Vias por tipo de pavimento'),(3,'Pavimentação de cada via'),(4,'Indicadores por bairro'),(5,'Pavimento por bairro')] %}<li><a href="https://alexandrogschafer.github.io/GeoViasOS/mapas/mapa{{ n }}/">{{ t }} {{ icone('external-link') }}</a></li>{% endfor %}</ul></div></section>{% endblock %}
+{% block scripts %}<script src="estatico/leaflet/leaflet.js" defer></script><script src="estatico/dados/camadas.js" defer></script><script src="estatico/js/mapa.js" defer></script>{% endblock %}

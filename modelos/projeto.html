@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% import 'pecas.html' as x %}
+{% block titulo %}{{ p.nome }}{% endblock %}{% block descricao %}{{ p.resumo }}{% endblock %}
+{% block conteudo %}{{ x.capa(p.nome, p.subtitulo, '', p.e.cor) }}
+<section class="bloco"><div class="caixa duas"><div class="texto">
+{% for d in p.descricao %}<p>{{ d }}</p>{% endfor %}
+{% if p.get('imagem') %}<figure><img src="{{ raiz }}estatico/img/{{ p.imagem }}" alt="{{ p.legenda }}"><figcaption>{{ p.legenda }}</figcaption></figure>{% endif %}
+{% if p.get('objetivos') %}<h2>Objetivos</h2><ul>{% for o in p.objetivos %}<li>{{ o }}</li>{% endfor %}</ul>{% endif %}
+{% if p.get('resultados') %}<h2>Resultados</h2><ul>{% for r in p.resultados %}<li>{{ r }}</li>{% endfor %}</ul>{% endif %}
+{% if p.id == 'geovias' %}<p><a href="{{ raiz }}mapas.html">Ver as vias no mapa</a></p>{% endif %}
+</div><aside>
+{% if p.get('links') %}<div class="botoes coluna">{% for l in p.links %}<a class="botao{% if not loop.first %} vazado{% endif %}" href="{{ l.url if l.externo else raiz ~ l.url }}">{{ l.rotulo }}{% if l.externo %} {{ icone('external-link') }}{% endif %}</a>{% endfor %}</div>{% endif %}
+<dl><dt>Situação</dt><dd>{{ p.situacao }}</dd><dt>Tipo</dt><dd>{{ p.tipo }}</dd><dt>Eixo</dt><dd><a href="{{ raiz }}eixos/{{ p.eixo }}.html">{{ p.e.nome }}</a></dd><dt>Equipe</dt><dd>{{ p.equipe|join('; ') }}</dd></dl></aside></div></section>
+{% if p.pubs %}<section class="bloco claro"><div class="caixa"><h2>Publicações</h2><ul class="pubs">{% for b in p.pubs %}{{ x.publicacao(b, raiz) }}{% endfor %}</ul></div></section>{% endif %}
+{% endblock %}

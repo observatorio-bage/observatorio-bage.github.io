@@ -1,0 +1,70 @@
+- id: infraestrutura
+  n: 1
+  nome: Infraestrutura e Mobilidade Urbana
+  icone: route
+  cor: "#14804a"
+  curto: Vias, pavimentação, calçadas, acessibilidade e equipamentos públicos.
+  apresentacao: A infraestrutura urbana e os sistemas de mobilidade são fundamentais para a qualidade de vida e para o desenvolvimento sustentável das cidades. Informações territoriais qualificadas permitem compreender a distribuição dos equipamentos urbanos, as condições da malha viária e os padrões de deslocamento da população.
+  objetivo: Produzir informações, indicadores e ferramentas para caracterizar, monitorar e planejar a infraestrutura urbana e a mobilidade em Bagé.
+  temas: [Sistema viário, Pavimentação, Calçadas, Acessibilidade, Mobilidade urbana, Equipamentos públicos]
+  frentes: [Inventário viário municipal, Mapeamento de equipamentos públicos]
+- id: recursos-hidricos
+  n: 2
+  nome: Recursos Hídricos e Drenagem
+  icone: droplets
+  cor: "#5b3fb0"
+  curto: Mananciais, reservatórios, chuva, drenagem urbana e áreas inundáveis.
+  apresentacao: A gestão dos recursos hídricos é essencial para garantir a segurança hídrica, reduzir riscos de eventos extremos e apoiar o desenvolvimento urbano e rural. As geotecnologias ajudam a compreender as bacias hidrográficas, a acompanhar reservatórios e a planejar a infraestrutura de drenagem.
+  objetivo: Produzir informações, indicadores e ferramentas para a gestão dos recursos hídricos, a drenagem urbana e o monitoramento ambiental de Bagé.
+  temas: [Rede de drenagem, Áreas inundáveis, Bacia da Arvorezinha, Reservatórios, Chuvas intensas]
+  frentes: [Mapeamento de áreas inundáveis]
+- id: meio-ambiente
+  n: 3
+  nome: Meio Ambiente e Sustentabilidade
+  icone: leaf
+  cor: "#4d7c0f"
+  curto: Uso e cobertura da terra, APPs, áreas verdes e monitoramento ambiental.
+  apresentacao: Este eixo reúne estudos sobre monitoramento ambiental, conservação dos recursos naturais e transformações da paisagem do município.
+  objetivo: Monitorar, analisar e produzir informações sobre aspectos ambientais de Bagé.
+  temas: [Uso e cobertura da terra, Áreas de Preservação Permanente (APPs), Edificações em APP, Arborização urbana, Áreas verdes, Monitoramento ambiental]
+  frentes: [Mapeamento de uso e cobertura da terra, Monitoramento ambiental municipal]
+- id: planejamento-territorial
+  n: 4
+  nome: Planejamento Territorial e Desenvolvimento Urbano
+  icone: map-pinned
+  cor: "#c2570c"
+  curto: Zoneamento, cadastro territorial, expansão e vazios urbanos.
+  apresentacao: O planejamento territorial depende da integração de informações espaciais que permitam compreender a organização do espaço urbano e orientar políticas públicas para o crescimento sustentável da cidade.
+  objetivo: Produzir informações territoriais para subsidiar o planejamento urbano e o desenvolvimento sustentável de Bagé.
+  temas: [Zoneamento, Cadastro territorial, Expansão urbana, Vazios urbanos, Regularização fundiária, Indicadores territoriais]
+  frentes: [Atlas territorial de Bagé, Cadastro territorial municipal, Monitoramento da expansão urbana]
+- id: desenvolvimento-rural
+  n: 5
+  nome: Desenvolvimento Rural e Periurbano
+  icone: tractor
+  cor: "#a16207"
+  curto: Estradas vicinais, uso da terra rural e integração urbano-rural.
+  apresentacao: O território de Bagé compreende áreas urbanas, rurais e zonas de transição, que exigem abordagens integradas e atentas às suas especificidades.
+  objetivo: Apoiar o planejamento do espaço rural e fortalecer a integração entre áreas urbanas e rurais.
+  temas: [Estradas vicinais, Uso da terra rural, Produção agropecuária, Integração urbano-rural]
+  frentes: [Infraestrutura rural, Uso da terra rural, Diagnóstico territorial rural]
+- id: governanca-dados
+  n: 6
+  nome: Governança Territorial e Dados Abertos
+  icone: chart-column-increasing
+  cor: "#b5176f"
+  curto: Portal SIG, infraestrutura de dados espaciais, painéis e indicadores.
+  apresentacao: Dados organizados e acessíveis são fundamentais para a transparência, a inovação e a gestão pública baseada em evidências.
+  objetivo: Promover a integração, a organização e a disponibilização de dados territoriais e indicadores municipais.
+  temas: [Portal SIG, Infraestrutura de dados espaciais, Painéis, Dados abertos, Indicadores municipais]
+  frentes: [Infraestrutura de dados espaciais]
+- id: educacao-inovacao
+  n: 7
+  nome: Educação, Inovação e Participação Social
+  icone: users
+  cor: "#c81e1e"
+  curto: Formação de estudantes, capacitação, oficinas e extensão universitária.
+  apresentacao: A produção de conhecimento e a participação da sociedade são fundamentais para a construção de cidades mais sustentáveis e inteligentes.
+  objetivo: Promover a formação de recursos humanos, a inovação tecnológica e a participação social.
+  temas: [Formação de alunos, Capacitação de servidores, Oficinas, Ciência cidadã, Extensão universitária]
+  frentes: [Formação de bolsistas, Capacitações técnicas, Oficinas de geotecnologias]

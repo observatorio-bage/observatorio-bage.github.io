@@ -1,0 +1,43 @@
+# Deixe vazio: o endereço vem do repositório onde o site é publicado. Preencha só se houver domínio próprio.
+endereco: ""
+nome: Observatório de Bagé
+lema: Geointeligência e Sustentabilidade
+chamada: Dados, território e inovação para apoiar o desenvolvimento sustentável de Bagé.
+resumo: >-
+  O Observatório de Bagé é um programa de pesquisa, ensino e extensão da Unipampa que reúne dados,
+  mapas, sistemas e publicações sobre o município de Bagé (RS).
+contato:
+  email: alexandro.schafer@unipampa.edu.br
+  local: Unipampa, Campus Bagé, Bagé (RS)
+  github: https://github.com/Alexandrogschafer
+  lattes: http://lattes.cnpq.br/0395790058174680
+  orcid: https://orcid.org/0000-0001-8700-0860
+  grupo: https://alexandrogschafer.github.io/site-gait/
+
+# Novidades da página inicial, da mais recente para a mais antiga
+novidades:
+  - {data: 2026-11-06, titulo: "Site do NEAB no ar", texto: "O Núcleo dos Engenheiros e Arquitetos de Bagé ganhou site próprio, com DOI no Zenodo.", link: projetos/neab.html}
+  - {data: 2026-06-16, titulo: "PLUVIAH registrado no INPI", texto: "O software de análise de chuvas e drenagem recebeu o registro BR512026004361-1, em nome da Unipampa.", link: projetos/pluviah.html}
+  - {data: 2026-03-24, titulo: "GeoVias Bagé-RS publicado", texto: "Mapas, gráficos e indicadores de 526 km de vias da cidade, abertos para consulta.", link: projetos/geovias.html}
+
+historia:
+  - {quando: "2024", titulo: "Mananciais de Bagé", texto: "Pesquisa sobre as fontes de água potável do município com geotecnologias, a partir da bacia da Barragem da Arvorezinha."}
+  - {quando: "2025", titulo: "Subprojetos sob uma visão única", texto: "Os projetos sobre vias, mananciais e drenagem passam a ser conduzidos em conjunto, com o nome BAGÉ+, a partir de demandas da Prefeitura e de órgãos públicos. Saem as primeiras versões do PLUVIAH e do SISGAR e os primeiros trabalhos em congressos."}
+  - {quando: "2026", titulo: "Sistemas e dados abertos", texto: "O GeoVias Bagé-RS é publicado, o PLUVIAH é registrado no INPI e o Observatório de Bagé, novo nome do BAGÉ+, reúne o que os projetos produziram."}
+  - {quando: "Próximos passos", titulo: "Monitoramento do território", texto: "O observatório deve evoluir para uma plataforma de monitoramento e análise do território, com dados, indicadores e sistemas em um só lugar."}
+
+instituicoes:
+  - {nome: "Universidade Federal do Pampa (Unipampa)", papel: "Coordena o programa, pelo Campus Bagé."}
+  - {nome: "Prefeitura Municipal de Bagé", papel: "Fornece bases de dados do município e apresenta demandas de planejamento e gestão."}
+  - {nome: "Departamento de Água e Esgoto de Bagé (DAEB)", papel: "Parceiro nos trabalhos sobre segurança hídrica."}
+  - {nome: "GAIT", papel: "Grupo de Pesquisa em Análise Espacial e Inteligência Territorial, certificado pelo CNPq.", link: "https://alexandrogschafer.github.io/site-gait/"}
+
+equipe:
+  coordenacao:
+    - {nome: "Alexandro Gularte Schäfer", papel: "Coordenador. Professor da Unipampa, Campus Bagé, e líder do GAIT.", links: {Lattes: "http://lattes.cnpq.br/0395790058174680", ORCID: "https://orcid.org/0000-0001-8700-0860", GitHub: "https://github.com/Alexandrogschafer"}}
+  participantes:
+    - {nome: "Camila Oliveira de Leon", papel: "GeoVias, HydroSafe e edificações em APP"}
+    - {nome: "Heduardo Witkoski Barcelos da Rocha", papel: "PLUVIAH e HydroSafe"}
+    - {nome: "Lucas Moura Costa Alves", papel: "Primeira versão do site"}
+    - {nome: "Pedro Gabriel Mota Pereira", papel: "HydroSafe e detecção de corpos d'água"}
+    - {nome: "Vitória Hobuss Ribeiro", papel: "GeoVias"}

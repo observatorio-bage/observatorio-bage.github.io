@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titulo %}{% endblock %} | {{ site.nome }}</title>
+<meta name="description" content="{% block descricao %}{{ site.resumo }}{% endblock %}">
+<meta property="og:title" content="{{ self.titulo() }} | {{ site.nome }}">
+<meta property="og:description" content="{{ self.descricao() }}">
+{% if site.endereco %}<meta property="og:image" content="{{ site.endereco }}estatico/img/bage-aerea.jpg">{% endif %}
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="{{ raiz }}estatico/img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ raiz }}estatico/css/estilo.css">
+{% block cabeca %}{% endblock %}
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="caixa topo-linha">
+    <a class="marca" href="{{ raiz }}index.html" aria-label="{{ site.nome }}, página inicial">{% with gid='t' %}{% include 'marca.svg.html' %}{% endwith %}<span><b>{{ site.nome }}</b><small>{{ site.lema }}</small></span></a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">{{ icone('menu') }}<span>Menu</span></button>
+    <nav id="menu" aria-label="Principal">
+      {% for arq, nome, secao in [('index.html','Início',''),('sobre.html','Sobre',''),('eixos.html','Eixos','eixos/'),('projetos.html','Projetos','projetos/'),('mapas.html','Mapas',''),('indicadores.html','Indicadores',''),('dados-e-sistemas.html','Dados e sistemas',''),('publicacoes.html','Publicações',''),('equipe.html','Equipe',''),('contato.html','Contato','')] %}
+      <a href="{{ raiz }}{{ arq }}"{% if pagina == arq or (secao and pagina.startswith(secao)) %} aria-current="page"{% endif %}>{{ nome }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+{% block conteudo %}{% endblock %}
+</main>
+<footer class="rodape">
+  <div class="caixa rodape-grade">
+    <div>
+      <div class="marca">{% with gid='r' %}{% include 'marca.svg.html' %}{% endwith %}<span><b>{{ site.nome }}</b><small>{{ site.lema }}</small></span></div>
+      <p>{{ site.resumo }}</p>
+    </div>
+    <div><h2>Navegue</h2><ul class="colunas">
+      <li><a href="{{ raiz }}index.html">Início</a></li><li><a href="{{ raiz }}sobre.html">Sobre</a></li><li><a href="{{ raiz }}eixos.html">Eixos</a></li><li><a href="{{ raiz }}projetos.html">Projetos</a></li><li><a href="{{ raiz }}mapas.html">Mapas</a></li><li><a href="{{ raiz }}indicadores.html">Indicadores</a></li><li><a href="{{ raiz }}dados-e-sistemas.html">Dados e sistemas</a></li><li><a href="{{ raiz }}publicacoes.html">Publicações</a></li><li><a href="{{ raiz }}equipe.html">Equipe</a></li><li><a href="{{ raiz }}contato.html">Contato</a></li></ul></div>
+    <div><h2>Contato</h2><ul><li><a href="mailto:{{ site.contato.email }}">{{ site.contato.email }}</a></li><li>{{ site.contato.local }}</li><li><a href="{{ site.contato.github }}">GitHub</a></li></ul></div>
+    <div><h2>Realização</h2><img src="{{ raiz }}estatico/img/unipampa.jpg" alt="Universidade Federal do Pampa" width="150" height="102" loading="lazy"></div>
+  </div>
+  <div class="faixa"></div>
+</footer>
+<script src="{{ raiz }}estatico/js/site.js" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

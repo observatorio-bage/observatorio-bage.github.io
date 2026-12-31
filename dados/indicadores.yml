@@ -1,0 +1,8 @@
+populacao: {1970: 90280, 1980: 100133, 1991: 118967, 2000: 118767, 2010: 116794, 2022: 117938}
+urbana_2022: 114883
+rural_2022: 3055
+area_km2: 4090.36
+densidade: 28.83
+pib_mil_reais: {2019: 3157650, 2020: 3205307, 2021: 3748437, 2022: 4135744, 2023: 4414768}
+distritos: {Bagé: 114652, José Otávio: 1865, Palmas: 604, Joca Tavares: 598, Piraí: 219}
+pavimento_km: {Sem pavimento: 332.30, Asfalto: 115.87, Paralelepípedo: 57.92, Intertravado: 20.28}
