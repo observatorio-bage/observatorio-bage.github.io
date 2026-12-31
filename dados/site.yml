@@ -38,10 +38,10 @@ equipe:
   coordenacao:
     - {nome: "Alexandro Gularte Schäfer", papel: "Coordenador. Professor da Unipampa, Campus Bagé, e líder do GAIT.", links: {Lattes: "http://lattes.cnpq.br/0395790058174680", ORCID: "https://orcid.org/0000-0001-8700-0860", GitHub: "https://github.com/Alexandrogschafer"}}
   participantes:
-    - {nome: "Heduardo Witkoski Barcelos da Rocha", papel: "Estudante da Unipampa. PLUVIAH e HydroSafe."}
+    - {nome: "Heduardo Witkoski Barcelos da Rocha", papel: "Estudante da Unipampa. PLUVIAH."}
     - {nome: "Manuela Penner Hubert", papel: "Estudante da Unipampa."}
   anteriores:
-    - {nome: "Camila Oliveira de Leon", papel: "GeoVias, HydroSafe e edificações em APP"}
+    - {nome: "Camila Oliveira de Leon", papel: "GeoVias e edificações em APP"}
     - {nome: "Lucas Moura Costa Alves", papel: "Primeira versão do site"}
-    - {nome: "Pedro Gabriel Mota Pereira", papel: "HydroSafe e detecção de corpos d'água"}
+    - {nome: "Pedro Gabriel Mota Pereira", papel: "Detecção de corpos d'água"}
     - {nome: "Vitória Hobuss Ribeiro", papel: "GeoVias"}

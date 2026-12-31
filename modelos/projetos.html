@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% import 'pecas.html' as x %}
-{% block titulo %}Projetos{% endblock %}{% block descricao %}Projetos de pesquisa, ensino e extensão sobre Bagé: GeoVias, PLUVIAH, SISGAR, HydroSafe, mananciais e outros.{% endblock %}
+{% block titulo %}Projetos{% endblock %}{% block descricao %}Projetos de pesquisa, ensino e extensão sobre Bagé: GeoVias, PLUVIAH, SISGAR, mananciais e outros.{% endblock %}
 {% block conteudo %}{{ x.capa('Projetos', 'Sistemas, pesquisas e produtos desenvolvidos sobre Bagé.') }}
 <section class="bloco"><div class="caixa"><div class="filtros" data-filtro="eixo" role="group" aria-label="Filtrar por eixo"><button type="button" aria-pressed="true" value="">Todos</button>{% for e in eixos if e.projetos %}<button type="button" aria-pressed="false" value="{{ e.id }}">{{ e.nome }}</button>{% endfor %}</div>
 <h2 class="so-leitor">Lista de projetos</h2><div class="projetos">{% for p in projetos %}{{ x.cartao_projeto(p, raiz, icone) }}{% endfor %}</div></div></section>{% endblock %}

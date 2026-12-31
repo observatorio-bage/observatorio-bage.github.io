@@ -98,27 +98,6 @@
   equipe: [Alexandro Gularte Schäfer]
   links:
     - {rotulo: Repositório da pesquisa, url: "https://github.com/Alexandrogschafer/Bage_WaterSources_Research"}
-- id: hydrosafe
-  nome: HydroSafe
-  subtitulo: Inteligência para segurança hídrica
-  eixo: recursos-hidricos
-  outros_eixos: [eventos-extremos]
-  tipo: Protótipo
-  situacao: Em desenvolvimento
-  imagem: hydrosafe.jpg
-  legenda: Protótipo do painel do HydroSafe.
-  resumo: Protótipo para acompanhar barragens, prever risco de escassez e informar a população.
-  descricao:
-    - O HydroSafe é uma plataforma em fase de testes, com Bagé como aplicação piloto. O município tem histórico de escassez de água e racionamento.
-    - A proposta combina o nível das barragens, o balanço hídrico e a previsão de chuva para apoiar gestores e avisar a população.
-  objetivos:
-    - Monitorar o nível dos reservatórios
-    - Analisar séries climáticas e eventos extremos
-    - Detectar o espelho d'água das barragens em imagens de satélite
-    - Gerar alertas para gestores e população
-  equipe: [Alexandro Gularte Schäfer, Camila Oliveira de Leon, Heduardo Witkoski Barcelos da Rocha, Pedro Gabriel Mota Pereira]
-  links:
-    - {rotulo: Código no GitHub, url: "https://github.com/Alexandrogschafer/hydrosafe"}
 - id: edificacoes-app
   nome: Edificações em APP
   subtitulo: Bacia do Arroio Tábua
