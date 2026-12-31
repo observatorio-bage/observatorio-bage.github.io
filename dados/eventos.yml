@@ -1,7 +1,7 @@
 # Eventos climáticos extremos em Bagé, do mais recente para o mais antigo. Aparecem na página do eixo e na planilha.
-# tipo: Enxurrada | Granizo | Vendaval | Estiagem
+# tipo: Enxurrada | Chuva intensa | Granizo | Vendaval | Estiagem
 # Todo evento precisa de pelo menos uma fonte com link.
-atualizado: 30 de dezembro de 2026
+atualizado: 31 de dezembro de 2026
 
 eventos:
   - inicio: 2026-12-25
@@ -26,6 +26,13 @@ eventos:
     texto: O racionamento começou no fim de janeiro e continuava no fim de março. Foi o 12º em Bagé desde 2005.
     fontes:
       - {nome: Jornal do Comércio, url: "https://www.jornaldocomercio.com/jornal-cidades/2026/03/1242698-estiagem-mantem-racionamento-e-pressiona-abastecimento-em-bage.html"}
+  - inicio: 2025-06-19
+    quando: Junho de 2025
+    tipo: Chuva intensa
+    titulo: Chuva danifica prédios públicos
+    texto: A chuva danificou 127 prédios públicos, entre eles 51 escolas e 33 unidades de saúde. A União reconheceu a situação de emergência.
+    fontes:
+      - {nome: Atlas Digital de Desastres, url: "https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml"}
   - inicio: 2025-02-28
     quando: Fevereiro e março de 2025
     tipo: Estiagem
@@ -33,37 +40,154 @@ eventos:
     texto: A Prefeitura decretou situação de emergência em 28 de fevereiro, reconhecida pelo Estado e pela União em março. A cidade ficava 12 horas por dia sem água.
     fontes:
       - {nome: Jornal do Comércio, url: "https://www.jornaldocomercio.com/jcsul/2025/03/1195722-uniao-reconhece-emergencia-em-bage-e-outras-33-cidades-gauchas-pela-estiagem.html"}
+      - {nome: Atlas Digital de Desastres, url: "https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml"}
+  - inicio: 2024-05-07
+    quando: Maio de 2024
+    tipo: Chuva intensa
+    titulo: Chuvas de maio de 2024
+    texto: A chuva danificou estradas, bueiros e galerias. Houve suspensão de aulas e de exames de saúde. A União reconheceu a situação de emergência.
+    fontes:
+      - {nome: Atlas Digital de Desastres, url: "https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml"}
   - inicio: 2023-09-23
     quando: 23 de setembro de 2023
     tipo: Granizo
     titulo: Granizo atinge milhares de casas
-    texto: A Defesa Civil municipal estimou cerca de 5 mil casas atingidas. O granizo caiu de madrugada, destelhou casas e danificou veículos.
+    texto: O granizo caiu de madrugada, destelhou casas e danificou veículos. A Defesa Civil municipal estimou no dia cerca de 5 mil casas atingidas. O registro oficial, feito depois, conta 10 mil.
     fontes:
       - {nome: Portal Farrapo, url: "https://farrapo.com.br/noticias-detalhe/12/regiao/32023/chuva-de-granizo-danifica-mais-de-5-mil-casas-em-bage.html"}
       - {nome: Defesa Civil do RS, url: "https://www.estado.rs.gov.br/upload/arquivos//eventos-adversos-21-a-28-set-2023-dc.pdf"}
+      - {nome: Atlas Digital de Desastres, url: "https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml"}
   - inicio: 2023-08-23
     quando: 23 de agosto de 2023
     tipo: Granizo
     titulo: Temporal com granizo
-    texto: Cerca de 50 famílias tiveram a casa danificada, na estimativa inicial da Prefeitura, e 9 mil clientes ficaram sem energia.
+    texto: O registro oficial conta 150 casas danificadas e 610 pessoas afetadas. Cerca de 9 mil clientes ficaram sem energia.
     fontes:
       - {nome: Jornal Minuano, url: "https://jornalminuano.com.br/noticia/2023/08/24/temporal-com-granizo-destroi-telhados-e-deixa-regiao-sem-energia-eletrica"}
+      - {nome: Atlas Digital de Desastres, url: "https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml"}
+  - inicio: 2023-02-13
+    quando: Fevereiro de 2023
+    tipo: Estiagem
+    titulo: Estiagem e perdas na soja
+    texto: A cidade tinha racionamento de 12 horas por dia. O prejuízo estimado no campo passou de R$ 58 milhões, quase todo na soja.
+    fontes:
+      - {nome: Atlas Digital de Desastres, url: "https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml"}
+  - inicio: 2021-09-13
+    quando: Setembro de 2021
+    tipo: Enxurrada
+    titulo: Enxurrada atinge 341 famílias
+    texto: A água entrou em casas e danificou 174 km de estradas rurais. Duas pessoas ficaram desabrigadas.
+    fontes:
+      - {nome: Atlas Digital de Desastres, url: "https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml"}
+  - inicio: 2020-03-16
+    quando: Março de 2020
+    tipo: Estiagem
+    titulo: Racionamento e falta de água no campo
+    texto: A cidade tinha racionamento de 12 horas por dia, e faltou água para pessoas e animais na área rural.
+    fontes:
+      - {nome: Atlas Digital de Desastres, url: "https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml"}
+  - inicio: 2019-10-29
+    quando: 29 de outubro de 2019
+    tipo: Vendaval
+    titulo: Mais de 800 pessoas fora de casa
+    texto: O registro oficial cita ventos acima de 120 km/h e chuva forte. O temporal destelhou 210 casas e deixou 804 pessoas desabrigadas ou desalojadas.
+    fontes:
+      - {nome: Atlas Digital de Desastres, url: "https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml"}
   - inicio: 2019-01-09
     quando: 9 de janeiro de 2019
     tipo: Enxurrada
     titulo: O dia mais chuvoso de 2007 a 2025
-    texto: A estação do INMET registrou 175,2 mm em um dia, o maior valor entre 2007 e 2025. Houve alagamento, casas destelhadas e situação de emergência.
+    texto: A estação do INMET registrou 175,2 mm em um dia, o maior valor entre 2007 e 2025. Houve alagamento, casas destelhadas e situação de emergência. O registro oficial conta 278 famílias atingidas na cidade e 1.500 na área rural.
     fontes:
       - {nome: "Defesa Civil do RS, 10 de janeiro", url: "https://estado.rs.gov.br/upload/arquivos//boletim-10-jan-19-17h.pdf"}
       - {nome: "Defesa Civil do RS, 22 de janeiro", url: "https://estado.rs.gov.br/upload/arquivos//boletim-informativo-22-01.pdf"}
       - {nome: "INMET, estação A827", url: "https://portal.inmet.gov.br/dadoshistoricos"}
+      - {nome: Atlas Digital de Desastres, url: "https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml"}
+  - inicio: 2018-02-08
+    quando: Fevereiro de 2018
+    tipo: Estiagem
+    titulo: Estiagem com racionamento
+    texto: A cidade tinha racionamento de 12 horas por dia. Caminhões-pipa levaram água à população.
+    fontes:
+      - {nome: Atlas Digital de Desastres, url: "https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml"}
+  - inicio: 2017-06-09
+    quando: 9 de junho de 2017
+    tipo: Enxurrada
+    titulo: Casas alagadas e pontes destruídas
+    texto: A água entrou em casas, destruiu pontes e interrompeu estradas usadas pelo transporte escolar.
+    fontes:
+      - {nome: Atlas Digital de Desastres, url: "https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml"}
+  - inicio: 2016-04-25
+    quando: Abril de 2016
+    tipo: Chuva intensa
+    titulo: Chuva danifica estradas rurais
+    texto: A chuva danificou 298 km de estradas rurais, prejudicou as lavouras e deixou 115 alunos sem transporte escolar.
+    fontes:
+      - {nome: Atlas Digital de Desastres, url: "https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml"}
+  - inicio: 2015-07-19
+    quando: 19 de julho de 2015
+    tipo: Enxurrada
+    titulo: Enxurrada tira 246 pessoas de casa
+    texto: A água alagou casas e uma escola de educação infantil e danificou o calçamento de várias ruas. A estação do INMET registrou 120,8 mm no dia.
+    fontes:
+      - {nome: Atlas Digital de Desastres, url: "https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml"}
+  - inicio: 2014-11-03
+    quando: Novembro de 2014
+    tipo: Chuva intensa
+    titulo: Alagamento e estradas danificadas
+    texto: O registro, classificado como alagamento, aponta danos em 285 km de estradas rurais.
+    fontes:
+      - {nome: Atlas Digital de Desastres, url: "https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml"}
+  - inicio: 2012-01-18
+    quando: Janeiro de 2012
+    tipo: Estiagem
+    titulo: Estiagem com situação de emergência
+    texto: A União reconheceu a situação de emergência por falta de chuva.
+    fontes:
+      - {nome: Atlas Digital de Desastres, url: "https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml"}
+  - inicio: 2010-01-16
+    quando: 16 de janeiro de 2010
+    tipo: Enxurrada
+    titulo: Enxurrada tira 30 pessoas de casa
+    texto: O registro oficial conta 30 pessoas desalojadas e 300 afetadas de outras formas.
+    fontes:
+      - {nome: Atlas Digital de Desastres, url: "https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml"}
   - inicio: 2009-11-18
     quando: 18 de novembro de 2009
     tipo: Enxurrada
     titulo: Mais de 700 pessoas fora de casa
-    texto: O registro oficial soma 722 pessoas desabrigadas ou desalojadas, o maior número em Bagé entre 1991 e 2024.
+    texto: O registro oficial soma 722 pessoas desabrigadas ou desalojadas, o maior número em uma enxurrada em Bagé entre 1991 e 2024.
     fontes:
       - {nome: "ANA, Atlas de Risco a Inundações do RS", url: "https://metadados.snirh.gov.br/geonetwork/srv/api/records/62980619-ed9f-44f3-910c-2177af70c73a/attachments/Planilha_Atlas_RS.xlsx"}
+      - {nome: Atlas Digital de Desastres, url: "https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml"}
+  - inicio: 2009-06-11
+    quando: Junho de 2009
+    tipo: Estiagem
+    titulo: Estiagem com situação de emergência
+    texto: A União reconheceu a situação de emergência por falta de chuva.
+    fontes:
+      - {nome: Atlas Digital de Desastres, url: "https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml"}
+  - inicio: 2005-01-28
+    quando: Janeiro de 2005
+    tipo: Estiagem
+    titulo: Estiagem com situação de emergência
+    texto: A União reconheceu a situação de emergência por falta de chuva.
+    fontes:
+      - {nome: Atlas Digital de Desastres, url: "https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml"}
+  - inicio: 2003-10-25
+    quando: Outubro de 2003
+    tipo: Vendaval
+    titulo: Vendaval registrado
+    texto: Há registro oficial do evento, sem detalhes sobre os danos.
+    fontes:
+      - {nome: Atlas Digital de Desastres, url: "https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml"}
+  - inicio: 1995-04-29
+    quando: Abril de 1995
+    tipo: Estiagem
+    titulo: Estiagem registrada
+    texto: É o registro mais antigo de Bagé no Atlas. Não há detalhes sobre os danos.
+    fontes:
+      - {nome: Atlas Digital de Desastres, url: "https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml"}
 
 # Dias com 100 mm de chuva ou mais na estação A827 do INMET, de 2007 a 2025 (soma das 24 horas do dia, horário de Brasília).
 chuvas:
