@@ -8,6 +8,8 @@ from pathlib import Path
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from markupsafe import Markup
+from openpyxl import Workbook
+from openpyxl.styles import Alignment, Font, PatternFill
 from PIL import Image
 
 RAIZ = Path(__file__).parent
@@ -59,6 +61,34 @@ def conferir(eixos, projetos, pubs):
         sys.exit("Corrija os dados antes de gerar o site:\n- " + "\n- ".join(erros))
 
 
+def gravar_planilha(camada, abas, endereco):
+    """Planilha Excel com uma aba de explicação e as abas de dados."""
+    livro = Workbook()
+    aba = livro.active
+    aba.title = "Leia-me"
+    linhas = [(camada["nome"], ""), ("Descrição", camada["descricao"]), ("Fonte", camada["fonte"]), ("Data dos dados", camada["data"]), ("Licença", camada["licenca"]),
+              ("Cuidados", camada["limites"]), ("Como citar", camada["citar"]), ("Site", endereco or "Observatório de Bagé"), ("", ""), ("Campos", "")]
+    for linha in linhas + list(camada["campos"].items()):
+        aba.append(linha)
+    for celulas in aba.iter_rows():
+        celulas[0].font = Font(bold=True)
+        celulas[0].alignment = Alignment(vertical="top")
+        celulas[1].alignment = Alignment(wrap_text=True, vertical="top")
+    aba["A1"].font = Font(bold=True, size=14)
+    aba.column_dimensions["A"].width, aba.column_dimensions["B"].width = 24, 90
+    for nome, cabecalho, dados in abas:
+        aba = livro.create_sheet(nome)
+        aba.append(cabecalho)
+        for linha in dados:
+            aba.append(linha)
+        for c in aba[1]:
+            c.font, c.fill = Font(bold=True, color="FFFFFF"), PatternFill("solid", fgColor="0F6B5C")
+        aba.freeze_panes, aba.auto_filter.ref = "A2", aba.dimensions
+        for coluna in aba.columns:
+            aba.column_dimensions[coluna[0].column_letter].width = min(60, max(len(str(c.value or "")) for c in coluna) + 4)
+    livro.save(SAIDA / "estatico/dados" / camada["planilha"])
+
+
 def reduzir(origem, destino, largura, qualidade=75):
     """Grava uma versão WebP leve de uma imagem de estatico/img."""
     with Image.open(RAIZ / "estatico/img" / origem) as im:
@@ -81,14 +111,14 @@ def conjuntos_de_dados(site, camadas):
     for c in camadas:
         d = {"@type": "Dataset", "name": f"{c['nome']} - Bagé (RS)", "description": f"{c['descricao']} Fonte: {c['fonte']}",
              "creator": {"@type": "Organization", "name": site["nome"], "url": site["endereco"]}, "isAccessibleForFree": True, "spatialCoverage": "Bagé, Rio Grande do Sul, Brasil",
-             "distribution": {"@type": "DataDownload", "encodingFormat": c["formato"], "contentUrl": f"{site['endereco']}estatico/dados/{c['arquivo']}"}}
+             "distribution": [{"@type": "DataDownload", "encodingFormat": f, "contentUrl": f"{site['endereco']}estatico/dados/{c[k]}"} for k, f in (("planilha", "XLSX"), ("csv", "CSV"), ("mapa", "GeoJSON")) if c.get(k)]}
         if c.get("licenca_url"):
             d["license"] = c["licenca_url"]
         itens.append(d)
     return {"@context": "https://schema.org", "@graph": itens}
 
 
-def gravar_dados(ind):
+def gravar_dados(ind, camadas_info, endereco):
     pasta = SAIDA / "estatico/dados"
     linhas = [("indicador", "ano_ou_categoria", "valor", "unidade", "fonte")]
     linhas += [("População residente", a, v, "pessoas", "IBGE, Censos (SIDRA 202 e 4714)") for a, v in ind["populacao"].items()]
@@ -102,6 +132,19 @@ def gravar_dados(ind):
     # Os mapas leem os dados como script para funcionar também com o arquivo aberto do computador.
     camadas = {n: json.loads((pasta / a).read_text(encoding="utf-8")) for n, a in
                {"distritos": "distritos_bage_2022.geojson", "limite": "limite_municipal_bage_2025.geojson", "vias": "geovias_pavimentacao.geojson"}.items()}
+    info = {c["id"]: c for c in camadas_info}
+    props = lambda n: [f["properties"] for f in camadas[n]["features"]]
+    tipos = ["asfalto", "paralelepipedo", "intertravado", "sem_pavimento"]
+    ruas = {}
+    for p in props("vias"):
+        km = ruas.setdefault(p["via"], dict.fromkeys(tipos, 0))
+        km[p["pavimento"]] += p["trecho_km"]
+    gravar_planilha(info["vias"], [
+        ("Ruas", ["Via", "Asfalto (km)", "Paralelepípedo (km)", "Bloco intertravado (km)", "Sem pavimento (km)", "Total (km)"],
+         [[v, *(round(km[t], 3) for t in tipos), round(sum(km.values()), 3)] for v, km in sorted(ruas.items())]),
+        ("Trechos", ["via", "pavimento", "trecho_km"], sorted([p["via"], p["pavimento"], p["trecho_km"]] for p in props("vias")))], endereco)
+    gravar_planilha(info["distritos"], [("Distritos", list(info["distritos"]["campos"]), [[p[c] for c in info["distritos"]["campos"]] for p in props("distritos")])], endereco)
+    gravar_planilha(info["indicadores"], [("Indicadores", list(linhas[0]), linhas[1:])], endereco)
     (pasta / "camadas.js").write_text("window.CAMADAS=" + json.dumps(camadas, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
@@ -128,7 +171,7 @@ def gerar():
         shutil.rmtree(SAIDA)
     shutil.copytree(RAIZ / "estatico", SAIDA / "estatico")
     (SAIDA / ".nojekyll").write_text("")
-    gravar_dados(ind)
+    gravar_dados(ind, camadas, site["endereco"])
     for largura in (900, 1600):
         reduzir("abertura.png", f"abertura-{largura}.webp", largura, 68)
     for p in projetos:
@@ -143,9 +186,9 @@ def gerar():
     def pagina(modelo, destino, **ctx):
         alvo = SAIDA / destino
         alvo.parent.mkdir(parents=True, exist_ok=True)
-        alvo.write_text(env.get_template(modelo).render(raiz="../" * destino.count("/"), pagina=destino, **ctx), encoding="utf-8")
+        alvo.write_text(env.get_template(modelo).render(raiz=site["endereco"] if destino == "404.html" else "../" * destino.count("/"), pagina=destino, **ctx), encoding="utf-8")
 
-    for n in "index sobre eixos projetos mapas indicadores dados-e-sistemas publicacoes equipe contato 404".split():
+    for n in "index sobre eixos projetos dados mapas indicadores dados-e-sistemas publicacoes equipe contato 404".split():
         pagina(f"{n}.html", f"{n}.html")
     for e in eixos:
         pagina("eixo.html", f"eixos/{e['id']}.html", e=e)

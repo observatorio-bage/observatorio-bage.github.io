@@ -7,14 +7,9 @@
   <div class="caixa"><div class="abertura-texto"><h1>{{ site.nome }}</h1><p class="lema">{{ site.lema }}</p><div class="traco"></div><p class="chamada">{{ site.chamada }}</p><p>{{ site.resumo }}</p></div></div>
 </section>
 <section class="bloco painel"><div class="caixa">
-<form class="busca chamativa" role="search" action="mapas.html"><label for="rua">Minha rua tem pavimento?</label><div class="busca-linha"><input type="search" id="rua" name="rua" placeholder="Digite o nome da rua" autocomplete="off" required><button class="botao" type="submit">Buscar</button></div></form>
+{{ x.busca_rua() }}
 <h2 class="centro arco">Eixos temáticos</h2><div class="eixos meio">{% for e in eixos %}{{ x.cartao_eixo(e, raiz, icone) }}{% endfor %}</div>
 <h2 class="centro arco">Projetos em destaque</h2><div class="projetos cinco">{% for p in projetos if p.get('destaque') %}{{ x.cartao_projeto(p, raiz, icone) }}{% endfor %}</div><p class="centro todos"><a href="projetos.html">Ver todos os projetos</a></p></div></section>
-<section class="numeros"><div class="caixa numeros-linha">
-  <a href="indicadores.html"><b>{{ ind.populacao[2022]|num }}</b><span>habitantes em 2022</span></a>
-  <a href="indicadores.html"><b>{{ ind.area_km2|num(0) }} km²</b><span>de área territorial</span></a>
-  <a href="mapas.html"><b>526 km</b><span>de vias urbanas mapeadas</span></a>
-  <a href="projetos/geovias.html"><b>63%</b><span>dessa extensão sem pavimento</span></a>
-</div></section>
+<section class="numeros"><div class="caixa numeros-linha">{{ x.numeros(ind) }}</div></section>
 <section class="bloco"><div class="caixa"><h2>Novidades</h2><ul class="novidades">{% for n in site.novidades %}<li><time datetime="{{ n.data }}">{{ n.data|data }}</time><div><h3><a href="{{ n.link }}">{{ n.titulo }}</a></h3><p>{{ n.texto }}</p></div></li>{% endfor %}</ul></div></section>
 {% endblock %}

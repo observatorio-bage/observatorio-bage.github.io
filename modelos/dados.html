@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% import 'pecas.html' as x %}
+{% block titulo %}Dados sobre Bagé{% endblock %}{% block descricao %}Dados sobre Bagé (RS): mapa das ruas e do pavimento, população, economia e arquivos para baixar em planilha.{% endblock %}
+{% block conteudo %}{{ x.capa('Dados sobre Bagé', 'Ruas, população, economia e território em um só lugar.') }}
+<section class="bloco"><div class="caixa">
+{{ x.busca_rua() }}
+<div class="portas">{% for arq, ic, nome, texto in [('mapas.html','map-pinned','Mapa das ruas','Procure uma rua e veja o tipo de pavimento.'),('indicadores.html','chart-column-increasing','Indicadores','População, distritos, economia e vias em gráficos.'),('dados-e-sistemas.html','download','Baixar dados','Planilhas e arquivos de mapa, com a explicação de cada campo.')] %}<a class="porta" href="{{ arq }}">{{ icone(ic) }}<h2>{{ nome }}</h2><p>{{ texto }}</p></a>{% endfor %}</div></div></section>
+<section class="numeros"><div class="caixa numeros-linha">{{ x.numeros(ind) }}</div></section>{% endblock %}

@@ -1,4 +1,60 @@
-- {id: distritos, descricao: "Contorno dos cinco distritos do município, com população em 2022 e área.", nome: Distritos de Bagé (2022), arquivo: distritos_bage_2022.geojson, formato: GeoJSON, fonte: "IBGE, Censo 2022. Contorno simplificado para uso na web.", licenca: Uso livre com citação da fonte}
-- {id: limite, descricao: "Contorno oficial do município de Bagé.", nome: Limite municipal (2025), arquivo: limite_municipal_bage_2025.geojson, formato: GeoJSON, fonte: "IBGE, Malha Municipal 2025.", licenca: Uso livre com citação da fonte}
-- {id: vias, descricao: "Vias urbanas com nome, tipo de pavimento e extensão de cada trecho, em quilômetros.", nome: Vias por tipo de pavimento, arquivo: geovias_pavimentacao.geojson, formato: GeoJSON, fonte: "GeoVias Bagé-RS (Unipampa), com dados © colaboradores do OpenStreetMap.", licenca: ODbL 1.0, licenca_url: "https://opendatacommons.org/licenses/odbl/1-0/"}
-- {id: indicadores, descricao: "População, distritos, área, densidade, PIB e extensão das vias por tipo de pavimento.", nome: Indicadores do município, arquivo: indicadores_bage.csv, formato: CSV, fonte: "IBGE (SIDRA, tabelas 202, 4714, 5938 e 9923) e GeoVias Bagé-RS.", licenca: Uso livre com citação da fonte}
+# Arquivos para baixar. As planilhas são geradas pelo build.py a partir dos arquivos de estatico/dados/.
+- id: vias
+  nome: Vias por tipo de pavimento
+  descricao: Vias urbanas com nome, tipo de pavimento e extensão de cada trecho.
+  fonte: GeoVias Bagé-RS (Unipampa), com dados © colaboradores do OpenStreetMap.
+  data: Última atualização no final de 2025
+  licenca: ODbL 1.0. Pode usar e modificar, desde que cite a fonte e mantenha a mesma licença na base de dados.
+  licenca_url: https://opendatacommons.org/licenses/odbl/1-0/
+  planilha: vias_bage.xlsx
+  mapa: geovias_pavimentacao.geojson
+  campos:
+    via: Nome da rua, avenida, travessa ou estrada. "Sem Nome" indica via ainda sem nome na base.
+    pavimento: "Tipo de pavimento: asfalto, paralelepipedo, intertravado ou sem_pavimento."
+    trecho_km: Extensão do trecho, em quilômetros.
+  limites: Cobre a área urbana. Pode não mostrar obras recentes. Ruas diferentes com o mesmo nome aparecem juntas na aba "Ruas" da planilha.
+  citar: "GeoVias Bagé-RS. Vias por tipo de pavimento. Bagé: Unipampa, 2025. Contém dados © colaboradores do OpenStreetMap."
+- id: distritos
+  nome: Distritos de Bagé
+  descricao: Contorno dos cinco distritos do município, com população e área.
+  fonte: IBGE, Censo Demográfico 2022.
+  data: "2022"
+  licenca: Uso livre com citação da fonte.
+  planilha: distritos_bage.xlsx
+  mapa: distritos_bage_2022.geojson
+  campos:
+    cd_distrito: Código do distrito no IBGE.
+    distrito: Nome do distrito.
+    populacao_2022: Moradores no Censo 2022.
+    area_km2: Área, em quilômetros quadrados.
+  limites: O contorno foi simplificado para abrir rápido na internet. Não use para medir terrenos nem definir divisas.
+  citar: "IBGE. Censo Demográfico 2022: distritos de Bagé (RS)."
+- id: limite
+  nome: Limite do município
+  descricao: Contorno do município de Bagé.
+  fonte: IBGE, Malha Municipal 2025.
+  data: "2025"
+  licenca: Uso livre com citação da fonte.
+  mapa: limite_municipal_bage_2025.geojson
+  campos:
+    CD_MUN: Código do município no IBGE.
+    NM_MUN: Nome do município.
+    AREA_KM2: Área, em quilômetros quadrados, segundo a malha de 2025.
+  limites: Traz também os códigos e nomes das regiões do IBGE às quais Bagé pertence. A área difere um pouco da usada nos indicadores, que é a de 2022.
+  citar: "IBGE. Malha Municipal 2025: Bagé (RS)."
+- id: indicadores
+  nome: Indicadores do município
+  descricao: População, distritos, área, densidade, PIB e extensão das vias por tipo de pavimento.
+  fonte: IBGE (SIDRA, tabelas 202, 4714, 5938 e 9923) e GeoVias Bagé-RS.
+  data: População de 1970 a 2022, PIB de 2019 a 2023 e vias de 2025
+  licenca: Uso livre com citação da fonte.
+  planilha: indicadores_bage.xlsx
+  csv: indicadores_bage.csv
+  campos:
+    indicador: O que foi medido.
+    ano_ou_categoria: Ano, distrito ou tipo de pavimento.
+    valor: Número medido.
+    unidade: Unidade do valor, como pessoas, km ou mil reais.
+    fonte: De onde veio o número.
+  limites: O PIB está em valores de cada ano, sem descontar a inflação.
+  citar: "Observatório de Bagé. Indicadores do município de Bagé (RS), com dados do IBGE e do GeoVias Bagé-RS."

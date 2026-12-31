@@ -18,6 +18,8 @@
 <meta property="og:locale" content="pt_BR">
 <link rel="icon" href="{{ raiz }}estatico/img/icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{{ raiz }}estatico/css/estilo.css">
+<noscript><style>nav#menu{display:flex!important;position:static!important}.menu-botao{display:none!important}.topo-linha{flex-wrap:wrap}</style></noscript>
+{% if pagina == '404.html' %}<meta name="robots" content="noindex">{% endif %}
 {% block cabeca %}{% endblock %}
 </head>
 <body>
@@ -27,12 +29,15 @@
     <a class="marca" href="{{ raiz }}index.html" aria-label="{{ site.nome }}, página inicial">{% with gid='t' %}{% include 'marca.svg.html' %}{% endwith %}<span><b>{{ site.nome }}</b><small>{{ site.lema }}</small></span></a>
     <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">{{ icone('menu') }}<span>Menu</span></button>
     <nav id="menu" aria-label="Principal">
-      {% for arq, nome, secao in [('index.html','Início',''),('sobre.html','Sobre',''),('eixos.html','Eixos','eixos/'),('projetos.html','Projetos','projetos/'),('mapas.html','Mapas',''),('indicadores.html','Indicadores',''),('dados-e-sistemas.html','Dados e sistemas',''),('publicacoes.html','Publicações',''),('equipe.html','Equipe',''),('contato.html','Contato','')] %}
-      <a href="{{ raiz }}{{ arq }}"{% if pagina == arq or (secao and pagina.startswith(secao)) %} aria-current="page"{% endif %}>{{ nome }}</a>
+      {% for arq, nome, filhas in [('index.html','Início',[]),('dados.html','Dados sobre Bagé',['mapas.html','indicadores.html','dados-e-sistemas.html']),('projetos.html','Projetos',['projetos/']),('eixos.html','Eixos',['eixos/']),('publicacoes.html','Publicações',[]),('sobre.html','Sobre',['equipe.html','contato.html'])] %}
+      <a href="{{ raiz }}{{ arq }}"{% if pagina == arq %} aria-current="page"{% elif filhas and pagina.startswith(filhas|first) or pagina in filhas %} class="secao"{% endif %}>{{ nome }}</a>
       {% endfor %}
     </nav>
   </div>
 </header>
+{% for grupo in [[('dados.html','Visão geral'),('mapas.html','Mapa das ruas'),('indicadores.html','Indicadores'),('dados-e-sistemas.html','Baixar dados')],[('sobre.html','O Observatório'),('equipe.html','Equipe'),('contato.html','Contato')]] if pagina in grupo|map('first')|list %}
+<nav class="submenu" aria-label="Nesta seção"><div class="caixa">{% for arq, nome in grupo %}<a href="{{ arq }}"{% if pagina == arq %} aria-current="page"{% endif %}>{{ nome }}</a>{% endfor %}</div></nav>
+{% endfor %}
 <main id="conteudo">
 {% block conteudo %}{% endblock %}
 </main>
@@ -42,8 +47,7 @@
       <div class="marca">{% with gid='r' %}{% include 'marca.svg.html' %}{% endwith %}<span><b>{{ site.nome }}</b><small>{{ site.lema }}</small></span></div>
       <p>{{ site.resumo }}</p>
     </div>
-    <div><h2>Navegue</h2><ul class="colunas">
-      <li><a href="{{ raiz }}index.html">Início</a></li><li><a href="{{ raiz }}sobre.html">Sobre</a></li><li><a href="{{ raiz }}eixos.html">Eixos</a></li><li><a href="{{ raiz }}projetos.html">Projetos</a></li><li><a href="{{ raiz }}mapas.html">Mapas</a></li><li><a href="{{ raiz }}indicadores.html">Indicadores</a></li><li><a href="{{ raiz }}dados-e-sistemas.html">Dados e sistemas</a></li><li><a href="{{ raiz }}publicacoes.html">Publicações</a></li><li><a href="{{ raiz }}equipe.html">Equipe</a></li><li><a href="{{ raiz }}contato.html">Contato</a></li></ul></div>
+    <div><h2>Navegue</h2><ul class="colunas">{% for arq, nome in [('index.html','Início'),('mapas.html','Mapa das ruas'),('indicadores.html','Indicadores'),('dados-e-sistemas.html','Baixar dados'),('projetos.html','Projetos'),('eixos.html','Eixos'),('publicacoes.html','Publicações'),('sobre.html','Sobre'),('equipe.html','Equipe'),('contato.html','Contato')] %}<li><a href="{{ raiz }}{{ arq }}">{{ nome }}</a></li>{% endfor %}</ul></div>
     <div><h2>Contato</h2><ul><li><a href="mailto:{{ site.contato.email }}">{{ site.contato.email }}</a></li><li>{{ site.contato.local }}</li><li><a href="{{ site.contato.github }}">GitHub</a></li></ul></div>
     <div><h2>Realização</h2><img src="{{ raiz }}estatico/img/unipampa.jpg" alt="Universidade Federal do Pampa" width="150" height="102" loading="lazy"></div>
   </div>

@@ -1,1 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width"><title>Página não encontrada | {{ site.nome }}</title><body style="font-family:sans-serif;max-width:32rem;margin:20vh auto;padding:0 1rem;color:#12264a"><h1>Página não encontrada</h1><p>O endereço pode ter mudado. <a href="{{ site.endereco or 'index.html' }}">Ir para o início do {{ site.nome }}</a>.</p></body></html>
+{% extends 'base.html' %}{% import 'pecas.html' as x %}
+{% block titulo %}Página não encontrada{% endblock %}
+{% block conteudo %}{{ x.capa('Página não encontrada', 'O endereço pode ter mudado ou ter sido digitado com erro.') }}
+<section class="bloco"><div class="caixa"><p><a class="botao" href="{{ raiz }}index.html">Ir para o início</a></p></div></section>{% endblock %}

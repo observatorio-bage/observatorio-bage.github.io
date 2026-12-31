@@ -62,7 +62,7 @@ function mostrar(r) {
   const frase = !semPav ? 'Tem pavimento em toda a extensão mapeada.' : semPav === total ? 'Não tem pavimento.' : 'Tem pavimento em parte da extensão.';
   const ul = el('ul');
   tipos(r).forEach(t => { const li = el('li'), i = el('i'); i.style.background = CORES[t]; li.append(i, NOMES[t] + ': ' + (r.km[t] < .01 ? 'menos de 0,01' : n(r.km[t], 2)) + ' km'); ul.append(li); });
-  const aviso = el('p', 'O dado é do levantamento do GeoVias e pode não mostrar obras recentes. Ruas com o mesmo nome aparecem juntas. ', 'nota'), a = el('a', 'Avise se algo estiver errado');
+  const aviso = el('p', 'Dados do GeoVias, atualizados no final de 2025. Obras mais recentes podem não aparecer. Ruas com o mesmo nome aparecem juntas. ', 'nota'), a = el('a', 'Avise se algo estiver errado');
   a.href = 'contato.html'; aviso.append(a, '.');
   resultado.replaceChildren(el('h2', r.nome), el('p', frase, 'frase'), ul, aviso);
   if (realce) realce.remove();

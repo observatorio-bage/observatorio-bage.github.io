@@ -150,6 +150,25 @@
   links:
     - {rotulo: Ver o mapa, url: "mapas.html"}
     - {rotulo: Baixar os dados, url: "dados-e-sistemas.html"}
+- id: dados-municipio
+  nome: Levantamento de dados de Bagé
+  subtitulo: Informações do município para o planejamento territorial
+  eixo: planejamento-territorial
+  outros_eixos: [governanca-dados]
+  tipo: Pesquisa
+  situacao: Em andamento
+  icone: map-pinned
+  resumo: Reúne e organiza dados sobre o município para apoiar o planejamento do território.
+  descricao:
+    - O projeto levanta, confere e organiza dados sobre Bagé, como limites, distritos, população, economia e vias, para uso no planejamento territorial.
+    - Cada conjunto de dados é publicado neste site depois de conferido, com fonte e licença.
+  objetivos:
+    - Reunir em um só lugar os dados disponíveis sobre o município
+    - Conferir a origem e a qualidade de cada dado
+    - Publicar os dados em formatos que qualquer pessoa consiga usar
+  equipe: [Alexandro Gularte Schäfer]
+  links:
+    - {rotulo: Ver os dados, url: "dados.html"}
 - id: smartcity
   nome: SmartCity Bagé
   subtitulo: Gestão urbana orientada por dados

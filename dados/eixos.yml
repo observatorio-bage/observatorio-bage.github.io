@@ -33,23 +33,13 @@
   nome: Planejamento Territorial e Desenvolvimento Urbano
   icone: map-pinned
   cor: "#c2570c"
-  curto: Zoneamento, cadastro territorial, expansão e vazios urbanos.
+  curto: Dados do município, zoneamento, expansão e vazios urbanos.
   apresentacao: O planejamento territorial depende da integração de informações espaciais que permitam compreender a organização do espaço urbano e orientar políticas públicas para o crescimento sustentável da cidade.
   objetivo: Produzir informações territoriais para subsidiar o planejamento urbano e o desenvolvimento sustentável de Bagé.
-  temas: [Zoneamento, Cadastro territorial, Expansão urbana, Vazios urbanos, Regularização fundiária, Indicadores territoriais]
+  temas: [Levantamento de dados do município, Zoneamento, Cadastro territorial, Expansão urbana, Vazios urbanos, Regularização fundiária, Indicadores territoriais]
   frentes: [Atlas territorial de Bagé, Cadastro territorial municipal, Monitoramento da expansão urbana]
-- id: desenvolvimento-rural
-  n: 5
-  nome: Desenvolvimento Rural e Periurbano
-  icone: tractor
-  cor: "#a16207"
-  curto: Estradas vicinais, uso da terra rural e integração urbano-rural.
-  apresentacao: O território de Bagé compreende áreas urbanas, rurais e zonas de transição, que exigem abordagens integradas e atentas às suas especificidades.
-  objetivo: Apoiar o planejamento do espaço rural e fortalecer a integração entre áreas urbanas e rurais.
-  temas: [Estradas vicinais, Uso da terra rural, Produção agropecuária, Integração urbano-rural]
-  frentes: [Infraestrutura rural, Uso da terra rural, Diagnóstico territorial rural]
 - id: governanca-dados
-  n: 6
+  n: 5
   nome: Governança Territorial e Dados Abertos
   icone: chart-column-increasing
   cor: "#b5176f"
@@ -59,7 +49,7 @@
   temas: [Portal SIG, Infraestrutura de dados espaciais, Painéis, Dados abertos, Indicadores municipais]
   frentes: [Infraestrutura de dados espaciais]
 - id: educacao-inovacao
-  n: 7
+  n: 6
   nome: Educação, Inovação e Participação Social
   icone: users
   cor: "#c81e1e"

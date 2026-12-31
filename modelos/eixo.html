@@ -6,5 +6,5 @@
 <section class="bloco claro"><div class="caixa"><h2>Projetos</h2>{% if e.projetos %}<div class="projetos">{% for p in e.projetos %}{{ x.cartao_projeto(p, raiz, icone) }}{% endfor %}</div>{% endif %}
 <p class="frentes"><b>{{ 'Outras frentes do eixo' if e.projetos else 'Frentes de trabalho previstas' }}:</b> {{ e.frentes|join('; ')|lower }}.</p></div></section>
 {% if e.pubs %}<section class="bloco"><div class="caixa"><h2>Publicações</h2><ul class="pubs">{% for b in e.pubs %}{{ x.publicacao(b, raiz) }}{% endfor %}</ul></div></section>{% endif %}
-<nav class="caixa vizinhos" aria-label="Outros eixos">{% if e.n > 1 %}<a href="{{ eixos[e.n-2].id }}.html">Anterior: {{ eixos[e.n-2].nome }}</a>{% else %}<span></span>{% endif %}{% if e.n < 7 %}<a href="{{ eixos[e.n].id }}.html">Próximo: {{ eixos[e.n].nome }}</a>{% endif %}</nav>
+<nav class="caixa vizinhos" aria-label="Outros eixos">{% if e.n > 1 %}<a href="{{ eixos[e.n-2].id }}.html">Anterior: {{ eixos[e.n-2].nome }}</a>{% else %}<span></span>{% endif %}{% if e.n < eixos|length %}<a href="{{ eixos[e.n].id }}.html">Próximo: {{ eixos[e.n].nome }}</a>{% endif %}</nav>
 {% endblock %}
