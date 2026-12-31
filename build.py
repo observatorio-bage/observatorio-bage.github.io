@@ -153,6 +153,8 @@ def gerar():
         pagina("projeto.html", f"projetos/{p['id']}.html", p=p)
     if site["endereco"]:
         gravar_mapa_do_site(site["endereco"])
+    if site["google_verificacao"]:
+        (SAIDA / site["google_verificacao"]).write_text(f"google-site-verification: {site['google_verificacao']}", encoding="utf-8")
     print(f"Site gerado em {SAIDA}: {len(list(SAIDA.rglob('*.html')))} páginas.")
 
 

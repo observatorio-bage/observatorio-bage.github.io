@@ -15,7 +15,7 @@ O conteúdo fica em arquivos de texto na pasta `dados/`. Não é preciso mexer e
 | Indicadores | `dados/indicadores.yml` |
 | Arquivos para baixar | `dados/camadas.yml` e `estatico/dados/` |
 
-O aviso que aparece junto aos botões de um projeto vem do campo `aviso`, em `dados/projetos.yml`. O código do Google Search Console vai em `google_verificacao`, em `dados/site.yml`.
+O aviso que aparece junto aos botões de um projeto vem do campo `aviso`, em `dados/projetos.yml`. O arquivo de verificação do Google Search Console é gerado a partir de `google_verificacao`, em `dados/site.yml`.
 
 As imagens ficam em `estatico/img/` (o site gera sozinho as versões leves), os modelos das páginas em `modelos/` e os ícones em `icones/`.
 
