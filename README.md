@@ -15,7 +15,9 @@ O conteúdo fica em arquivos de texto na pasta `dados/`. Não é preciso mexer e
 | Indicadores | `dados/indicadores.yml` |
 | Arquivos para baixar | `dados/camadas.yml` e `estatico/dados/` |
 
-As imagens ficam em `estatico/img/`, os modelos das páginas em `modelos/` e os ícones em `icones/`.
+O aviso que aparece junto aos botões de um projeto vem do campo `aviso`, em `dados/projetos.yml`. O código do Google Search Console vai em `google_verificacao`, em `dados/site.yml`.
+
+As imagens ficam em `estatico/img/` (o site gera sozinho as versões leves), os modelos das páginas em `modelos/` e os ícones em `icones/`.
 
 A cada envio para o ramo `main`, o GitHub gera e publica o site. Em Settings > Pages, a opção Source deve estar em "GitHub Actions".
 

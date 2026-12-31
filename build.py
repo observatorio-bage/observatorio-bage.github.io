@@ -8,6 +8,7 @@ from pathlib import Path
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from markupsafe import Markup
+from PIL import Image
 
 RAIZ = Path(__file__).parent
 SAIDA = RAIZ / "site"
@@ -58,6 +59,35 @@ def conferir(eixos, projetos, pubs):
         sys.exit("Corrija os dados antes de gerar o site:\n- " + "\n- ".join(erros))
 
 
+def reduzir(origem, destino, largura, qualidade=75):
+    """Grava uma versão WebP leve de uma imagem de estatico/img."""
+    with Image.open(RAIZ / "estatico/img" / origem) as im:
+        im = im.convert("RGB")
+        largura = min(largura, im.width)
+        im.resize((largura, round(im.height * largura / im.width)), Image.LANCZOS).save(SAIDA / "estatico/img" / destino, quality=qualidade, method=6)
+
+
+def gravar_mapa_do_site(endereco):
+    """sitemap.xml e robots.txt, que ajudam os buscadores a achar as páginas."""
+    paginas = sorted(p.relative_to(SAIDA).as_posix() for p in SAIDA.rglob("*.html") if p.name != "404.html")
+    urls = "".join(f"<url><loc>{endereco}{'' if p == 'index.html' else p}</loc></url>\n" for p in paginas)
+    (SAIDA / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n", encoding="utf-8")
+    (SAIDA / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {endereco}sitemap.xml\n", encoding="utf-8")
+
+
+def conjuntos_de_dados(site, camadas):
+    """Descrição dos arquivos no formato do Google Dataset Search (schema.org)."""
+    itens = []
+    for c in camadas:
+        d = {"@type": "Dataset", "name": f"{c['nome']} - Bagé (RS)", "description": f"{c['descricao']} Fonte: {c['fonte']}",
+             "creator": {"@type": "Organization", "name": site["nome"], "url": site["endereco"]}, "isAccessibleForFree": True, "spatialCoverage": "Bagé, Rio Grande do Sul, Brasil",
+             "distribution": {"@type": "DataDownload", "encodingFormat": c["formato"], "contentUrl": f"{site['endereco']}estatico/dados/{c['arquivo']}"}}
+        if c.get("licenca_url"):
+            d["license"] = c["licenca_url"]
+        itens.append(d)
+    return {"@context": "https://schema.org", "@graph": itens}
+
+
 def gravar_dados(ind):
     pasta = SAIDA / "estatico/dados"
     linhas = [("indicador", "ano_ou_categoria", "valor", "unidade", "fonte")]
@@ -99,9 +129,15 @@ def gerar():
     shutil.copytree(RAIZ / "estatico", SAIDA / "estatico")
     (SAIDA / ".nojekyll").write_text("")
     gravar_dados(ind)
+    for largura in (900, 1600):
+        reduzir("bage-aerea.jpg", f"abertura-{largura}.webp", largura, 68)
+    for p in projetos:
+        if p.get("imagem"):
+            p["miniatura"] = "mini-" + Path(p["imagem"]).stem + ".webp"
+            reduzir(p["imagem"], p["miniatura"], 640)
 
     env = Environment(loader=FileSystemLoader(RAIZ / "modelos"), autoescape=select_autoescape(), undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
-    env.globals.update(site=site, eixos=eixos, projetos=projetos, pubs=pubs, ind=ind, camadas=camadas, icone=icone)
+    env.globals.update(site=site, eixos=eixos, projetos=projetos, pubs=pubs, ind=ind, camadas=camadas, icone=icone, conjuntos=conjuntos_de_dados(site, camadas))
     env.filters.update(num=num, data=lambda d: f"{d.day} {MESES[d.month-1]} {d.year}")
 
     def pagina(modelo, destino, **ctx):
@@ -115,6 +151,8 @@ def gerar():
         pagina("eixo.html", f"eixos/{e['id']}.html", e=e)
     for p in projetos:
         pagina("projeto.html", f"projetos/{p['id']}.html", p=p)
+    if site["endereco"]:
+        gravar_mapa_do_site(site["endereco"])
     print(f"Site gerado em {SAIDA}: {len(list(SAIDA.rglob('*.html')))} páginas.")
 
 

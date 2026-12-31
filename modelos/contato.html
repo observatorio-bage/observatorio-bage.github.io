@@ -1,4 +1,4 @@
 {% extends 'base.html' %}{% import 'pecas.html' as x %}
-{% block titulo %}Contato{% endblock %}
+{% block titulo %}Contato{% endblock %}{% block descricao %}Fale com o Observatório de Bagé para propor parcerias, pedir dados ou participar dos projetos.{% endblock %}
 {% block conteudo %}{{ x.capa('Contato', 'Escreva para propor parcerias, pedir dados ou participar dos projetos.') }}
 <section class="bloco"><div class="caixa texto"><h2>E-mail</h2><p class="grande"><a href="mailto:{{ site.contato.email }}">{{ site.contato.email }}</a></p><h2>Endereço</h2><p>{{ site.contato.local }}</p><h2>Na web</h2><ul><li><a href="{{ site.contato.github }}">GitHub</a></li><li><a href="{{ site.contato.lattes }}">Currículo Lattes</a></li><li><a href="{{ site.contato.orcid }}">ORCID</a></li><li><a href="{{ site.contato.grupo }}">Grupo de pesquisa GAIT</a></li></ul></div></section>{% endblock %}

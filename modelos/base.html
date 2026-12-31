@@ -8,6 +8,14 @@
 <meta property="og:title" content="{{ self.titulo() }} | {{ site.nome }}">
 <meta property="og:description" content="{{ self.descricao() }}">
 {% if site.endereco %}<meta property="og:image" content="{{ site.endereco }}estatico/img/bage-aerea.jpg">{% endif %}
+{% if site.endereco and pagina != '404.html' %}
+<link rel="canonical" href="{{ site.endereco }}{{ '' if pagina == 'index.html' else pagina }}">
+<meta property="og:url" content="{{ site.endereco }}{{ '' if pagina == 'index.html' else pagina }}">
+{% endif %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.nome }}">
+<meta name="twitter:card" content="summary_large_image">
+{% if site.google_verificacao %}<meta name="google-site-verification" content="{{ site.google_verificacao }}">{% endif %}
 <meta property="og:locale" content="pt_BR">
 <link rel="icon" href="{{ raiz }}estatico/img/icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{{ raiz }}estatico/css/estilo.css">

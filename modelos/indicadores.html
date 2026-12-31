@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% import 'pecas.html' as x %}
-{% block titulo %}Indicadores{% endblock %}
+{% block titulo %}Indicadores{% endblock %}{% block descricao %}População, distritos, área, PIB e pavimentação de Bagé (RS) em gráficos, com a fonte de cada número.{% endblock %}
 {% block conteudo %}{{ x.capa('Bagé em indicadores', 'População, economia e infraestrutura viária, com a fonte de cada dado.') }}
 <section class="bloco"><div class="caixa paineis">
 <article><h2>População perto da estabilidade desde 1991</h2><p>Bagé tinha {{ ind.populacao[2022]|num }} habitantes em 2022, menos do que os {{ ind.populacao[1991]|num }} de 1991.</p>{{ x.barras(ind.populacao) }}<p class="nota">Habitantes. Fonte: IBGE, Censos Demográficos (SIDRA, tabelas 202 e 4714).</p></article>

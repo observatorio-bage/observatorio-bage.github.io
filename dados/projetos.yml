@@ -47,6 +47,7 @@
     - "Registro de programa de computador no INPI: BR512026004361-1"
     - Versão 1.0 arquivada no Zenodo, com DOI
     - Uso direto no navegador, sem instalação
+  aviso: O PLUVIAH pode demorar um pouco para abrir. Se aparecer uma tela em inglês com o título "Zzzz", clique no botão azul "Yes, get this app back up!" e aguarde.
   equipe: [Alexandro Gularte Schäfer, Heduardo Witkoski Barcelos da Rocha]
   links:
     - {rotulo: Abrir o PLUVIAH, url: "https://pluviah.streamlit.app"}

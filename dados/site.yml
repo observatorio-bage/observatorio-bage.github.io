@@ -1,5 +1,7 @@
 # Deixe vazio: o endereço vem do repositório onde o site é publicado. Preencha só se houver domínio próprio.
 endereco: ""
+# Código da "tag HTML" do Google Search Console (só o valor de content)
+google_verificacao: ""
 nome: Observatório de Bagé
 lema: Geointeligência e Sustentabilidade
 chamada: Dados, território e inovação para apoiar o desenvolvimento sustentável de Bagé.

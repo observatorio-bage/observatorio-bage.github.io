@@ -6,7 +6,7 @@
 {% endmacro %}
 {% macro cartao_projeto(p, raiz, icone) %}
 <a class="projeto" href="{{ raiz }}projetos/{{ p.id }}.html" data-eixo="{{ p.eixo }} {{ p.get('outros_eixos', [])|join(' ') }}" style="--cor:{{ p.e.cor }}">
-{% if p.get('imagem') %}<img src="{{ raiz }}estatico/img/{{ p.imagem }}" alt="" loading="lazy">{% else %}<span class="projeto-icone">{{ icone(p.icone) }}</span>{% endif %}
+{% if p.get('imagem') %}<img src="{{ raiz }}estatico/img/{{ p.miniatura }}" alt="" width="640" height="360" loading="lazy">{% else %}<span class="projeto-icone">{{ icone(p.icone) }}</span>{% endif %}
 <div><h3>{{ p.nome }}</h3><p>{{ p.resumo }}</p><span class="situacao">{{ p.tipo }} · {{ p.situacao }}</span></div></a>
 {% endmacro %}
 {% macro publicacao(b, raiz, ano=True) %}

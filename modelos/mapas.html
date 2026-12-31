@@ -1,8 +1,12 @@
 {% extends 'base.html' %}{% import 'pecas.html' as x %}
-{% block titulo %}Mapas{% endblock %}
+{% block titulo %}Mapas{% endblock %}{% block descricao %}Descubra se a sua rua em Bagé tem asfalto, paralelepípedo, bloco ou não tem pavimento. Mapa interativo das vias e dos distritos.{% endblock %}
 {% block cabeca %}<link rel="stylesheet" href="estatico/leaflet/leaflet.css">{% endblock %}
-{% block conteudo %}{{ x.capa('Mapas', 'Consulte as vias e os limites de Bagé. Clique em uma via ou distrito para ver os dados.') }}
-<section class="bloco"><div class="caixa mapa-grade"><div class="mapa-lado"><fieldset><legend>Camadas</legend>
+{% block conteudo %}{{ x.capa('Mapas', 'Encontre uma rua e veja se ela tem pavimento. Clique no mapa para ver outras vias e os distritos.') }}
+<section class="bloco"><div class="caixa">
+<form class="busca" role="search" id="busca"><label for="rua">Minha rua tem pavimento?</label>
+<div class="busca-linha"><div class="busca-campo"><input type="search" id="rua" name="rua" placeholder="Digite o nome da rua" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugestoes" aria-autocomplete="list"><ul id="sugestoes" role="listbox" aria-label="Ruas encontradas" hidden></ul></div><button class="botao" type="submit">Buscar</button></div></form>
+<div id="resultado" class="resultado" role="status"></div></div>
+<div class="caixa mapa-grade"><div class="mapa-lado"><fieldset><legend>Camadas</legend>
 <label><input type="checkbox" data-camada="vias" checked> Vias por pavimento</label><label><input type="checkbox" data-camada="distritos" checked> Distritos (2022)</label><label><input type="checkbox" data-camada="limite" checked> Limite municipal (2025)</label></fieldset>
 <div class="legenda"><h2>Pavimento</h2><p><i style="background:#00907f"></i>Asfalto</p><p><i style="background:#6d3fb0"></i>Paralelepípedo</p><p><i style="background:#e8671b"></i>Bloco intertravado</p><p><i style="background:#8d7a62"></i>Sem pavimento</p></div>
 <div class="botoes coluna"><button class="botao" type="button" data-ver="cidade">Ver a cidade</button><button class="botao vazado" type="button" data-ver="municipio">Ver o município</button></div></div>

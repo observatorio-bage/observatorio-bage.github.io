@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% import 'pecas.html' as x %}
-{% block titulo %}Publicações{% endblock %}
+{% block titulo %}Publicações{% endblock %}{% block descricao %}Livros, softwares e trabalhos em eventos sobre Bagé e região publicados pelos projetos do Observatório de Bagé.{% endblock %}
 {% block conteudo %}{{ x.capa('Publicações', 'Trabalhos, livros e softwares publicados pelos projetos do ' ~ site.nome ~ '.') }}
 <section class="bloco"><div class="caixa"><div class="filtros" data-filtro="tipo" role="group" aria-label="Filtrar por tipo"><button type="button" aria-pressed="true" value="">Todas</button>{% for t in pubs|map(attribute='tipo')|unique|sort %}<button type="button" aria-pressed="false" value="{{ t }}">{{ t }}</button>{% endfor %}</div>
 {% for ano, grupo in pubs|groupby('ano')|reverse %}<div class="ano"><h2>{{ ano }}</h2><ul class="pubs">{% for b in grupo %}{{ x.publicacao(b, raiz, False) }}{% endfor %}</ul></div>{% endfor %}
