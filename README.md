@@ -13,6 +13,7 @@ O conteúdo fica em arquivos de texto na pasta `dados/`. Não é preciso mexer e
 | Equipe, história, novidades, parceiros e contato | `dados/site.yml` |
 | Textos dos eixos | `dados/eixos.yml` |
 | Indicadores | `dados/indicadores.yml` |
+| Eventos climáticos extremos e maiores chuvas | `dados/eventos.yml` (todo evento precisa de fonte) |
 | Arquivos para baixar e explicação dos campos | `dados/camadas.yml` e `estatico/dados/` (as planilhas são geradas sozinhas) |
 | Imagem de abertura | `estatico/img/abertura.png` |
 

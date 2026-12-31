@@ -42,7 +42,7 @@ def endereco_publico(definido):
     return base if repo == f"{dono}.github.io" else f"{base}{os.environ['GITHUB_REPOSITORY'].split('/')[1]}/"
 
 
-def conferir(eixos, projetos, pubs):
+def conferir(eixos, projetos, pubs, eventos):
     """Para a geração quando um cadastro aponta para algo que não existe."""
     ids_e, ids_p = {e["id"] for e in eixos}, {p["id"] for p in projetos}
     erros = []
@@ -57,6 +57,12 @@ def conferir(eixos, projetos, pubs):
             erros.append(f"publicação '{b['titulo']}': projeto desconhecido '{b['projeto']}'")
         if not b.get("projeto") and b.get("eixo") not in ids_e:
             erros.append(f"publicação '{b['titulo']}': informe um projeto ou um eixo válido")
+        for e in b.get("outros_eixos", []):
+            if e not in ids_e:
+                erros.append(f"publicação '{b['titulo']}': eixo desconhecido '{e}'")
+    for v in eventos["eventos"]:
+        if not v.get("fontes"):
+            erros.append(f"evento '{v['titulo']}': informe pelo menos uma fonte")
     if erros:
         sys.exit("Corrija os dados antes de gerar o site:\n- " + "\n- ".join(erros))
 
@@ -118,7 +124,7 @@ def conjuntos_de_dados(site, camadas):
     return {"@context": "https://schema.org", "@graph": itens}
 
 
-def gravar_dados(ind, camadas_info, endereco):
+def gravar_dados(ind, camadas_info, eventos, endereco):
     pasta = SAIDA / "estatico/dados"
     linhas = [("indicador", "ano_ou_categoria", "valor", "unidade", "fonte")]
     linhas += [("População residente", a, v, "pessoas", "IBGE, Censos (SIDRA 202 e 4714)") for a, v in ind["populacao"].items()]
@@ -145,13 +151,16 @@ def gravar_dados(ind, camadas_info, endereco):
         ("Trechos", ["via", "pavimento", "trecho_km"], sorted([p["via"], p["pavimento"], p["trecho_km"]] for p in props("vias")))], endereco)
     gravar_planilha(info["distritos"], [("Distritos", list(info["distritos"]["campos"]), [[p[c] for c in info["distritos"]["campos"]] for p in props("distritos")])], endereco)
     gravar_planilha(info["indicadores"], [("Indicadores", list(linhas[0]), linhas[1:])], endereco)
+    gravar_planilha(info["eventos"], [
+        ("Eventos", list(info["eventos"]["campos"]), [[v["inicio"], v["quando"], v["tipo"], v["titulo"], v["texto"], "; ".join(f["nome"] for f in v["fontes"]), " ".join(f["url"] for f in v["fontes"])] for v in eventos["eventos"]]),
+        ("Maiores chuvas", ["Dia", "Chuva (mm)"], [[d, mm] for d, mm in eventos["chuvas"].items()])], endereco)
     (pasta / "camadas.js").write_text("window.CAMADAS=" + json.dumps(camadas, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 def gerar():
     site, eixos, projetos, pubs = ler("site"), ler("eixos"), ler("projetos"), ler("publicacoes")
-    ind, camadas = ler("indicadores"), ler("camadas")
-    conferir(eixos, projetos, pubs)
+    ind, camadas, eventos = ler("indicadores"), ler("camadas"), ler("eventos")
+    conferir(eixos, projetos, pubs, eventos)
     site["endereco"] = endereco_publico(site["endereco"])
     por_eixo = {e["id"]: e for e in eixos}
     for p in projetos:
@@ -165,13 +174,13 @@ def gerar():
         b["e"] = b["p"]["e"] if b["p"] else por_eixo[b["eixo"]]
     for e in eixos:
         e["projetos"] = [p for p in projetos if e["id"] in [p["eixo"], *p.get("outros_eixos", [])]]
-        e["pubs"] = [b for b in pubs if b["e"] is e]
+        e["pubs"] = [b for b in pubs if b["e"] is e or e["id"] in b.get("outros_eixos", [])]
 
     if SAIDA.exists():
         shutil.rmtree(SAIDA)
     shutil.copytree(RAIZ / "estatico", SAIDA / "estatico")
     (SAIDA / ".nojekyll").write_text("")
-    gravar_dados(ind, camadas, site["endereco"])
+    gravar_dados(ind, camadas, eventos, site["endereco"])
     for largura in (900, 1600):
         reduzir("abertura.png", f"abertura-{largura}.webp", largura, 68)
     for p in projetos:
@@ -180,7 +189,7 @@ def gerar():
             reduzir(p["imagem"], p["miniatura"], 640)
 
     env = Environment(loader=FileSystemLoader(RAIZ / "modelos"), autoescape=select_autoescape(), undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
-    env.globals.update(site=site, eixos=eixos, projetos=projetos, pubs=pubs, ind=ind, camadas=camadas, icone=icone, conjuntos=conjuntos_de_dados(site, camadas))
+    env.globals.update(site=site, eixos=eixos, projetos=projetos, pubs=pubs, ind=ind, camadas=camadas, eventos=eventos, icone=icone, conjuntos=conjuntos_de_dados(site, camadas))
     env.filters.update(num=num, data=lambda d: f"{d.day} {MESES[d.month-1]} {d.year}")
 
     def pagina(modelo, destino, **ctx):

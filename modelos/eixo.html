@@ -3,6 +3,7 @@
 {% block conteudo %}{{ x.capa(e.nome, e.curto, icone(e.icone), e.cor) }}
 <section class="bloco"><div class="caixa duas"><div class="texto"><h2>Apresentação</h2><p>{{ e.apresentacao }}</p><h2>Objetivo</h2><p>{{ e.objetivo }}</p></div>
 <aside><h2>Temas</h2><ul class="simples">{% for t in e.temas %}<li>{{ t }}</li>{% endfor %}</ul></aside></div></section>
+{% if e.id == 'eventos-extremos' %}{% include 'eventos.html' %}{% endif %}
 <section class="bloco claro"><div class="caixa"><h2>Projetos</h2>{% if e.projetos %}<div class="projetos">{% for p in e.projetos %}{{ x.cartao_projeto(p, raiz, icone) }}{% endfor %}</div>{% endif %}
 <p class="frentes"><b>{{ 'Outras frentes do eixo' if e.projetos else 'Frentes de trabalho previstas' }}:</b> {{ e.frentes|join('; ')|lower }}.</p></div></section>
 {% if e.pubs %}<section class="bloco"><div class="caixa"><h2>Publicações</h2><ul class="pubs">{% for b in e.pubs %}{{ x.publicacao(b, raiz) }}{% endfor %}</ul></div></section>{% endif %}

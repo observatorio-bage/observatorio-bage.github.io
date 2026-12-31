@@ -1,0 +1,76 @@
+# Eventos climáticos extremos em Bagé, do mais recente para o mais antigo. Aparecem na página do eixo e na planilha.
+# tipo: Enxurrada | Granizo | Vendaval | Estiagem
+# Todo evento precisa de pelo menos uma fonte com link.
+atualizado: 30 de dezembro de 2026
+
+eventos:
+  - inicio: 2026-12-25
+    quando: 25 de dezembro de 2026
+    tipo: Enxurrada
+    titulo: Enxurrada de Natal
+    texto: O Arroio Bagé transbordou no bairro Castro Alves e houve alagamentos em outros bairros, segundo a imprensa. A Prefeitura decretou situação de emergência por 180 dias.
+    fontes:
+      - {nome: Jornal Minuano, url: "https://www.jornalminuano.com.br/noticia/2026/12/29/prefeitura-de-bage-decreta-situacao-de-emergencia"}
+      - {nome: MetSul, url: "https://metsul.com/2026-12-25-chuva-rs-alagamentos/"}
+  - inicio: 2026-07-17
+    quando: 17 a 20 de julho de 2026
+    tipo: Vendaval
+    titulo: Vento forte e chuva
+    texto: O vento arrancou telhados e mais de 40 casas precisaram de lona. No dia 20, a Defesa Civil registrou 110 mm de chuva. Houve decreto de situação de emergência.
+    fontes:
+      - {nome: Jornal do Comércio, url: "https://www.jornaldocomercio.com/jornal-cidades/2026/07/1257419-bage-decreta-situacao-de-emergencia-apos-rajadas-de-vento-severas.html"}
+  - inicio: 2026-01-01
+    quando: Janeiro a março de 2026
+    tipo: Estiagem
+    titulo: Racionamento de água
+    texto: O racionamento começou no fim de janeiro e continuava no fim de março. Foi o 12º em Bagé desde 2005.
+    fontes:
+      - {nome: Jornal do Comércio, url: "https://www.jornaldocomercio.com/jornal-cidades/2026/03/1242698-estiagem-mantem-racionamento-e-pressiona-abastecimento-em-bage.html"}
+  - inicio: 2025-02-28
+    quando: Fevereiro e março de 2025
+    tipo: Estiagem
+    titulo: Estiagem com situação de emergência
+    texto: A Prefeitura decretou situação de emergência em 28 de fevereiro, reconhecida pelo Estado e pela União em março. A cidade ficava 12 horas por dia sem água.
+    fontes:
+      - {nome: Jornal do Comércio, url: "https://www.jornaldocomercio.com/jcsul/2025/03/1195722-uniao-reconhece-emergencia-em-bage-e-outras-33-cidades-gauchas-pela-estiagem.html"}
+  - inicio: 2023-09-23
+    quando: 23 de setembro de 2023
+    tipo: Granizo
+    titulo: Granizo atinge milhares de casas
+    texto: A Defesa Civil municipal estimou cerca de 5 mil casas atingidas. O granizo caiu de madrugada, destelhou casas e danificou veículos.
+    fontes:
+      - {nome: Portal Farrapo, url: "https://farrapo.com.br/noticias-detalhe/12/regiao/32023/chuva-de-granizo-danifica-mais-de-5-mil-casas-em-bage.html"}
+      - {nome: Defesa Civil do RS, url: "https://www.estado.rs.gov.br/upload/arquivos//eventos-adversos-21-a-28-set-2023-dc.pdf"}
+  - inicio: 2023-08-23
+    quando: 23 de agosto de 2023
+    tipo: Granizo
+    titulo: Temporal com granizo
+    texto: Cerca de 50 famílias tiveram a casa danificada, na estimativa inicial da Prefeitura, e 9 mil clientes ficaram sem energia.
+    fontes:
+      - {nome: Jornal Minuano, url: "https://jornalminuano.com.br/noticia/2023/08/24/temporal-com-granizo-destroi-telhados-e-deixa-regiao-sem-energia-eletrica"}
+  - inicio: 2019-01-09
+    quando: 9 de janeiro de 2019
+    tipo: Enxurrada
+    titulo: O dia mais chuvoso de 2007 a 2025
+    texto: A estação do INMET registrou 175,2 mm em um dia, o maior valor entre 2007 e 2025. Houve alagamento, casas destelhadas e situação de emergência.
+    fontes:
+      - {nome: "Defesa Civil do RS, 10 de janeiro", url: "https://estado.rs.gov.br/upload/arquivos//boletim-10-jan-19-17h.pdf"}
+      - {nome: "Defesa Civil do RS, 22 de janeiro", url: "https://estado.rs.gov.br/upload/arquivos//boletim-informativo-22-01.pdf"}
+      - {nome: "INMET, estação A827", url: "https://portal.inmet.gov.br/dadoshistoricos"}
+  - inicio: 2009-11-18
+    quando: 18 de novembro de 2009
+    tipo: Enxurrada
+    titulo: Mais de 700 pessoas fora de casa
+    texto: O registro oficial soma 722 pessoas desabrigadas ou desalojadas, o maior número em Bagé entre 1991 e 2024.
+    fontes:
+      - {nome: "ANA, Atlas de Risco a Inundações do RS", url: "https://metadados.snirh.gov.br/geonetwork/srv/api/records/62980619-ed9f-44f3-910c-2177af70c73a/attachments/Planilha_Atlas_RS.xlsx"}
+
+# Dias com 100 mm de chuva ou mais na estação A827 do INMET, de 2007 a 2025 (soma das 24 horas do dia, horário de Brasília).
+chuvas:
+  9 jan 2019: 175.2
+  10 abr 2017: 125.0
+  19 jul 2015: 120.8
+  16 mar 2014: 108.0
+  11 nov 2023: 106.6
+  14 jan 2014: 103.8
+  12 mai 2017: 102.0

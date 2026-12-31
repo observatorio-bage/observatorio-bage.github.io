@@ -29,6 +29,7 @@
   nome: PLUVIAH
   subtitulo: Plataforma de Análise Pluviométrica e Hidráulica
   eixo: recursos-hidricos
+  outros_eixos: [eventos-extremos]
   tipo: Software
   situacao: No ar
   destaque: true
@@ -101,6 +102,7 @@
   nome: HydroSafe
   subtitulo: Inteligência para segurança hídrica
   eixo: recursos-hidricos
+  outros_eixos: [eventos-extremos]
   tipo: Protótipo
   situacao: Em desenvolvimento
   imagem: hydrosafe.jpg

@@ -1,4 +1,4 @@
 {% extends 'base.html' %}{% import 'pecas.html' as x %}
-{% block titulo %}Eixos temáticos{% endblock %}{% block descricao %}Os eixos do Observatório de Bagé: mobilidade, água, meio ambiente, planejamento urbano, dados abertos e educação.{% endblock %}
+{% block titulo %}Eixos temáticos{% endblock %}{% block descricao %}Os eixos do Observatório de Bagé: mobilidade, água, meio ambiente, planejamento urbano, dados abertos, educação e eventos extremos.{% endblock %}
 {% block conteudo %}{{ x.capa('Eixos temáticos', 'O ' ~ site.nome ~ ' está organizado em ' ~ eixos|length ~ ' eixos, que reúnem os projetos, os dados e as publicações.') }}
 <section class="bloco"><div class="caixa"><h2 class="so-leitor">Lista de eixos</h2><div class="eixos amplo">{% for e in eixos %}{{ x.cartao_eixo(e, raiz, icone) }}{% endfor %}</div></div></section>{% endblock %}

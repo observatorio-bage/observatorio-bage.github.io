@@ -58,3 +58,20 @@
     fonte: De onde veio o número.
   limites: O PIB está em valores de cada ano, sem descontar a inflação.
   citar: "Observatório de Bagé. Indicadores do município de Bagé (RS), com dados do IBGE e do GeoVias Bagé-RS."
+- id: eventos
+  nome: Eventos climáticos extremos
+  descricao: Lista de enxurradas, granizo, vendavais e estiagens em Bagé, com a fonte de cada registro, e os dias de maior chuva.
+  fonte: Imprensa, Defesa Civil do RS, ANA e INMET. Cada linha indica a sua.
+  data: Eventos de 2009 a 2026 e chuva de 2007 a 2025
+  licenca: Uso livre com citação da fonte.
+  planilha: eventos_bage.xlsx
+  campos:
+    inicio: Data de início. Nas estiagens, é aproximada.
+    quando: Data ou período por extenso.
+    tipo: Enxurrada, Granizo, Vendaval ou Estiagem.
+    titulo: Nome curto do evento.
+    descricao: O que foi registrado.
+    fontes: De onde veio a informação.
+    links: Endereço de cada fonte.
+  limites: A lista está em construção e não traz todos os eventos. Estimativas feitas logo após um evento podem ter sido corrigidas depois.
+  citar: "Observatório de Bagé. Eventos climáticos extremos em Bagé (RS)."
