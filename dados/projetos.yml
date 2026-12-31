@@ -97,12 +97,14 @@
   icone: leaf
   resumo: Mapeamento de construções em Áreas de Preservação Permanente na bacia do Arroio Tábua.
   o_que_e: "Um estudo que localizou construções em áreas protegidas por lei na bacia do Arroio Tábua, como as margens de cursos d'água. Essas áreas são chamadas de Áreas de Preservação Permanente, ou APPs."
-  por_que_importa: "Construções muito perto da água podem ficar mais expostas a enchentes e prejudicar o arroio. O mapa mostra onde é preciso olhar com mais atenção."
+  por_que_importa: "A lei federal protege as margens dos arroios porque elas ajudam a conservar a água, o solo, as plantas e os animais. Em regra, nos cursos d'água com menos de 10 metros de largura, essa faixa é de 30 metros de cada lado, e só se pode construir nela em casos previstos em lei. Construções muito perto da água também podem ficar mais expostas a enchentes. O mapa mostra onde é preciso olhar com mais atenção."
   descricao:
     - O estudo mapeou edificações situadas em Áreas de Preservação Permanente (APPs) na bacia hidrográfica do Arroio Tábua, em Bagé.
   resultados:
     - Trabalho apresentado no Contecc 2025, em Vitória (ES)
   equipe: [Camila Oliveira de Leon, Alexandro Gularte Schäfer]
+  links:
+    - {rotulo: "Lei federal nº 12.651/2012", url: "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm"}
 - id: pluviah
   nome: PLUVIAH
   subtitulo: Plataforma de Análise Pluviométrica e Hidráulica
