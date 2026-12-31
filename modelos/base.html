@@ -29,13 +29,13 @@
     <a class="marca" href="{{ raiz }}index.html" aria-label="{{ site.nome }}, página inicial">{% with gid='t' %}{% include 'marca.svg.html' %}{% endwith %}<span><b>{{ site.nome }}</b><small>{{ site.lema }}</small></span></a>
     <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">{{ icone('menu') }}<span>Menu</span></button>
     <nav id="menu" aria-label="Principal">
-      {% for arq, nome, filhas in [('index.html','Início',[]),('dados.html','Dados sobre Bagé',['mapas.html','indicadores.html','dados-e-sistemas.html']),('projetos.html','Projetos',['projetos/']),('eixos.html','Eixos',['eixos/']),('publicacoes.html','Publicações',[]),('sobre.html','Sobre',['equipe.html','contato.html'])] %}
+      {% for arq, nome, filhas in [('index.html','Início',[]),('dados.html','Dados sobre Bagé',['mapas.html','agua.html','indicadores.html','dados-e-sistemas.html']),('projetos.html','Projetos',['projetos/']),('eixos.html','Eixos',['eixos/']),('publicacoes.html','Publicações',[]),('sobre.html','Sobre',['equipe.html','contato.html'])] %}
       <a href="{{ raiz }}{{ arq }}"{% if pagina == arq %} aria-current="page"{% elif filhas and pagina.startswith(filhas|first) or pagina in filhas %} class="secao"{% endif %}>{{ nome }}</a>
       {% endfor %}
     </nav>
   </div>
 </header>
-{% for grupo in [[('dados.html','Visão geral'),('mapas.html','Mapa das ruas'),('indicadores.html','Indicadores'),('dados-e-sistemas.html','Baixar dados')],[('sobre.html','O Observatório'),('equipe.html','Equipe'),('contato.html','Contato')]] if pagina in grupo|map('first')|list %}
+{% for grupo in [[('dados.html','Visão geral'),('mapas.html','Mapa das ruas'),('agua.html','Arroios e chuva'),('indicadores.html','Indicadores'),('dados-e-sistemas.html','Baixar dados')],[('sobre.html','O Observatório'),('equipe.html','Equipe'),('contato.html','Contato')]] if pagina in grupo|map('first')|list %}
 <nav class="submenu" aria-label="Nesta seção"><div class="caixa">{% for arq, nome in grupo %}<a href="{{ arq }}"{% if pagina == arq %} aria-current="page"{% endif %}>{{ nome }}</a>{% endfor %}</div></nav>
 {% endfor %}
 <main id="conteudo">
@@ -47,7 +47,7 @@
       <div class="marca">{% with gid='r' %}{% include 'marca.svg.html' %}{% endwith %}<span><b>{{ site.nome }}</b><small>{{ site.lema }}</small></span></div>
       <p>{{ site.resumo }}</p>
     </div>
-    <div><h2>Navegue</h2><ul class="colunas">{% for arq, nome in [('index.html','Início'),('mapas.html','Mapa das ruas'),('indicadores.html','Indicadores'),('dados-e-sistemas.html','Baixar dados'),('projetos.html','Projetos'),('eixos.html','Eixos'),('publicacoes.html','Publicações'),('sobre.html','Sobre'),('equipe.html','Equipe'),('contato.html','Contato')] %}<li><a href="{{ raiz }}{{ arq }}">{{ nome }}</a></li>{% endfor %}</ul></div>
+    <div><h2>Navegue</h2><ul class="colunas">{% for arq, nome in [('index.html','Início'),('mapas.html','Mapa das ruas'),('agua.html','Arroios e chuva'),('indicadores.html','Indicadores'),('dados-e-sistemas.html','Baixar dados'),('projetos.html','Projetos'),('eixos.html','Eixos'),('publicacoes.html','Publicações'),('sobre.html','Sobre'),('equipe.html','Equipe'),('contato.html','Contato')] %}<li><a href="{{ raiz }}{{ arq }}">{{ nome }}</a></li>{% endfor %}</ul></div>
     <div><h2>Contato</h2><ul><li><a href="mailto:{{ site.contato.email }}">{{ site.contato.email }}</a></li><li>{{ site.contato.local }}</li><li><a href="{{ site.contato.github }}">GitHub</a></li></ul></div>
     <div><h2>Realização</h2><img src="{{ raiz }}estatico/img/unipampa.jpg" alt="Universidade Federal do Pampa" width="150" height="102" loading="lazy"></div>
   </div>

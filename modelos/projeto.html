@@ -2,10 +2,16 @@
 {% block titulo %}{{ p.nome }}{% endblock %}{% block descricao %}{{ p.resumo }}{% endblock %}
 {% block conteudo %}{{ x.capa(p.nome, p.subtitulo, '', p.e.cor) }}
 <section class="bloco"><div class="caixa duas"><div class="texto">
+{% if p.pai %}<p class="aviso">Este trabalho faz parte do projeto <a href="{{ p.pai.id }}.html">{{ p.pai.nome }}</a>.</p>{% endif %}
+{% if p.get('o_que_e') %}<h2>O que é</h2><p class="abre">{{ p.o_que_e }}</p>{% if p.get('por_que_importa') %}<h2>Por que importa para Bagé</h2><p class="abre">{{ p.por_que_importa }}</p>{% endif %}{% endif %}
+{% if p.partes %}<h2>Estudos deste projeto</h2><ul class="simples partes">{% for q in p.partes %}<li><h3><a href="{{ q.id }}.html">{{ q.nome }}</a></h3><p>{{ q.resumo }}</p></li>{% endfor %}</ul>{% endif %}
+{% if p.get('o_que_e') %}<h2 class="tecnica">Para técnicos e pesquisadores</h2>{% endif %}
 {% for d in p.descricao %}<p>{{ d }}</p>{% endfor %}
 {% if p.get('imagem') %}<figure><img src="{{ raiz }}estatico/img/{{ p.imagem }}" alt="{{ p.legenda }}"><figcaption>{{ p.legenda }}</figcaption></figure>{% endif %}
-{% if p.get('objetivos') %}<h2>Objetivos</h2><ul>{% for o in p.objetivos %}<li>{{ o }}</li>{% endfor %}</ul>{% endif %}
-{% if p.get('resultados') %}<h2>Resultados</h2><ul>{% for r in p.resultados %}<li>{{ r }}</li>{% endfor %}</ul>{% endif %}
+{% set h = 'h3' if p.get('o_que_e') else 'h2' %}
+{% if p.get('etapas') %}<{{ h }}>Etapas</{{ h }}><ol>{% for t in p.etapas %}<li><b>{{ t.nome }}.</b> {{ t.texto }}</li>{% endfor %}</ol>{% endif %}
+{% if p.get('objetivos') %}<{{ h }}>Objetivos</{{ h }}><ul>{% for o in p.objetivos %}<li>{{ o }}</li>{% endfor %}</ul>{% endif %}
+{% if p.get('resultados') %}<{{ h }}>Resultados</{{ h }}><ul>{% for r in p.resultados %}<li>{{ r }}</li>{% endfor %}</ul>{% endif %}
 {% if p.id == 'geovias' %}<p><a href="{{ raiz }}mapas.html">Ver as vias no mapa</a></p>{% endif %}
 </div><aside>
 {% if p.get('links') %}<div class="botoes coluna">{% for l in p.links %}<a class="botao{% if not loop.first %} vazado{% endif %}" href="{{ l.url if l.externo else raiz ~ l.url }}">{{ l.rotulo }}{% if l.externo %} {{ icone('external-link') }}{% endif %}</a>{% endfor %}</div>{% endif %}

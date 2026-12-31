@@ -1,5 +1,7 @@
 {% extends 'base.html' %}{% import 'pecas.html' as x %}
-{% block titulo %}Projetos{% endblock %}{% block descricao %}Projetos de pesquisa, ensino e extensão sobre Bagé: GeoVias, PLUVIAH, SISGAR, mananciais e outros.{% endblock %}
+{% block titulo %}Projetos{% endblock %}{% block descricao %}Projetos de pesquisa, ensino e extensão sobre Bagé: GeoVias, recursos hídricos, PLUVIAH, SISGAR e outros.{% endblock %}
 {% block conteudo %}{{ x.capa('Projetos', 'Sistemas, pesquisas e produtos desenvolvidos sobre Bagé.') }}
 <section class="bloco"><div class="caixa"><div class="filtros" data-filtro="eixo" role="group" aria-label="Filtrar por eixo"><button type="button" aria-pressed="true" value="">Todos</button>{% for e in eixos if e.projetos %}<button type="button" aria-pressed="false" value="{{ e.id }}">{{ e.nome }}</button>{% endfor %}</div>
-<h2 class="so-leitor">Lista de projetos</h2><div class="projetos">{% for p in projetos %}{{ x.cartao_projeto(p, raiz, icone) }}{% endfor %}</div></div></section>{% endblock %}
+<div class="grupo"><h2>Projetos principais</h2><div class="projetos cinco">{% for p in projetos if not p.get('menor') and not p.pai %}{{ x.cartao_projeto(p, raiz, icone) }}{% endfor %}</div></div>
+{% for m in projetos if m.partes %}<div class="grupo"><h2>Estudos de {{ m.nome }}</h2><div class="projetos">{% for p in m.partes %}{{ x.cartao_projeto(p, raiz, icone) }}{% endfor %}</div></div>{% endfor %}
+<div class="grupo"><h2>Outros trabalhos</h2><div class="projetos">{% for p in projetos if p.get('menor') %}{{ x.cartao_projeto(p, raiz, icone) }}{% endfor %}</div></div></div></section>{% endblock %}

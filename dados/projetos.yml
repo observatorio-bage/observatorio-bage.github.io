@@ -1,3 +1,7 @@
+# Ordem da lista = ordem no site.
+# destaque: aparece na página inicial.  menor: true = entra em "Outros trabalhos".
+# dentro_de: id do projeto principal de que este faz parte.
+# o_que_e e por_que_importa: abertura em linguagem simples. descricao em diante é a parte técnica.
 - id: geovias
   nome: GeoVias Bagé-RS
   subtitulo: Vias e pavimentação urbana
@@ -8,9 +12,15 @@
   imagem: geovias.jpg
   legenda: Vias de Bagé por tipo de pavimento. Dados do GeoVias, com base no OpenStreetMap.
   resumo: Base de dados, mapas e gráficos sobre a extensão e o pavimento das vias da cidade.
+  o_que_e: "Um mapa das ruas de Bagé que mostra quais têm asfalto, paralelepípedo ou bloco e quais ainda são de terra. Qualquer pessoa pode procurar a própria rua."
+  por_que_importa: "De cada dez quilômetros de rua mapeados na cidade, cerca de seis não têm pavimento. Saber onde eles estão ajuda a escolher onde investir primeiro e permite ao morador acompanhar a situação do seu bairro."
   descricao:
     - O GeoVias Bagé-RS é um sistema de informações sobre as vias e a pavimentação urbana de Bagé. Ele integra dados do OpenStreetMap, bases da Prefeitura, levantamentos de campo e imagens de satélite.
     - Foi desenvolvido na Unipampa, com apoio do edital PROFEXT, e pode ser usado em pesquisas, relatórios técnicos e decisões de planejamento.
+  etapas:
+    - {nome: Rede viária, texto: "Levantamento e correção do traçado e dos nomes das ruas, base de todo o resto."}
+    - {nome: Pavimentação, texto: "Classificação de cada trecho por tipo de pavimento."}
+    - {nome: Mapas e indicadores, texto: "Publicação dos mapas, dos gráficos e dos números por rua e por bairro."}
   objetivos:
     - Reunir e padronizar dados viários de diferentes fontes
     - Atualizar a extensão e o tipo de pavimento das vias urbanas
@@ -25,6 +35,74 @@
   links:
     - {rotulo: Abrir o GeoVias, url: "https://alexandrogschafer.github.io/GeoViasOS/"}
     - {rotulo: Código no GitHub, url: "https://github.com/Alexandrogschafer/GeoViasOS"}
+- id: recursos-hidricos-bage
+  nome: Recursos hídricos de Bagé
+  subtitulo: Rios, arroios, barragens, poços e chuva do município
+  eixo: recursos-hidricos
+  outros_eixos: [meio-ambiente, eventos-extremos]
+  tipo: Pesquisa
+  situacao: Em andamento
+  destaque: true
+  icone: droplets
+  resumo: Base única sobre a água do município, com arroios, bacias, barragens, poços e chuva.
+  o_que_e: "Um trabalho que junta, em um só lugar, os dados sobre a água do município: arroios, bacias, barragens, poços e chuva. A primeira parte aberta ao público é o mapa dos arroios da cidade e a chuva de cada mês."
+  por_que_importa: "A água que abastece a cidade vem de barragens, e os arroios que cruzam os bairros podem transbordar quando chove muito. Saber por onde a água passa e quanto chove ajuda a cuidar dos dois problemas."
+  descricao:
+    - O projeto reúne, confere e organiza os dados sobre recursos hídricos de Bagé, vindos de órgãos oficiais e de levantamentos próprios.
+    - A base completa ainda está em conferência. Cada parte é publicada neste site depois de conferida e com o uso autorizado pela fonte.
+  objetivos:
+    - Reunir em uma só base rios, bacias, barragens, poços, estações e chuva
+    - Conferir a posição, o nome e a qualidade de cada dado
+    - Apoiar estudos sobre abastecimento, drenagem urbana e eventos extremos
+  resultados:
+    - Mapa dos arroios da cidade, com nomes e extensão mapeada
+    - Contorno provisório da bacia do Arroio Bagé e de quatro sub-bacias
+    - Chuva mensal medida pelo INMET em Bagé desde 1961
+  equipe: [Alexandro Gularte Schäfer]
+  links:
+    - {rotulo: Ver os arroios e a chuva, url: "agua.html"}
+- id: arvorezinha
+  nome: Bacia da Arvorezinha e mananciais
+  subtitulo: Fontes de abastecimento de água de Bagé
+  dentro_de: recursos-hidricos-bage
+  eixo: recursos-hidricos
+  outros_eixos: [meio-ambiente]
+  tipo: Pesquisa
+  situacao: Em andamento
+  icone: waves
+  resumo: Estudos das bacias que abastecem Bagé, como relevo, drenagem e uso da terra.
+  o_que_e: "Uma pesquisa sobre as áreas de onde vem a água que abastece Bagé, com destaque para as barragens da Arvorezinha e do Piraí. Ela mapeia o relevo, os cursos d'água e o uso da terra ao redor."
+  por_que_importa: "O que acontece no entorno das barragens, como mudanças na vegetação e nas lavouras, afeta a água que chega às torneiras. Conhecer essas áreas é o primeiro passo para cuidar delas."
+  descricao:
+    - A pesquisa estuda as bacias de contribuição dos mananciais de abastecimento de Bagé, com destaque para a Barragem da Arvorezinha e a do Piraí.
+    - O trabalho delimita as bacias, caracteriza o relevo e a drenagem e acompanha as mudanças de uso e cobertura da terra, para apoiar a conservação da água.
+  objetivos:
+    - Delimitar as bacias de contribuição e a rede de drenagem
+    - Caracterizar a morfometria das bacias
+    - Mapear a dinâmica de uso e cobertura da terra
+    - Acompanhar a superfície de água das barragens
+  resultados:
+    - Dois trabalhos apresentados no XXI Simpósio Brasileiro de Sensoriamento Remoto, em 2025
+  equipe: [Alexandro Gularte Schäfer]
+  links:
+    - {rotulo: Repositório da pesquisa, url: "https://github.com/Alexandrogschafer/Bage_WaterSources_Research"}
+- id: edificacoes-app
+  nome: Edificações em APP
+  subtitulo: Bacia do Arroio Tábua
+  dentro_de: recursos-hidricos-bage
+  eixo: meio-ambiente
+  outros_eixos: [recursos-hidricos]
+  tipo: Pesquisa
+  situacao: Resultados publicados
+  icone: leaf
+  resumo: Mapeamento de construções em Áreas de Preservação Permanente na bacia do Arroio Tábua.
+  o_que_e: "Um estudo que localizou construções em áreas protegidas por lei na bacia do Arroio Tábua, como as margens de cursos d'água. Essas áreas são chamadas de Áreas de Preservação Permanente, ou APPs."
+  por_que_importa: "Construções muito perto da água podem ficar mais expostas a enchentes e prejudicar o arroio. O mapa mostra onde é preciso olhar com mais atenção."
+  descricao:
+    - O estudo mapeou edificações situadas em Áreas de Preservação Permanente (APPs) na bacia hidrográfica do Arroio Tábua, em Bagé.
+  resultados:
+    - Trabalho apresentado no Contecc 2025, em Vitória (ES)
+  equipe: [Camila Oliveira de Leon, Alexandro Gularte Schäfer]
 - id: pluviah
   nome: PLUVIAH
   subtitulo: Plataforma de Análise Pluviométrica e Hidráulica
@@ -36,6 +114,8 @@
   imagem: pluviah.jpg
   legenda: Página inicial do PLUVIAH.
   resumo: Software livre que vai da série de chuva ao dimensionamento de condutos, canais e reservatórios.
+  o_que_e: "Um programa gratuito, usado pelo navegador, que calcula quanta chuva pode cair e que tamanho devem ter canos, canais e reservatórios para dar conta dela. Ele mostra o passo a passo de cada conta."
+  por_que_importa: "O programa já vem com dados de chuva medidos na cidade desde 2007. Estudantes e técnicos podem estudar a drenagem com a chuva daqui, e não com a de outra região."
   descricao:
     - O PLUVIAH é um software livre para estudar e praticar hidrologia e drenagem urbana. Cada etapa traz a explicação e a memória de cálculo.
     - O programa inclui a série horária de chuva da estação do INMET em Bagé (A827), de 2007 a 2025. Ele calcula seções pontuais e serve ao ensino e a análises preliminares; não dimensiona uma rede completa de drenagem.
@@ -64,6 +144,8 @@
   imagem: sisgar-logo.jpg
   legenda: Marca do SISGAR.
   resumo: Estima área, cota e volume de reservatórios e simula cenários de consumo e depleção.
+  o_que_e: "Um programa em desenvolvimento que estima quanta água há em uma barragem, a partir de imagens de satélite e de medições do nível. Ele também simula quanto tempo a água dura conforme o consumo."
+  por_que_importa: "A cidade depende de barragens para o abastecimento e já passou por vários racionamentos. Acompanhar o volume de água ajuda a agir antes que ela falte."
   descricao:
     - O SISGAR é uma plataforma aberta para análise, simulação e gestão de reservatórios. Ela combina imagens de satélite, curvas cota-volume e leituras de réguas.
   objetivos:
@@ -75,51 +157,38 @@
   equipe: [Alexandro Gularte Schäfer]
   links:
     - {rotulo: Código no GitHub, url: "https://github.com/Alexandrogschafer/SISGAR"}
-- id: arvorezinha
-  nome: Bacia da Arvorezinha e mananciais
-  subtitulo: Fontes de abastecimento de água de Bagé
-  eixo: recursos-hidricos
-  outros_eixos: [meio-ambiente]
+- id: dados-municipio
+  nome: Levantamento de dados de Bagé
+  subtitulo: Informações do município para o planejamento territorial
+  eixo: planejamento-territorial
+  outros_eixos: [governanca-dados]
   tipo: Pesquisa
   situacao: Em andamento
   destaque: true
-  icone: waves
-  resumo: Estudos das bacias que abastecem Bagé, como relevo, drenagem e uso da terra.
+  icone: map-pinned
+  resumo: Reúne e organiza dados sobre o município para apoiar o planejamento do território.
+  o_que_e: "Um trabalho de reunir, conferir e organizar dados sobre o município, como população, economia, limites e ruas."
+  por_que_importa: "Planejar o crescimento da cidade exige saber como ela é hoje. Aqui, esses dados ficam disponíveis para qualquer pessoa, com a fonte indicada."
   descricao:
-    - A pesquisa estuda as bacias de contribuição dos mananciais de abastecimento de Bagé, com destaque para a Barragem da Arvorezinha e a do Piraí.
-    - O trabalho delimita as bacias, caracteriza o relevo e a drenagem e acompanha as mudanças de uso e cobertura da terra, para apoiar a conservação da água.
+    - O projeto levanta, confere e organiza dados sobre Bagé, como limites, distritos, população, economia e vias, para uso no planejamento territorial.
+    - Cada conjunto de dados é publicado neste site depois de conferido, com fonte e licença.
   objetivos:
-    - Delimitar as bacias de contribuição e a rede de drenagem
-    - Caracterizar a morfometria das bacias
-    - Mapear a dinâmica de uso e cobertura da terra
-    - Acompanhar a superfície de água das barragens
-  resultados:
-    - Dois trabalhos apresentados no XXI Simpósio Brasileiro de Sensoriamento Remoto, em 2025
+    - Reunir em um só lugar os dados disponíveis sobre o município
+    - Conferir a origem e a qualidade de cada dado
+    - Publicar os dados em formatos que qualquer pessoa consiga usar
   equipe: [Alexandro Gularte Schäfer]
   links:
-    - {rotulo: Repositório da pesquisa, url: "https://github.com/Alexandrogschafer/Bage_WaterSources_Research"}
-- id: edificacoes-app
-  nome: Edificações em APP
-  subtitulo: Bacia do Arroio Tábua
-  eixo: meio-ambiente
-  tipo: Pesquisa
-  situacao: Resultados publicados
-  icone: leaf
-  resumo: Mapeamento de construções em Áreas de Preservação Permanente na bacia do Arroio Tábua.
-  descricao:
-    - O estudo mapeou edificações situadas em Áreas de Preservação Permanente (APPs) na bacia hidrográfica do Arroio Tábua, em Bagé.
-  resultados:
-    - Trabalho apresentado no Contecc 2025, em Vitória (ES)
-  equipe: [Camila Oliveira de Leon, Alexandro Gularte Schäfer]
+    - {rotulo: Ver os dados, url: "dados.html"}
 - id: portal-sig
   nome: Portal SIG Municipal
   subtitulo: Infraestrutura de dados espaciais de Bagé
+  menor: true
   eixo: governanca-dados
   tipo: Sistema
   situacao: Em desenvolvimento
-  destaque: true
   icone: layers
   resumo: Organização das bases cartográficas e das camadas temáticas do município.
+  o_que_e: "A organização dos mapas do município em um só lugar, com a origem de cada informação. SIG é a sigla de sistema de informações geográficas, um programa que junta mapas e dados."
   descricao:
     - O Portal SIG Municipal é a frente do Observatório de Bagé que estrutura a infraestrutura geoespacial do município, com bases cartográficas e camadas temáticas organizadas e documentadas.
     - As primeiras camadas já podem ser vistas e baixadas neste site.
@@ -131,33 +200,16 @@
   links:
     - {rotulo: Ver o mapa, url: "mapas.html"}
     - {rotulo: Baixar os dados, url: "dados-e-sistemas.html"}
-- id: dados-municipio
-  nome: Levantamento de dados de Bagé
-  subtitulo: Informações do município para o planejamento territorial
-  eixo: planejamento-territorial
-  outros_eixos: [governanca-dados]
-  tipo: Pesquisa
-  situacao: Em andamento
-  icone: map-pinned
-  resumo: Reúne e organiza dados sobre o município para apoiar o planejamento do território.
-  descricao:
-    - O projeto levanta, confere e organiza dados sobre Bagé, como limites, distritos, população, economia e vias, para uso no planejamento territorial.
-    - Cada conjunto de dados é publicado neste site depois de conferido, com fonte e licença.
-  objetivos:
-    - Reunir em um só lugar os dados disponíveis sobre o município
-    - Conferir a origem e a qualidade de cada dado
-    - Publicar os dados em formatos que qualquer pessoa consiga usar
-  equipe: [Alexandro Gularte Schäfer]
-  links:
-    - {rotulo: Ver os dados, url: "dados.html"}
 - id: smartcity
   nome: SmartCity Bagé
   subtitulo: Gestão urbana orientada por dados
+  menor: true
   eixo: governanca-dados
   tipo: Pesquisa
   situacao: Integrado ao Observatório
   icone: building-2
   resumo: Projeto que propôs um SIG para a infraestrutura urbana e que antecede este observatório.
+  o_que_e: "Uma proposta de usar mapas e dados para entender a infraestrutura da cidade e apoiar a sua gestão, com programas gratuitos. Ela veio antes do Observatório, que hoje reúne esse trabalho."
   descricao:
     - O SmartCity Bagé propõe uma base geoespacial integrada para compreender e monitorar a dinâmica urbana, com software livre e foco em infraestrutura.
   objetivos:
@@ -171,11 +223,13 @@
 - id: neab
   nome: Site do NEAB
   subtitulo: Núcleo dos Engenheiros e Arquitetos de Bagé
+  menor: true
   eixo: educacao-inovacao
   tipo: Produto técnico
   situacao: No ar
   icone: landmark
   resumo: Site institucional da entidade que reúne engenheiros e arquitetos da região de Bagé.
+  o_que_e: "O site do Núcleo dos Engenheiros e Arquitetos de Bagé, com a diretoria, a agenda, os documentos e as notícias da entidade."
   descricao:
     - O site apresenta o núcleo, a diretoria, a agenda de atividades, os documentos e as notícias da entidade.
   resultados:

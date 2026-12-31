@@ -47,6 +47,8 @@ def conferir(eixos, projetos, pubs, eventos):
     ids_e, ids_p = {e["id"] for e in eixos}, {p["id"] for p in projetos}
     erros = []
     for p in projetos:
+        if p.get("dentro_de") and p["dentro_de"] not in ids_p:
+            erros.append(f"projeto {p['id']}: projeto desconhecido em dentro_de '{p['dentro_de']}'")
         for e in [p["eixo"], *p.get("outros_eixos", [])]:
             if e not in ids_e:
                 erros.append(f"projeto {p['id']}: eixo desconhecido '{e}'")
@@ -124,7 +126,18 @@ def conjuntos_de_dados(site, camadas):
     return {"@context": "https://schema.org", "@graph": itens}
 
 
-def gravar_dados(ind, camadas_info, eventos, endereco):
+def ler_chuva():
+    """Chuva mensal das duas estações do INMET em Bagé e a média de cada mês de 1991 a 2020, só com meses sem falha."""
+    with open(RAIZ / "estatico/dados/chuva_mensal_bage.csv", encoding="utf-8-sig", newline="") as f:
+        linhas = [[l["estacao"], int(l["ano"]), int(l["mes"]), float(l["chuva_mm"].replace(",", ".")), int(l["dias_com_dado"]), int(l["dias_do_mes"])] for l in csv.DictReader(f, delimiter=";")]
+    medias = {}
+    for m, nome in enumerate(MESES, 1):
+        v = [l[3] for l in linhas if l[0] == "83980" and l[2] == m and 1991 <= l[1] <= 2020 and l[4] == l[5]]
+        medias[nome.capitalize()] = sum(v) / len(v)
+    return {"linhas": linhas, "medias": medias, "ano": sum(medias.values())}
+
+
+def gravar_dados(ind, camadas_info, eventos, chuva, endereco):
     pasta = SAIDA / "estatico/dados"
     linhas = [("indicador", "ano_ou_categoria", "valor", "unidade", "fonte")]
     linhas += [("População residente", a, v, "pessoas", "IBGE, Censos (SIDRA 202 e 4714)") for a, v in ind["populacao"].items()]
@@ -154,12 +167,16 @@ def gravar_dados(ind, camadas_info, eventos, endereco):
     gravar_planilha(info["eventos"], [
         ("Eventos", list(info["eventos"]["campos"]), [[v["inicio"], v["quando"], v["tipo"], v["titulo"], v["texto"], "; ".join(f["nome"] for f in v["fontes"]), " ".join(f["url"] for f in v["fontes"])] for v in eventos["eventos"]]),
         ("Maiores chuvas", ["Dia", "Chuva (mm)"], [[d, mm] for d, mm in eventos["chuvas"].items()])], endereco)
+    gravar_planilha(info["chuva"], [("Chuva mensal", list(info["chuva"]["campos"]), chuva["linhas"])], endereco)
+    agua = {n: json.loads((pasta / a).read_text(encoding="utf-8")) for n, a in {"arroios": "arroios_bage.geojson", "bacias": "bacias_urbanas_bage.geojson"}.items()}
+    (pasta / "agua.js").write_text("window.AGUA=" + json.dumps(agua, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (pasta / "camadas.js").write_text("window.CAMADAS=" + json.dumps(camadas, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 def gerar():
     site, eixos, projetos, pubs = ler("site"), ler("eixos"), ler("projetos"), ler("publicacoes")
     ind, camadas, eventos = ler("indicadores"), ler("camadas"), ler("eventos")
+    chuva = ler_chuva()
     conferir(eixos, projetos, pubs, eventos)
     site["endereco"] = endereco_publico(site["endereco"])
     por_eixo = {e["id"]: e for e in eixos}
@@ -169,6 +186,9 @@ def gerar():
         for l in p.get("links", []):
             l["externo"] = l["url"].startswith("http")
     por_projeto = {p["id"]: p for p in projetos}
+    for p in projetos:
+        p["pai"] = por_projeto.get(p.get("dentro_de"))
+        p["partes"] = [q for q in projetos if q.get("dentro_de") == p["id"]]
     for b in pubs:
         b["p"] = por_projeto.get(b.get("projeto"))
         b["e"] = b["p"]["e"] if b["p"] else por_eixo[b["eixo"]]
@@ -180,7 +200,7 @@ def gerar():
         shutil.rmtree(SAIDA)
     shutil.copytree(RAIZ / "estatico", SAIDA / "estatico")
     (SAIDA / ".nojekyll").write_text("")
-    gravar_dados(ind, camadas, eventos, site["endereco"])
+    gravar_dados(ind, camadas, eventos, chuva, site["endereco"])
     for largura in (900, 1600):
         reduzir("abertura.png", f"abertura-{largura}.webp", largura, 68)
     for p in projetos:
@@ -188,8 +208,9 @@ def gerar():
             p["miniatura"] = "mini-" + Path(p["imagem"]).stem + ".webp"
             reduzir(p["imagem"], p["miniatura"], 640)
 
+    arroios = {f["properties"]["arroio"]: f["properties"]["extensao_km"] for f in json.loads((RAIZ / "estatico/dados/arroios_bage.geojson").read_text(encoding="utf-8"))["features"]}
     env = Environment(loader=FileSystemLoader(RAIZ / "modelos"), autoescape=select_autoescape(), undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
-    env.globals.update(site=site, eixos=eixos, projetos=projetos, pubs=pubs, ind=ind, camadas=camadas, eventos=eventos, icone=icone, conjuntos=conjuntos_de_dados(site, camadas))
+    env.globals.update(site=site, eixos=eixos, projetos=projetos, pubs=pubs, ind=ind, camadas=camadas, eventos=eventos, chuva=chuva, arroios=arroios, icone=icone, conjuntos=conjuntos_de_dados(site, camadas))
     env.filters.update(num=num, data=lambda d: f"{d.day} {MESES[d.month-1]} {d.year}")
 
     def pagina(modelo, destino, **ctx):
@@ -197,7 +218,7 @@ def gerar():
         alvo.parent.mkdir(parents=True, exist_ok=True)
         alvo.write_text(env.get_template(modelo).render(raiz=site["endereco"] if destino == "404.html" else "../" * destino.count("/"), pagina=destino, **ctx), encoding="utf-8")
 
-    for n in "index sobre eixos projetos dados mapas indicadores dados-e-sistemas publicacoes equipe contato 404".split():
+    for n in "index sobre eixos projetos dados mapas agua indicadores dados-e-sistemas publicacoes equipe contato 404".split():
         pagina(f"{n}.html", f"{n}.html")
     for e in eixos:
         pagina("eixo.html", f"eixos/{e['id']}.html", e=e)

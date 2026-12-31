@@ -12,5 +12,6 @@ document.querySelectorAll('.filtros').forEach(f => f.addEventListener('click', e
     const v = i.dataset[chave];
     i.hidden = b.value && !(chave === 'eixo' ? v.split(' ').includes(b.value) : v === b.value);
   });
+  document.querySelectorAll('.grupo').forEach(g => { g.hidden = !g.querySelector('.projeto:not([hidden])'); });
   document.querySelectorAll('.ano').forEach(a => { a.hidden = !a.querySelector('.pub:not([hidden])'); });
 }));
