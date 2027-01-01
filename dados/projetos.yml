@@ -193,6 +193,44 @@
   equipe: [Alexandro Gularte Schäfer]
   links:
     - {rotulo: Ver os dados, url: "dados.html"}
+- id: pontes-e-viadutos
+  nome: Pontes e viadutos de Bagé
+  subtitulo: Registro por imagens
+  menor: true
+  eixo: infraestrutura
+  tipo: Registro por imagens
+  situacao: Em andamento
+  imagem: viaduto-de-cima.jpg
+  resumo: Fotos de drone de pontes e viadutos da cidade, organizadas por ângulo e por data.
+  o_que_e: "Um acervo de fotos de pontes e viadutos de Bagé, feitas com drone e organizadas por ângulo e por data. O primeiro é o viaduto sobre a ferrovia, na Rua Bispo Atalício Pitan."
+  por_que_importa: "As fotos mostram partes que quase ninguém vê da rua, como a parte de baixo e os apoios. Guardadas com a data, elas formam uma memória dessas construções."
+  aviso: "Esta página é um registro por imagens. Ela não avalia a estrutura."
+  # Um registro por local e data. Para uma nova data, acrescente outro item em registros.
+  registros:
+    - titulo: Viaduto sobre a ferrovia
+      data: 1º de janeiro de 2027
+      credito: "Fotos: Alexandro Schäfer, janeiro de 2027."
+      grupos:
+        - titulo: De cima
+          fotos:
+            - {imagem: viaduto-de-cima.jpg, larga: true, legenda: "O viaduto visto de cima, com a ferrovia passando por baixo."}
+        - titulo: De lado
+          fotos:
+            - {imagem: viaduto-ferrovia.jpg, legenda: "Vista geral, a partir da ferrovia."}
+            - {imagem: viaduto-lateral.jpg, legenda: "Lateral, na altura do viaduto."}
+            - {imagem: viaduto-lateral-de-baixo.jpg, legenda: "Lateral, de baixo para cima."}
+            - {imagem: viaduto-viga-e-apoio.jpg, legenda: "Viga lateral e apoio ao fundo."}
+        - titulo: Por baixo
+          fotos:
+            - {imagem: viaduto-parte-de-baixo.jpg, larga: true, legenda: "Parte de baixo, entre as duas vigas."}
+        - titulo: Apoios
+          fotos:
+            - {imagem: viaduto-apoio-1.jpg, larga: true, legenda: "Primeiro apoio, de frente."}
+            - {imagem: viaduto-apoio-1-lado.jpg, legenda: "Primeiro apoio, de lado."}
+            - {imagem: viaduto-apoio-2.jpg, legenda: "Segundo apoio, no lado oposto."}
+  descricao:
+    - As fotos foram feitas com um drone DJI Flip. Para o site, foram reduzidas e receberam a marca do Observatório. A foto de cima foi recortada.
+  equipe: [Alexandro Gularte Schäfer]
 - id: portal-sig
   nome: Portal SIG Municipal
   subtitulo: Infraestrutura de dados espaciais de Bagé
