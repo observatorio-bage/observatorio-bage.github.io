@@ -62,7 +62,7 @@ function mostrar(r) {
   const frase = !semPav ? 'Tem pavimento em toda a extensão mapeada.' : semPav === total ? 'Não tem pavimento.' : 'Tem pavimento em parte da extensão.';
   const ul = el('ul');
   tipos(r).forEach(t => { const li = el('li'), i = el('i'); i.style.background = CORES[t]; li.append(i, NOMES[t] + ': ' + (r.km[t] < .01 ? 'menos de 0,01' : n(r.km[t], 2)) + ' km'); ul.append(li); });
-  const aviso = el('p', 'Dados do GeoVias, atualizados no final de 2025. Obras mais recentes podem não aparecer. Ruas com o mesmo nome aparecem juntas. ', 'nota'), a = el('a', 'Avise se algo estiver errado');
+  const aviso = el('p', 'Dados do GeoVias, atualizados no final de 2025. Obras mais recentes podem não aparecer. Ruas com o mesmo nome aparecem agrupadas. ', 'nota'), a = el('a', 'Informe um erro');
   a.href = 'contato.html'; aviso.append(a, '.');
   resultado.replaceChildren(el('h2', r.nome), el('p', frase, 'frase'), ul, aviso);
   if (realce) realce.remove();
@@ -82,10 +82,10 @@ function buscar(texto) {
   if (a.length && (a.length === 1 || (a[0][0] === 0 && a[1][0] > 0))) return mostrar(a[0][1]);
   if (realce) { realce.remove(); realce = null; }
   resultado.className = 'resultado cheio';
-  if (!a.length) { fechar(); return resultado.replaceChildren(el('h2', 'Nenhuma rua encontrada'), el('p', 'Tente só uma parte do nome, sem "Rua" ou "Avenida". O mapa cobre a área urbana, e algumas vias ainda estão sem nome na base.')); }
+  if (!a.length) { fechar(); return resultado.replaceChildren(el('h2', 'Nenhuma rua encontrada'), el('p', 'Digite apenas uma parte do nome, sem "Rua" ou "Avenida". O mapa cobre a área urbana, e algumas vias ainda estão sem nome na base.')); }
   const ul = el('ul', '', 'opcoes');
   a.slice(0, 12).forEach(([, r]) => { const li = el('li'), b = el('button', r.nome); b.type = 'button'; b.addEventListener('click', () => mostrar(r)); li.append(b); ul.append(li); });
-  fechar(); resultado.replaceChildren(el('h2', 'Qual destas ruas?'), ul, ...(a.length > 12 ? [el('p', 'Há mais ' + (a.length - 12) + '. Escreva um pouco mais do nome.', 'nota')] : []));
+  fechar(); resultado.replaceChildren(el('h2', 'Qual destas ruas?'), ul, ...(a.length > 12 ? [el('p', 'Há mais ' + (a.length - 12) + '. Digite mais letras do nome.', 'nota')] : []));
 }
 campo.addEventListener('input', sugerir);
 campo.addEventListener('blur', fechar);

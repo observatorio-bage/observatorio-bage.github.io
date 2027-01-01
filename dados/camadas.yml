@@ -12,7 +12,7 @@
     via: Nome da rua, avenida, travessa ou estrada. "Sem Nome" indica via ainda sem nome na base.
     pavimento: "Tipo de pavimento: asfalto, paralelepipedo, intertravado ou sem_pavimento."
     trecho_km: Extensão do trecho, em quilômetros.
-  limites: Cobre a área urbana. Pode não mostrar obras recentes. Ruas diferentes com o mesmo nome aparecem juntas na aba "Ruas" da planilha.
+  limites: Cobre a área urbana. Pode não mostrar obras recentes. Ruas diferentes com o mesmo nome aparecem agrupadas na aba "Ruas" da planilha.
   citar: "GeoVias Bagé-RS. Vias por tipo de pavimento. Bagé: Unipampa, 2025. Contém dados © colaboradores do OpenStreetMap."
 - id: distritos
   nome: Distritos de Bagé
@@ -27,7 +27,7 @@
     distrito: Nome do distrito.
     populacao_2022: Moradores no Censo 2022.
     area_km2: Área, em quilômetros quadrados.
-  limites: O contorno foi simplificado para abrir rápido na internet. Não use para medir terrenos nem definir divisas.
+  limites: O contorno foi simplificado para agilizar o carregamento da página. Não use para medir terrenos nem definir divisas.
   citar: "IBGE. Censo Demográfico 2022: distritos de Bagé (RS)."
 - id: limite
   nome: Limite do município
@@ -40,7 +40,7 @@
     CD_MUN: Código do município no IBGE.
     NM_MUN: Nome do município.
     AREA_KM2: Área, em quilômetros quadrados, segundo a malha de 2025.
-  limites: Traz também os códigos e nomes das regiões do IBGE às quais Bagé pertence. A área difere um pouco da usada nos indicadores, que é a de 2022.
+  limites: Inclui também os códigos e nomes das regiões do IBGE às quais Bagé pertence. A área difere um pouco da usada nos indicadores, que é a de 2022.
   citar: "IBGE. Malha Municipal 2025: Bagé (RS)."
 - id: indicadores
   nome: Indicadores do município
@@ -55,7 +55,7 @@
     ano_ou_categoria: Ano, distrito ou tipo de pavimento.
     valor: Número medido.
     unidade: Unidade do valor, como pessoas, km ou mil reais.
-    fonte: De onde veio o número.
+    fonte: Origem do número.
   limites: O PIB está em valores de cada ano, sem descontar a inflação.
   citar: "Observatório Bagé. Indicadores do município de Bagé (RS), com dados do IBGE e do GeoVias Bagé-RS."
 - id: eventos
@@ -71,7 +71,7 @@
     tipo: Enxurrada, Chuva intensa, Granizo, Vendaval ou Estiagem.
     titulo: Nome curto do evento.
     descricao: O que foi registrado.
-    fontes: De onde veio a informação.
+    fontes: Origem da informação.
     links: Endereço de cada fonte.
   limites: A lista está em construção e não traz todos os eventos. Estimativas feitas logo após um evento podem ter sido corrigidas depois.
   citar: "Observatório Bagé. Eventos climáticos extremos em Bagé (RS)."
@@ -86,7 +86,7 @@
   campos:
     arroio: Nome do arroio. "Sem nome confirmado" reúne três trechos ainda sem nome.
     extensao_km: Soma do curso principal e dos braços mapeados, em quilômetros.
-  limites: Os nomes ainda podem mudar. Alguns trechos não se encostam, por isso o arquivo não serve para calcular o caminho da água. O traçado foi simplificado para abrir rápido na internet.
+  limites: Os nomes ainda podem mudar. Alguns trechos não estão conectados; por isso, o arquivo não é adequado para calcular o caminho da água. O traçado foi simplificado para agilizar o carregamento da página.
   citar: "Observatório Bagé. Arroios da cidade de Bagé (RS). Contém dados © colaboradores do OpenStreetMap."
 - id: chuva
   nome: Chuva mensal
@@ -102,6 +102,6 @@
     mes: Mês, de 1 a 12.
     chuva_mm: Soma da chuva registrada no mês, em milímetros.
     dias_com_dado: Dias do mês com registro.
-    dias_do_mes: Dias que o mês tem.
-  limites: Se dias_com_dado for menor que dias_do_mes, o total do mês está incompleto. Faltam meses na série, como os de 1985 a 1987. As duas estações não medem igual, então não reúna as séries como se fossem uma só.
+    dias_do_mes: Número de dias do mês.
+  limites: Se dias_com_dado for menor que dias_do_mes, o total do mês está incompleto. Faltam meses na série, como os de 1985 a 1987. As medições das duas estações são diferentes; por isso, não reúna as séries como se fossem uma só.
   citar: "INMET. Chuva das estações 83980 e A827, Bagé (RS). Totais mensais organizados pelo Observatório Bagé."

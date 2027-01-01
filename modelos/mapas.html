@@ -1,7 +1,7 @@
 {% extends 'base.html' %}{% import 'pecas.html' as x %}
 {% block titulo %}Mapa das ruas{% endblock %}{% block descricao %}Descubra se a sua rua em Bagé tem asfalto, paralelepípedo, bloco ou não tem pavimento. Mapa interativo das vias e dos distritos.{% endblock %}
 {% block cabeca %}<link rel="stylesheet" href="estatico/leaflet/leaflet.css">{% endblock %}
-{% block conteudo %}{{ x.capa('Mapa das ruas', 'Encontre uma rua e veja se ela tem pavimento. Clique no mapa para ver outras vias e os distritos.') }}
+{% block conteudo %}{{ x.capa('Mapa das ruas', 'Localize uma rua e consulte o tipo de pavimento. Clique no mapa para ver outras vias e os distritos.') }}
 <section class="bloco"><div class="caixa">
 <form class="busca" role="search" id="busca"><label for="rua">Minha rua tem pavimento?</label>
 <div class="busca-linha"><div class="busca-campo"><input type="search" id="rua" name="rua" placeholder="Digite o nome da rua" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugestoes" aria-autocomplete="list"><ul id="sugestoes" role="listbox" aria-label="Ruas encontradas" hidden></ul></div><button class="botao" type="submit">Buscar</button></div></form>
@@ -12,6 +12,6 @@
 <div class="botoes coluna"><button class="botao" type="button" data-ver="cidade">Ver a cidade</button><button class="botao vazado" type="button" data-ver="municipio">Ver o município</button></div></div>
 <div id="mapa" role="application" aria-label="Mapa interativo de Bagé"></div></div>
 <div class="caixa"><p class="nota">Fontes: vias do GeoVias Bagé-RS, atualizadas no final de 2025, com dados © colaboradores do OpenStreetMap (ODbL); distritos e limite do IBGE. As camadas estão disponíveis para baixar em <a href="dados-e-sistemas.html">Baixar dados</a>.</p></div></section>
-<section class="bloco claro"><div class="caixa"><h2>Mapas do GeoVias</h2><p>O sistema traz mais cinco mapas, com busca por rua e indicadores por bairro.</p><ul class="simples links">
+<section class="bloco claro"><div class="caixa"><h2>Mapas do GeoVias</h2><p>O sistema oferece outros cinco mapas, com busca por rua e indicadores por bairro.</p><ul class="simples links">
 {% for n, t in [(1,'Rede viária'),(2,'Vias por tipo de pavimento'),(3,'Pavimentação de cada via'),(4,'Indicadores por bairro'),(5,'Pavimento por bairro')] %}<li><a href="https://alexandrogschafer.github.io/GeoViasOS/mapas/mapa{{ n }}/">{{ t }} {{ icone('external-link') }}</a></li>{% endfor %}</ul></div></section>{% endblock %}
 {% block scripts %}<script src="estatico/leaflet/leaflet.js" defer></script><script src="estatico/dados/camadas.js" defer></script><script src="estatico/js/mapa.js" defer></script>{% endblock %}

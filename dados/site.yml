@@ -21,7 +21,7 @@ contato:
 # Notas curtas, sem página própria: entram na lista de notícias e levam a uma página do site.
 # As notícias com texto completo ficam em dados/noticias/, um arquivo para cada uma (veja o README).
 novidades:
-  - {data: 2026-11-06, titulo: "Site do NEAB no ar", texto: "O Núcleo dos Engenheiros e Arquitetos de Bagé ganhou site próprio, com DOI no Zenodo.", link: projetos/neab.html}
+  - {data: 2026-11-06, titulo: "Site do NEAB no ar", texto: "O Núcleo dos Engenheiros e Arquitetos de Bagé passou a ter site próprio, com DOI no Zenodo.", link: projetos/neab.html}
   - {data: 2026-06-16, titulo: "PLUVIAH registrado no INPI", texto: "O software de análise de chuvas e drenagem recebeu o registro BR512026004361-1, em nome da Unipampa.", link: projetos/pluviah.html}
   - {data: 2026-03-24, titulo: "GeoVias Bagé-RS publicado", texto: "Mapas, gráficos e indicadores de 526 km de vias da cidade, abertos para consulta.", link: projetos/geovias.html}
 
@@ -32,7 +32,7 @@ foto_sobre:
 
 historia:
   - {quando: "2024", titulo: "Mananciais de Bagé", texto: "Pesquisa sobre as fontes de água potável do município com geotecnologias, a partir da bacia da Barragem da Arvorezinha."}
-  - {quando: "2025", titulo: "Subprojetos sob uma visão única", texto: "Os projetos sobre vias, mananciais e drenagem passam a ser conduzidos em conjunto, com o nome BAGÉ+, a partir de demandas da Prefeitura e de órgãos públicos. Saem as primeiras versões do PLUVIAH e do SISGAR e os primeiros trabalhos em congressos."}
+  - {quando: "2025", titulo: "Subprojetos sob uma visão única", texto: "Os projetos sobre vias, mananciais e drenagem passam a ser conduzidos em conjunto, com o nome BAGÉ+, a partir de demandas da Prefeitura e de órgãos públicos. São lançadas as primeiras versões do PLUVIAH e do SISGAR e apresentados os primeiros trabalhos em congressos."}
   - {quando: "2026", titulo: "Sistemas e dados abertos", texto: "O GeoVias Bagé-RS é publicado, o PLUVIAH é registrado no INPI e o Observatório Bagé, novo nome do BAGÉ+, reúne o que os projetos produziram."}
   - {quando: "Próximos passos", titulo: "Monitoramento do território", texto: "O observatório deve evoluir para uma plataforma de monitoramento e análise do território, com dados, indicadores e sistemas em um só lugar."}
 

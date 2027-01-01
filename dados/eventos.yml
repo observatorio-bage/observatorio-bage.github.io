@@ -36,7 +36,7 @@ eventos:
     quando: Fevereiro e março de 2025
     tipo: Estiagem
     titulo: Estiagem com situação de emergência
-    texto: A Prefeitura decretou situação de emergência em 28 de fevereiro, reconhecida pelo Estado e pela União em março. A cidade ficava 12 horas por dia sem água.
+    texto: A Prefeitura decretou situação de emergência em 28 de fevereiro, reconhecida pelo Estado e pela União em março. O racionamento na cidade era de 12 horas por dia.
     fontes:
       - {nome: Jornal do Comércio, url: "https://www.jornaldocomercio.com/jcsul/2025/03/1195722-uniao-reconhece-emergencia-em-bage-e-outras-33-cidades-gauchas-pela-estiagem.html"}
       - {nome: Atlas Digital de Desastres, url: "https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml"}
@@ -51,7 +51,7 @@ eventos:
     quando: 23 de setembro de 2023
     tipo: Granizo
     titulo: Granizo atinge milhares de casas
-    texto: O granizo caiu de madrugada, destelhou casas e danificou veículos. A Defesa Civil municipal estimou no dia cerca de 5 mil casas atingidas. O registro oficial, feito depois, conta 10 mil.
+    texto: O granizo caiu de madrugada, destelhou casas e danificou veículos. A Defesa Civil municipal estimou no dia cerca de 5 mil casas atingidas. O registro oficial, feito depois, aponta 10 mil.
     fontes:
       - {nome: Portal Farrapo, url: "https://farrapo.com.br/noticias-detalhe/12/regiao/32023/chuva-de-granizo-danifica-mais-de-5-mil-casas-em-bage.html"}
       - {nome: Defesa Civil do RS, url: "https://www.estado.rs.gov.br/upload/arquivos//eventos-adversos-21-a-28-set-2023-dc.pdf"}
@@ -60,7 +60,7 @@ eventos:
     quando: 23 de agosto de 2023
     tipo: Granizo
     titulo: Temporal com granizo
-    texto: O registro oficial conta 150 casas danificadas e 610 pessoas afetadas. Cerca de 9 mil clientes ficaram sem energia.
+    texto: O registro oficial aponta 150 casas danificadas e 610 pessoas afetadas. Cerca de 9 mil clientes ficaram sem energia.
     fontes:
       - {nome: Jornal Minuano, url: "https://jornalminuano.com.br/noticia/2023/08/24/temporal-com-granizo-destroi-telhados-e-deixa-regiao-sem-energia-eletrica"}
       - {nome: Atlas Digital de Desastres, url: "https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml"}
@@ -96,7 +96,7 @@ eventos:
     quando: 9 de janeiro de 2019
     tipo: Enxurrada
     titulo: O dia mais chuvoso de 2007 a 2025
-    texto: A estação do INMET registrou 175,2 mm em um dia, o maior valor entre 2007 e 2025. Houve alagamento, casas destelhadas e situação de emergência. O registro oficial conta 278 famílias atingidas na cidade e 1.500 na área rural.
+    texto: A estação do INMET registrou 175,2 mm em um dia, o maior valor entre 2007 e 2025. Houve alagamento, casas destelhadas e situação de emergência. O registro oficial aponta 278 famílias atingidas na cidade e 1.500 na área rural.
     fontes:
       - {nome: "Defesa Civil do RS, 10 de janeiro", url: "https://estado.rs.gov.br/upload/arquivos//boletim-10-jan-19-17h.pdf"}
       - {nome: "Defesa Civil do RS, 22 de janeiro", url: "https://estado.rs.gov.br/upload/arquivos//boletim-informativo-22-01.pdf"}
@@ -148,7 +148,7 @@ eventos:
     quando: 16 de janeiro de 2010
     tipo: Enxurrada
     titulo: Enxurrada tira 30 pessoas de casa
-    texto: O registro oficial conta 30 pessoas desalojadas e 300 afetadas de outras formas.
+    texto: O registro oficial aponta 30 pessoas desalojadas e 300 afetadas de outras formas.
     fontes:
       - {nome: Atlas Digital de Desastres, url: "https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml"}
   - inicio: 2009-11-18
