@@ -1,5 +1,5 @@
 ---
-titulo: Arroio Bagé subiu 2,6 m em pouco mais de duas horas no dia 25 de dezembro
+titulo: Arroio Bagé subiu 3,9 m acima do nível anterior às chuvas de dezembro
 subtitulo: Análise da chuva e do nível do arroio entre 22 e 26 de dezembro de 2026
 data: 2027-01-01
 autor: {nome: Alexandro Schäfer, papel: professor da Unipampa, email: alexandro.schafer@unipampa.edu.br}
