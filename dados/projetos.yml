@@ -39,7 +39,7 @@
     - 63,1% da extensão (332,3 km) não tem pavimento
     - Entre as vias pavimentadas, 115,9 km são de asfalto, 57,9 km de paralelepípedo e 20,3 km de bloco intertravado
     - Mais de 80% dos logradouros têm menos de 500 m
-  equipe: [Alexandro Gularte Schäfer, Camila Oliveira de Leon, Vitória Hobuss Ribeiro]
+  equipe: [Alexandro Gularte Schäfer, Camila Oliveira de Leon, Vitória Hobuss Ribeiro, Heduardo Witkoski Barcelos da Rocha, Manuela Penner Hubert]
   links:
     - {rotulo: Abrir o GeoVias, url: "https://alexandrogschafer.github.io/GeoViasOS/"}
     - {rotulo: Código no GitHub, url: "https://github.com/Alexandrogschafer/GeoViasOS"}
@@ -88,6 +88,7 @@
   outros_eixos: [meio-ambiente]
   tipo: Pesquisa
   situacao: Em andamento
+  periodo: "Desde 2024"
   icone: waves
   resumo: Estudos das bacias que abastecem Bagé, como relevo, drenagem e uso da terra.
   o_que_e: "Uma pesquisa sobre as áreas de onde vem a água que abastece Bagé, com destaque para as barragens da Arvorezinha e do Piraí. Ela mapeia o relevo, os cursos d'água e o uso da terra ao redor."
@@ -102,7 +103,9 @@
     - Acompanhar a superfície de água das barragens
   resultados:
     - Dois trabalhos apresentados no XXI Simpósio Brasileiro de Sensoriamento Remoto, em 2025
-  equipe: [Alexandro Gularte Schäfer]
+    - Mapeamento de edificações na bacia de contribuição da Barragem da Arvorezinha
+    - Estudo do volume da Barragem do Piraizinho com dados geoespaciais
+  equipe: [Alexandro Gularte Schäfer (coordenação), Manuela Penner Hubert, Heduardo Witkoski Barcelos da Rocha, "participantes anteriores: Amanda Colares Delgado, Camila Oliveira de Leon, Fernando Antonio Alves Bertoldi, Pedro Gabriel Mota Pereira, Sofia Deon de Bona e Vitória Hobuss Ribeiro"]
   links:
     - {rotulo: Repositório da pesquisa, url: "https://github.com/Alexandrogschafer/Bage_WaterSources_Research"}
 - id: edificacoes-app
@@ -119,11 +122,100 @@
   por_que_importa: "A lei federal protege as margens dos arroios porque elas ajudam a conservar a água, o solo, as plantas e os animais. Em regra, nos cursos d'água com menos de 10 metros de largura, essa faixa é de 30 metros de cada lado, e só se pode construir nela em casos previstos em lei. Construções muito próximas da água também podem ficar mais expostas a enchentes. O mapa indica os locais que exigem mais atenção."
   descricao:
     - O estudo mapeou edificações situadas em Áreas de Preservação Permanente (APPs) na bacia hidrográfica do Arroio Tábua, em Bagé.
+    - As edificações foram identificadas em imagens de satélite de 7 de março de 2025 e conferidas em campo. A bacia tem 24,86 km², dos quais 5,67 km² (22,8%) são área urbana.
   resultados:
+    - 252 edificações localizadas na faixa de 30 metros junto aos cursos d'água da bacia
+    - "Bairros com mais edificações nessa faixa: Centro (85), São João (39), São Jorge (37) e Vila São Carlos (12)"
     - Trabalho apresentado no Contecc 2025, em Vitória (ES)
   equipe: [Camila Oliveira de Leon, Alexandro Gularte Schäfer]
   links:
+    - {rotulo: Ler o trabalho, url: "https://www.confea.org.br/midias/uploads-imce/CONTECC2025/CIV/MAPEAMENTO_DE_EDIFICA%C3%87%C3%95ES_EM_APPS_NA_BACIA_HIDROGR%C3%81FICA_DO_ARROIO_T%C3%81BUA_(BAG%C3%89-RS).pdf"}
     - {rotulo: "Lei federal nº 12.651/2012", url: "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm"}
+- id: qualidade-da-agua
+  nome: Qualidade da água dos arroios
+  subtitulo: Estudos nos arroios Bagé e Gontan, de 2013 a 2016
+  dentro_de: recursos-hidricos-bage
+  eixo: recursos-hidricos
+  outros_eixos: [meio-ambiente]
+  tipo: Pesquisa
+  situacao: Concluído
+  periodo: "2013 a 2016"
+  icone: droplets
+  imagem: arroio-coleta-2014.jpg
+  legenda: "Coleta de água no Arroio Bagé. Foto: Alexandro Schäfer, fevereiro de 2014."
+  resumo: Análises da água em pontos antes e depois da área urbana, feitas entre 2013 e 2016.
+  o_que_e: "Um conjunto de estudos que comparou a água dos arroios em diferentes pontos, da parte rural até depois da área urbana. Foram medidos, entre outros, o oxigênio dissolvido, a turbidez, a acidez e os cloretos."
+  por_que_importa: "Peixes e outros organismos dependem do oxigênio dissolvido na água. Quando ele diminui ao longo do percurso, é sinal de que a qualidade da água se alterou. Comparar pontos do mesmo arroio mostra onde a mudança acontece."
+  aviso: "Os resultados descrevem a situação dos anos em que a água foi coletada. Eles não indicam a qualidade atual dos arroios."
+  descricao:
+    - "Os estudos fazem parte do projeto de pesquisa \"Monitoramento quali-quantitativo da água na bacia hidrográfica do rio Negro-RS como subsídio à modelagem hidrológica e de qualidade da água\", registrado de 2014 a 2016. A primeira coleta foi feita antes, em agosto de 2013."
+    - No Arroio Bagé, a coleta de 27 de agosto de 2013 comparou cinco pontos. O primeiro fica perto da nascente, e os demais, ao longo do trecho que recebe a influência da cidade.
+    - No Arroio Gontan, os trabalhos analisaram quatro pontos em 2014, com medições feitas pelo Departamento de Água e Esgoto de Bagé (DAEB) e cedidas à Unipampa para a pesquisa.
+  resultados:
+    - "Arroio Bagé, agosto de 2013: o oxigênio dissolvido foi de 9,29 ppm no ponto perto da nascente e ficou entre 6,29 e 7,5 ppm nos outros quatro"
+    - "Arroio Gontan, 2014: o oxigênio dissolvido diminuiu e os cloretos aumentaram no sentido da nascente para a foz"
+    - Trabalhos apresentados em congressos entre 2013 e 2016, listados no fim desta página
+  equipe: [Alexandro Gularte Schäfer (coordenação), estudantes de graduação da Unipampa]
+  links:
+    - {rotulo: Ler o trabalho de 2013, url: "https://cti.ufpel.edu.br/siepe/arquivos/2013/EN_00405.pdf"}
+    - {rotulo: Ver os arroios no mapa, url: "agua.html"}
+- id: uso-da-terra
+  nome: Uso da terra nas bacias de Bagé
+  subtitulo: Bacias dos arroios Bocarra, Bagé, Piraí, Acampamento e Cambuçu
+  dentro_de: recursos-hidricos-bage
+  eixo: meio-ambiente
+  outros_eixos: [recursos-hidricos]
+  tipo: Pesquisa
+  situacao: Resultados publicados
+  icone: leaf
+  imagem: plantio-de-arvores.jpg
+  legenda: "Área de reflorestamento em Bagé. Foto: Alexandro Schäfer, janeiro de 2027."
+  resumo: Mudanças no campo, nas lavouras e na área urbana, medidas com imagens de satélite.
+  o_que_e: "Estudos que compararam imagens de satélite de anos diferentes para medir quanto da terra era ocupado por campo, lavoura, mata e cidade em bacias do município."
+  por_que_importa: "O campo nativo é a vegetação típica do Pampa. A troca do campo por lavoura ou por área construída altera a infiltração da chuva no solo e a água que chega aos arroios. Medir essa mudança ajuda a planejar o uso da terra e a proteger a água."
+  descricao:
+    - A bacia do Arroio Bocarra tem cerca de 215 km² e fica inteiramente no município de Bagé. O estudo usou imagens dos satélites Landsat de 1985, 1996, 2003 e 2017.
+    - A bacia do Arroio Bagé, que inclui grande parte da cidade, tem cerca de 137 km² no estudo, que comparou 2003 e 2014.
+    - Outros trabalhos trataram das bacias dos arroios Piraí, Acampamento e Cambuçu. Todos estão na lista de publicações desta página.
+    - As porcentagens são das tabelas dos trabalhos publicados e se referem à área de cada bacia. Cultura temporária é a lavoura de ciclo curto, como a soja.
+  resultados:
+    - "Bacia do Arroio Bocarra, campo: de 72,0% da área em 1985 para 33,7% em 2017"
+    - "Bacia do Arroio Bocarra, culturas temporárias: de 12,9% em 1985 para 54,0% em 2017, com a expansão da soja"
+    - "Bacia do Arroio Bagé, campo: de 59,8% em 2003 para 43,3% em 2014"
+    - "Bacia do Arroio Bagé, culturas temporárias: de 8,1% em 2003 para 21,8% em 2014"
+    - "Bacia do Arroio Bagé, área urbanizada: de 15,1% em 2003 para 18,1% em 2014"
+  equipe: [Alexandro Gularte Schäfer, John Rolger Roldan Aleixo, Vivian Teixeira Alves Branco, Aliane Pedroso da Croce]
+  links:
+    - {rotulo: Ler o artigo do Arroio Bocarra, url: "https://doi.org/10.5902/2236499461985"}
+    - {rotulo: Ler o trabalho do Arroio Bagé, url: "https://www.confea.org.br/sites/default/files/antigos/contecc2018/agrimensura/4_mdanuecdtnbhdabrgdse2e2.pdf"}
+- id: bacia-do-gontan
+  nome: Bacia do Arroio Gontan
+  subtitulo: Caracterização física da bacia
+  dentro_de: recursos-hidricos-bage
+  eixo: recursos-hidricos
+  outros_eixos: [meio-ambiente]
+  tipo: Pesquisa
+  situacao: Concluído
+  periodo: "2019 a 2021"
+  icone: waves
+  imagem: arroio-gontan-2014.jpg
+  legenda: "Arroio Gontan. Foto: Alexandro Schäfer, julho de 2014."
+  resumo: Estudo do relevo, dos cursos d'água e da ocupação da bacia de um dos arroios que cruzam a cidade.
+  o_que_e: "Uma pesquisa sobre a bacia do Arroio Gontan, a área em que a água da chuva escoa para esse arroio. O estudo tratou da forma da bacia, do relevo, dos cursos d'água, do uso da terra e da população."
+  por_que_importa: "O Gontan atravessa a área urbana e deságua no Arroio Bagé. A forma da bacia, a inclinação do terreno e a área construída influenciam a velocidade com que a chuva chega ao arroio. Esse conhecimento é a base para estudos de drenagem e de prevenção de alagamentos."
+  descricao:
+    - "O projeto de pesquisa \"Caracterização física da bacia hidrográfica do Arroio Gontan, Bagé, Rio Grande do Sul\" foi elaborado como apoio a futuros estudos hidrológicos e de drenagem."
+    - A bacia tem cerca de 28,5 km² e fica em parte na área urbana. A altitude varia de 188 a 315 metros.
+    - O método previu o uso do modelo de elevação TanDEM-X, com resolução de 90 metros, de imagens dos satélites Landsat e Sentinel-2 e de dados do Censo 2010 do IBGE.
+  objetivos:
+    - Delimitar a bacia e a rede de drenagem
+    - Calcular as medidas que descrevem a forma e o relevo da bacia
+    - Mapear o uso e a cobertura da terra e as suas mudanças
+    - Analisar a distribuição da população na bacia
+  equipe: [Alexandro Gularte Schäfer (coordenação), John Rolger Roldan Aleixo, Amanda do Prado Delabary, Carina Krüger Bork, João Antonio Viana Neto]
+  links:
+    - {rotulo: Ver o arroio no mapa, url: "agua.html"}
+    - {rotulo: Qualidade da água do arroio, url: "projetos/qualidade-da-agua.html"}
 - id: pluviah
   nome: PLUVIAH
   subtitulo: Plataforma de Análise Pluviométrica e Hidráulica
@@ -175,7 +267,7 @@
     - Simular cenários de consumo, evaporação e depleção
   resultados:
     - Versão 0.1.0, de setembro de 2025, com código aberto
-  equipe: [Alexandro Gularte Schäfer]
+  equipe: [Alexandro Gularte Schäfer, Pedro Gabriel Mota Pereira]
   links:
     - {rotulo: Código no GitHub, url: "https://github.com/Alexandrogschafer/SISGAR"}
 - id: dados-municipio
@@ -227,7 +319,8 @@
     - {imagem: rio-negro-mostra-2014.jpg, legenda: "Mostra fotográfica da bacia, novembro de 2014."}
   descricao:
     - A parte brasileira da bacia tem cerca de 3.000 km² e abrange, em parte, os municípios de Aceguá, Bagé, Candiota, Dom Pedrito e Hulha Negra. Cerca de dois terços dessa área ficam em Bagé.
-    - O projeto começou no fim de 2012 e terminou em 2026. O Atlas da Bacia Hidrográfica do Rio Negro foi publicado em 2025.
+    - O projeto começou no fim de 2012 e terminou em 2026. O Atlas Temático da Bacia Hidrográfica do Rio Negro (RS), com 47 páginas, foi publicado em 2025.
+    - Alexandro Schäfer representou a Unipampa no comitê de gerenciamento da bacia de 2012 a 2018 e foi vice-presidente do comitê em 2013 e 2014.
     - Estudantes de uma escola pública de ensino médio de Bagé também participaram do projeto de pesquisa, aprovado no edital PICMEL, da Fundação de Amparo à Pesquisa do Estado do Rio Grande do Sul (FAPERGS).
     - O atlas teve apoio da FAPERGS e das pró-reitorias de Extensão e Cultura e de Pesquisa e Pós-Graduação da Unipampa.
     - Os números de palestras, cursos, saídas a campo e participantes são do artigo publicado em 2016 e não incluem as atividades posteriores.
@@ -236,7 +329,7 @@
     - Fornecer informações ao comitê de gerenciamento da bacia
     - Divulgar o conhecimento à população e mostrar a importância de preservar os cursos d'água
   resultados:
-    - Atlas da Bacia Hidrográfica do Rio Negro, disponível gratuitamente em PDF
+    - Atlas Temático da Bacia Hidrográfica do Rio Negro (RS), disponível gratuitamente em PDF
     - Dez palestras, com cerca de 350 pessoas
     - Doze saídas a campo, com 64 participantes
     - Cinco cursos de extensão, dois seminários e duas mostras fotográficas e cartográficas
@@ -246,6 +339,57 @@
   links:
     - {rotulo: Abrir o atlas da bacia, url: "https://alexandrogschafer.github.io/atlas-bacia-rio-negro/"}
     - {rotulo: Ler o artigo sobre o projeto, url: "https://doi.org/10.5212/Rev.Conexao.v.12.i3.0010"}
+- id: apoio-ao-municipio
+  nome: Apoio técnico ao município
+  subtitulo: Projetos de extensão em geoprocessamento, infraestrutura e água
+  menor: true
+  eixo: governanca-dados
+  outros_eixos: [infraestrutura, recursos-hidricos, educacao-inovacao]
+  tipo: Extensão
+  situacao: Em andamento
+  periodo: "Desde 2019"
+  icone: landmark
+  resumo: Projetos de extensão da Unipampa que apoiam órgãos municipais com mapas, dados e formação.
+  o_que_e: "Dois projetos de extensão da Unipampa voltados aos órgãos municipais que cuidam do meio ambiente, das ruas e da água. Eles produzem mapas e dados, fazem levantamentos em campo e oferecem palestras e cursos."
+  por_que_importa: "Mapas e dados atualizados ajudam a decidir onde investir em ruas, drenagem e proteção dos arroios. Os projetos também aproximam estudantes da Unipampa dos problemas reais da cidade."
+  titulo_detalhes: Os dois projetos
+  descricao:
+    - "Meio ambiente e recursos hídricos, de 2019 a 2026 (concluído). Projeto de apoio técnico à Secretaria Municipal do Meio Ambiente e Proteção ao Bioma Pampa (SEMAPA) em geoprocessamento e recursos hídricos. Na etapa final, de abril de 2024 a janeiro de 2026, incluiu também o Departamento de Água e Esgoto de Bagé (DAEB)."
+    - "Participaram do primeiro projeto: Abner Matheus Oliveira, Alexandre Tarouco Nunes, Aline Caldeira da Costa, Amanda do Prado Delabary, Camila Oliveira de Leon, Carina Krüger Bork, Fábio Burgo da Silva, Gisele Pinheiro, João Antonio Viana Neto, John Rolger Roldan Aleixo, Júlia Milena de Carvalho Hecht, Luiz Fernando de Avila Leivas, Marcio Soares de Sousa e Pedro Gabriel Mota Pereira."
+    - "Infraestrutura urbana, drenagem e recursos hídricos, desde novembro de 2025 (em andamento). Projeto de apoio técnico à Secretaria Municipal de Infraestrutura (SEINFRA) e ao DAEB. Prevê atualizar os dados de ruas, pavimento e drenagem, reuni-los em um sistema de informações geográficas e ouvir a população por meio de questionários e oficinas. O término está previsto para outubro de 2027."
+    - "Participam do segundo projeto: Camila Oliveira de Leon e Vitória Hobuss Ribeiro. Lucas Moura Costa Alves e Willian dos Santos Carvalho participaram até dezembro de 2026."
+  resultados:
+    - "Apresentação sobre o uso da terra na área de contribuição da Barragem da Arvorezinha em reunião do Conselho Municipal de Defesa do Meio Ambiente (COMDEMA), em dezembro de 2025"
+    - Palestra sobre a bacia do rio Negro na Semana Nacional de Ciência e Tecnologia do Pampa, em novembro de 2025
+    - Atlas Temático da Bacia Hidrográfica do Rio Negro (RS), feito em conjunto com o projeto de extensão sobre essa bacia
+    - Trabalhos de estudantes apresentados em eventos de pesquisa e extensão
+  equipe: [Alexandro Gularte Schäfer (coordenação), estudantes e colaboradores citados no texto]
+  links:
+    - {rotulo: Ver os mapas, url: "mapas.html"}
+    - {rotulo: Abrir o atlas da bacia, url: "https://alexandrogschafer.github.io/atlas-bacia-rio-negro/"}
+- id: cursos-e-materiais
+  nome: Cursos e materiais abertos
+  subtitulo: Desenho técnico, CAD e bancos de dados com software livre
+  menor: true
+  eixo: educacao-inovacao
+  tipo: Ensino e extensão
+  situacao: Em andamento
+  periodo: "Desde 2020"
+  icone: graduation-cap
+  resumo: Cursos a distância e vídeos gratuitos de desenho técnico, CAD e SQL, com programas livres.
+  o_que_e: "Cursos de extensão a distância e vídeos que ensinam desenho técnico, desenho por computador e bancos de dados. Todos usam programas gratuitos, que qualquer pessoa pode instalar."
+  por_que_importa: "Desenho técnico e bancos de dados são usados em projetos, obras, empresas e órgãos públicos. O material gratuito e a distância permite aprender sem comprar programas e sem sair de Bagé."
+  descricao:
+    - "Canal Desenho de Engenharia: vídeos abertos no YouTube sobre desenho técnico e o programa LibreCAD. Desde 2025, o canal também é um projeto registrado na Unipampa."
+    - "Introdução à linguagem SQL: curso a distância de 20 horas, com atividades práticas em PostgreSQL. Em andamento desde 2025."
+    - "Laboratório Virtual de Desenho Técnico Aplicado à Engenharia: projeto de ensino iniciado em agosto de 2026, que prevê vídeos, modelos em três dimensões e exercícios comentados para os estudantes de engenharia do Campus Bagé."
+    - "Cursos concluídos, oferecidos a distância entre 2020 e 2025: Introdução ao CAD com software livre (20 horas), Desenho arquitetônico com software livre (40 horas) e Desenho em projeção ortogonal com software livre (20 horas)."
+  aviso: "Para saber se há novas turmas, escreva para o endereço da página de contato."
+  equipe: [Alexandro Gularte Schäfer (coordenação), Camila Oliveira de Leon, Heduardo Witkoski Barcelos da Rocha, Manuela Penner Hubert, Pedro Gabriel Mota Pereira, Vitória Hobuss Ribeiro]
+  links:
+    - {rotulo: Abrir o canal no YouTube, url: "https://www.youtube.com/@alexandroschafer"}
+    - {rotulo: Ler o livro Programação para Geoprocessamento, url: "https://alexandrogschafer.github.io/Programacao-Geoprocessamento/intro.html"}
+    - {rotulo: Falar com a equipe, url: "contato.html"}
 - id: pontes-e-viadutos
   nome: Pontes e viadutos de Bagé
   subtitulo: Registro por imagens
@@ -311,18 +455,20 @@
   menor: true
   eixo: governanca-dados
   tipo: Pesquisa
-  situacao: Integrado ao Observatório
+  situacao: Em andamento, integrado ao Observatório
+  periodo: "Desde 2025"
   icone: building-2
   resumo: Projeto que propôs um SIG para a infraestrutura urbana e que antecede este observatório.
   o_que_e: "Uma proposta de usar mapas e dados para entender a infraestrutura da cidade e apoiar a sua gestão, com programas gratuitos. Ela antecedeu o Observatório, que hoje reúne esse trabalho."
   descricao:
+    - "O projeto está registrado na Unipampa com o título \"Cidades Sustentáveis e Inteligentes: uma abordagem SIG no contexto do município de Bagé-RS\"."
     - O SmartCity Bagé propõe uma base geoespacial integrada para compreender e monitorar a dinâmica urbana, com software livre e foco em infraestrutura.
   objetivos:
     - Levantar e sistematizar dados sobre a infraestrutura urbana
     - Construir uma plataforma SIG com software livre
     - Integrar dados espaciais e indicadores sociais, econômicos e ambientais
     - Capacitar usuários e definir rotinas de atualização dos dados
-  equipe: [Alexandro Gularte Schäfer]
+  equipe: [Alexandro Gularte Schäfer, Amanda Colares Delgado, Heduardo Witkoski Barcelos da Rocha, Pedro Gabriel Mota Pereira, Rui Sérgio Saraiva Duarte Junior]
   links:
     - {rotulo: Repositório, url: "https://github.com/Alexandrogschafer/smartcity-bage"}
 - id: neab

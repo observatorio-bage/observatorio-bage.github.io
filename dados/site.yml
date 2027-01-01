@@ -38,19 +38,20 @@ historia:
 
 instituicoes:
   - {nome: "Universidade Federal do Pampa (Unipampa)", papel: "Coordena o programa, pelo Campus Bagé."}
-  - {nome: "Prefeitura Municipal de Bagé", papel: "Fornece bases de dados do município e apresenta demandas de planejamento e gestão."}
-  - {nome: "Departamento de Água e Esgoto de Bagé (DAEB)", papel: "Parceiro nos trabalhos sobre segurança hídrica."}
+  - {nome: "Prefeitura Municipal de Bagé", papel: "Fornece bases de dados do município e apresenta demandas de planejamento e gestão. A Secretaria Municipal de Infraestrutura (SEINFRA) é atendida por um projeto de extensão da Unipampa."}
+  - {nome: "Departamento de Água e Esgoto de Bagé (DAEB)", papel: "Parceiro nos trabalhos sobre segurança hídrica. É atendido pelo mesmo projeto de extensão, sobre infraestrutura urbana, drenagem e recursos hídricos."}
   - {nome: "GAIT", papel: "Grupo de Pesquisa em Análise Espacial e Inteligência Territorial, certificado pelo CNPq.", link: "https://alexandrogschafer.github.io/site-gait/"}
 
 # Campos de cada pessoa da equipe atual: nome, papel e, se houver, area, foto (arquivo em estatico/img) e links.
 equipe:
   coordenacao:
-    - {nome: "Alexandro Gularte Schäfer", papel: "Coordenador. Professor da Unipampa, Campus Bagé, e líder do GAIT.", links: {Lattes: "http://lattes.cnpq.br/0395790058174680", ORCID: "https://orcid.org/0000-0001-8700-0860", GitHub: "https://github.com/Alexandrogschafer"}}
+    - {nome: "Alexandro Gularte Schäfer", papel: "Coordenador. Engenheiro civil, doutor em Engenharia Civil pela UFSC, professor da Unipampa, Campus Bagé, e líder do GAIT. Coordena o Programa de Pós-Graduação em Computação Aplicada.", links: {Lattes: "http://lattes.cnpq.br/0395790058174680", ORCID: "https://orcid.org/0000-0001-8700-0860", GitHub: "https://github.com/Alexandrogschafer"}}
   participantes:
-    - {nome: "Heduardo Witkoski Barcelos da Rocha", papel: "Estudante da Unipampa. PLUVIAH."}
-    - {nome: "Manuela Penner Hubert", papel: "Estudante da Unipampa."}
+    - {nome: "Heduardo Witkoski Barcelos da Rocha", papel: "Estudante de Engenharia de Computação da Unipampa. PLUVIAH e GeoVias."}
+    - {nome: "Manuela Penner Hubert", papel: "Estudante da Unipampa. Iniciação científica sobre os mananciais de Bagé, GeoVias e Laboratório Virtual de Desenho Técnico."}
   anteriores:
-    - {nome: "Camila Oliveira de Leon", papel: "GeoVias e edificações em APP"}
-    - {nome: "Lucas Moura Costa Alves", papel: "Primeira versão do site"}
-    - {nome: "Pedro Gabriel Mota Pereira", papel: "Detecção de corpos d'água"}
-    - {nome: "Vitória Hobuss Ribeiro", papel: "GeoVias"}
+    - {nome: "Camila Oliveira de Leon", papel: "Engenharia de Produção. GeoVias e edificações em APP"}
+    - {nome: "Lucas Moura Costa Alves", papel: "Ciência da Computação. Primeira versão do site e apoio técnico ao município, até dezembro de 2026"}
+    - {nome: "Pedro Gabriel Mota Pereira", papel: "Engenharia de Computação. Detecção de corpos d'água, Barragem do Piraizinho e SISGAR"}
+    - {nome: "Vitória Hobuss Ribeiro", papel: "Engenharia de Alimentos. GeoVias"}
+    - {nome: "Willian dos Santos Carvalho", papel: "Engenharia de Energia. Apoio técnico ao município, até dezembro de 2026"}
