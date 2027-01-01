@@ -1,4 +1,4 @@
-"""Gera o site do Observatório de Bagé em site/ a partir de dados/ e modelos/.
+"""Gera o site do Observatório Bagé em site/ a partir de dados/ e modelos/.
 
 Uso:  python build.py            gera o site
       python build.py --servir   gera e abre em http://localhost:8000
@@ -78,7 +78,7 @@ def gravar_planilha(camada, abas, endereco):
     aba = livro.active
     aba.title = "Leia-me"
     linhas = [(camada["nome"], ""), ("Descrição", camada["descricao"]), ("Fonte", camada["fonte"]), ("Data dos dados", camada["data"]), ("Licença", camada["licenca"]),
-              ("Cuidados", camada["limites"]), ("Como citar", camada["citar"]), ("Site", endereco or "Observatório de Bagé"), ("", ""), ("Campos", "")]
+              ("Cuidados", camada["limites"]), ("Como citar", camada["citar"]), ("Site", endereco or "Observatório Bagé"), ("", ""), ("Campos", "")]
     for linha in linhas + list(camada["campos"].items()):
         aba.append(linha)
     for celulas in aba.iter_rows():

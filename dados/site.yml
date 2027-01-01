@@ -2,11 +2,11 @@
 endereco: ""
 # Arquivo que comprova ao Google Search Console quem é o dono do site. Não apague.
 google_verificacao: googlefb84e540e1320f69.html
-nome: Observatório de Bagé
+nome: Observatório Bagé
 lema: Geointeligência e Sustentabilidade
 chamada: Dados, território e inovação para apoiar o desenvolvimento sustentável de Bagé.
 resumo: >-
-  O Observatório de Bagé é um programa de pesquisa, ensino e extensão da Unipampa que reúne dados,
+  O Observatório Bagé é um programa de pesquisa, ensino e extensão da Unipampa que reúne dados,
   mapas, sistemas e publicações sobre o município de Bagé (RS).
 contato:
   email: alexandro.schafer@unipampa.edu.br
@@ -30,7 +30,7 @@ foto_sobre:
 historia:
   - {quando: "2024", titulo: "Mananciais de Bagé", texto: "Pesquisa sobre as fontes de água potável do município com geotecnologias, a partir da bacia da Barragem da Arvorezinha."}
   - {quando: "2025", titulo: "Subprojetos sob uma visão única", texto: "Os projetos sobre vias, mananciais e drenagem passam a ser conduzidos em conjunto, com o nome BAGÉ+, a partir de demandas da Prefeitura e de órgãos públicos. Saem as primeiras versões do PLUVIAH e do SISGAR e os primeiros trabalhos em congressos."}
-  - {quando: "2026", titulo: "Sistemas e dados abertos", texto: "O GeoVias Bagé-RS é publicado, o PLUVIAH é registrado no INPI e o Observatório de Bagé, novo nome do BAGÉ+, reúne o que os projetos produziram."}
+  - {quando: "2026", titulo: "Sistemas e dados abertos", texto: "O GeoVias Bagé-RS é publicado, o PLUVIAH é registrado no INPI e o Observatório Bagé, novo nome do BAGÉ+, reúne o que os projetos produziram."}
   - {quando: "Próximos passos", titulo: "Monitoramento do território", texto: "O observatório deve evoluir para uma plataforma de monitoramento e análise do território, com dados, indicadores e sistemas em um só lugar."}
 
 instituicoes:

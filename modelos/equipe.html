@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% import 'pecas.html' as x %}
-{% block titulo %}Equipe{% endblock %}{% block descricao %}Coordenação, estudantes e colaboradores dos projetos do Observatório de Bagé, na Unipampa.{% endblock %}
+{% block titulo %}Equipe{% endblock %}{% block descricao %}Coordenação, estudantes e colaboradores dos projetos do Observatório Bagé, na Unipampa.{% endblock %}
 {% block conteudo %}{{ x.capa('Equipe', 'Quem trabalha e quem já trabalhou nos projetos do ' ~ site.nome ~ '.') }}
 <section class="bloco"><div class="caixa"><h2>Coordenação</h2><div class="lista-2">{% for i in site.equipe.coordenacao %}<div><h3>{{ i.nome }}</h3><p>{{ i.papel }}</p><p class="ligacoes">{% for n, u in i.links.items() %}<a href="{{ u }}">{{ n }}</a>{% endfor %}</p></div>{% endfor %}</div>
 <h2>Estudantes</h2><div class="lista-2">{% for i in site.equipe.participantes %}<div><h3>{{ i.nome }}</h3><p>{{ i.papel }}</p></div>{% endfor %}</div>

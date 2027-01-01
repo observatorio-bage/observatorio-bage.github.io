@@ -1,6 +1,6 @@
-# Observatório de Bagé
+# Observatório Bagé
 
-Site do Observatório de Bagé – Geointeligência e Sustentabilidade (antes BAGÉ+), programa de pesquisa, ensino e extensão da Unipampa sobre o município de Bagé (RS).
+Site do Observatório Bagé – Geointeligência e Sustentabilidade (antes BAGÉ+), programa de pesquisa, ensino e extensão da Unipampa sobre o município de Bagé (RS).
 
 ## Como atualizar
 

@@ -57,7 +57,7 @@
     unidade: Unidade do valor, como pessoas, km ou mil reais.
     fonte: De onde veio o número.
   limites: O PIB está em valores de cada ano, sem descontar a inflação.
-  citar: "Observatório de Bagé. Indicadores do município de Bagé (RS), com dados do IBGE e do GeoVias Bagé-RS."
+  citar: "Observatório Bagé. Indicadores do município de Bagé (RS), com dados do IBGE e do GeoVias Bagé-RS."
 - id: eventos
   nome: Eventos climáticos extremos
   descricao: Lista de enxurradas, chuvas intensas, granizo, vendavais e estiagens em Bagé, com a fonte de cada registro, e os dias de maior chuva.
@@ -74,7 +74,7 @@
     fontes: De onde veio a informação.
     links: Endereço de cada fonte.
   limites: A lista está em construção e não traz todos os eventos. Estimativas feitas logo após um evento podem ter sido corrigidas depois.
-  citar: "Observatório de Bagé. Eventos climáticos extremos em Bagé (RS)."
+  citar: "Observatório Bagé. Eventos climáticos extremos em Bagé (RS)."
 - id: arroios
   nome: Arroios da cidade
   descricao: Traçado dos arroios da área urbana e do entorno, com nome e extensão mapeada.
@@ -87,7 +87,7 @@
     arroio: Nome do arroio. "Sem nome confirmado" reúne três trechos ainda sem nome.
     extensao_km: Soma do curso principal e dos braços mapeados, em quilômetros.
   limites: Os nomes ainda podem mudar. Alguns trechos não se encostam, por isso o arquivo não serve para calcular o caminho da água. O traçado foi simplificado para abrir rápido na internet.
-  citar: "Observatório de Bagé. Arroios da cidade de Bagé (RS). Contém dados © colaboradores do OpenStreetMap."
+  citar: "Observatório Bagé. Arroios da cidade de Bagé (RS). Contém dados © colaboradores do OpenStreetMap."
 - id: chuva
   nome: Chuva mensal
   descricao: Total de chuva de cada mês nas estações convencional (83980) e automática (A827) de Bagé.
@@ -104,4 +104,4 @@
     dias_com_dado: Dias do mês com registro.
     dias_do_mes: Dias que o mês tem.
   limites: Se dias_com_dado for menor que dias_do_mes, o total do mês está incompleto. Faltam meses na série, como os de 1985 a 1987. As duas estações não medem igual, então não junte as séries como se fossem uma só.
-  citar: "INMET. Chuva das estações 83980 e A827, Bagé (RS). Totais mensais organizados pelo Observatório de Bagé."
+  citar: "INMET. Chuva das estações 83980 e A827, Bagé (RS). Totais mensais organizados pelo Observatório Bagé."
