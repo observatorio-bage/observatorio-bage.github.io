@@ -55,7 +55,7 @@
   imagem: arroio-bage.jpg
   legenda: "Arroio Bagé na área urbana. Foto: Alexandro Schäfer, janeiro de 2027."
   resumo: Base única sobre a água do município, com arroios, bacias, barragens, poços e chuva.
-  o_que_e: "Um trabalho que junta, em um só lugar, os dados sobre a água do município: arroios, bacias, barragens, poços e chuva. A primeira parte aberta ao público é o mapa dos arroios da cidade e a chuva de cada mês."
+  o_que_e: "Um trabalho que reúne, em um só lugar, os dados sobre a água do município: arroios, bacias, barragens, poços e chuva. A primeira parte aberta ao público é o mapa dos arroios da cidade e a chuva de cada mês."
   por_que_importa: "A água que abastece a cidade vem de barragens, e os arroios que cruzam os bairros podem transbordar quando chove muito. Saber por onde a água passa e quanto chove ajuda a cuidar dos dois problemas."
   descricao:
     - O projeto reúne, confere e organiza os dados sobre recursos hídricos de Bagé, vindos de órgãos oficiais e de levantamentos próprios.
@@ -240,7 +240,7 @@
   situacao: Em desenvolvimento
   icone: layers
   resumo: Organização das bases cartográficas e das camadas temáticas do município.
-  o_que_e: "A organização dos mapas do município em um só lugar, com a origem de cada informação. SIG é a sigla de sistema de informações geográficas, um programa que junta mapas e dados."
+  o_que_e: "A organização dos mapas do município em um só lugar, com a origem de cada informação. SIG é a sigla de sistema de informações geográficas, um programa que reúne mapas e dados."
   descricao:
     - O Portal SIG Municipal é a frente do Observatório Bagé que estrutura a infraestrutura geoespacial do município, com bases cartográficas e camadas temáticas organizadas e documentadas.
     - As primeiras camadas já podem ser vistas e baixadas neste site.

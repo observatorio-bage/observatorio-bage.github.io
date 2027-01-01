@@ -103,5 +103,5 @@
     chuva_mm: Soma da chuva registrada no mês, em milímetros.
     dias_com_dado: Dias do mês com registro.
     dias_do_mes: Dias que o mês tem.
-  limites: Se dias_com_dado for menor que dias_do_mes, o total do mês está incompleto. Faltam meses na série, como os de 1985 a 1987. As duas estações não medem igual, então não junte as séries como se fossem uma só.
+  limites: Se dias_com_dado for menor que dias_do_mes, o total do mês está incompleto. Faltam meses na série, como os de 1985 a 1987. As duas estações não medem igual, então não reúna as séries como se fossem uma só.
   citar: "INMET. Chuva das estações 83980 e A827, Bagé (RS). Totais mensais organizados pelo Observatório Bagé."
