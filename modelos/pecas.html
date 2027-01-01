@@ -17,9 +17,6 @@
 <table class="barras">{% for k, v in itens.items() %}<tr><th scope="row">{{ k }}</th><td><span class="barra" style="width:{{ (v / maior * 100)|round(1) }}%{% if cores %};background:{{ cores[loop.index0] }}{% endif %}"></span></td><td class="valor">{{ v|num(casas) }}{{ unidade }}</td></tr>{% endfor %}</table>
 {% endmacro %}
 
-{% macro busca_rua() %}
-<form class="busca chamativa" role="search" action="mapas.html"><label for="rua">Minha rua tem pavimento?</label><div class="busca-linha"><input type="search" id="rua" name="rua" placeholder="Digite o nome da rua" autocomplete="off" required><button class="botao" type="submit">Buscar</button></div></form>
-{% endmacro %}
 {% macro numeros(ind) %}
   <a href="indicadores.html"><b>{{ ind.populacao[2022]|num }}</b><span>habitantes em 2022</span></a>
   <a href="indicadores.html"><b>{{ ind.area_km2|num(0) }} km²</b><span>de área territorial</span></a>
