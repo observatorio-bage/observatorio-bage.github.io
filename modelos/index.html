@@ -10,5 +10,5 @@
 <h2 class="centro arco">Eixos temáticos</h2><div class="eixos meio">{% for e in eixos %}{{ x.cartao_eixo(e, raiz, icone) }}{% endfor %}</div>
 <h2 class="centro arco">Projetos em destaque</h2><div class="projetos cinco">{% for p in projetos if p.get('destaque') %}{{ x.cartao_projeto(p, raiz, icone) }}{% endfor %}</div><p class="centro todos"><a href="projetos.html">Ver todos os projetos</a></p></div></section>
 <section class="numeros"><div class="caixa numeros-linha">{{ x.numeros(ind) }}</div></section>
-<section class="bloco"><div class="caixa"><h2>Novidades</h2><ul class="novidades">{% for n in site.novidades %}<li><time datetime="{{ n.data }}">{{ n.data|data }}</time><div><h3><a href="{{ n.link }}">{{ n.titulo }}</a></h3><p>{{ n.texto }}</p></div></li>{% endfor %}</ul></div></section>
+<section class="bloco"><div class="caixa"><h2>Notícias</h2><ul class="novidades">{% for n in noticias[:3] %}{{ x.noticia(n) }}{% endfor %}</ul><p><a href="noticias.html">Ver todas as notícias</a></p></div></section>
 {% endblock %}

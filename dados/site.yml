@@ -16,7 +16,8 @@ contato:
   orcid: https://orcid.org/0000-0001-8700-0860
   grupo: https://alexandrogschafer.github.io/site-gait/
 
-# Novidades da página inicial, da mais recente para a mais antiga
+# Notas curtas, sem página própria: entram na lista de notícias e levam a uma página do site.
+# As notícias com texto completo ficam em dados/noticias/, um arquivo para cada uma (veja o README).
 novidades:
   - {data: 2026-11-06, titulo: "Site do NEAB no ar", texto: "O Núcleo dos Engenheiros e Arquitetos de Bagé ganhou site próprio, com DOI no Zenodo.", link: projetos/neab.html}
   - {data: 2026-06-16, titulo: "PLUVIAH registrado no INPI", texto: "O software de análise de chuvas e drenagem recebeu o registro BR512026004361-1, em nome da Unipampa.", link: projetos/pluviah.html}

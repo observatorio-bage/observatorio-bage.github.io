@@ -30,3 +30,6 @@
 <article class="pessoa">{% if i.get('foto') %}<img src="estatico/img/{{ i.foto }}" alt="Foto de {{ i.nome }}" width="96" height="96" loading="lazy">{% else %}<span class="iniciais" aria-hidden="true">{{ i.nome.split()[0][0] }}{{ i.nome.split()[-1][0] }}</span>{% endif %}
 <div><h3>{{ i.nome }}</h3><p>{{ i.papel }}</p>{% if i.get('area') %}<p><b>Área:</b> {{ i.area }}</p>{% endif %}{% if i.get('links') %}<p class="ligacoes">{% for n, u in i.links.items() %}<a href="{{ u }}">{{ n }}</a>{% endfor %}</p>{% endif %}</div></article>
 {% endmacro %}
+{% macro noticia(n, nivel='h3', com_foto=false) %}
+<li><time datetime="{{ n.data }}">{{ n.data|data }}</time><div><{{ nivel }}><a href="{{ n.link }}">{{ n.titulo }}</a></{{ nivel }}><p>{{ n.resumo }}</p></div>{% if com_foto and n.get('miniatura') %}<img src="estatico/img/{{ n.miniatura }}" alt="" width="640" height="360" loading="lazy">{% endif %}</li>
+{% endmacro %}

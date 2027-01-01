@@ -10,7 +10,8 @@ O conteúdo fica em arquivos de texto na pasta `dados/`. Não é preciso mexer e
 | --- | --- |
 | Projetos | `dados/projetos.yml` |
 | Publicações | `dados/publicacoes.yml` |
-| Equipe, história, novidades, parceiros e contato | `dados/site.yml` |
+| Notícias | `dados/noticias/`, um arquivo por notícia (veja abaixo) |
+| Equipe, história, notas curtas, parceiros e contato | `dados/site.yml` |
 | Textos dos eixos | `dados/eixos.yml` |
 | Indicadores | `dados/indicadores.yml` |
 | Eventos climáticos extremos e maiores chuvas | `dados/eventos.yml` (todo evento precisa de fonte) |
@@ -24,6 +25,30 @@ As imagens ficam em `estatico/img/` (o site gera sozinho as versões leves), os 
 A cada envio para o ramo `main`, o GitHub gera e publica o site. Em Settings > Pages, a opção Source deve estar em "GitHub Actions".
 
 O endereço vem do repositório. Um repositório chamado `<organização>.github.io` publica em `https://<organização>.github.io/`. Com outro nome, o nome do repositório entra no fim do endereço.
+
+## Publicar uma notícia
+
+Crie um arquivo em `dados/noticias/`. O nome do arquivo vira o endereço da página: `chuva-25-dezembro-2026.md` aparece em `noticias/chuva-25-dezembro-2026.html`. A página de notícias e a página inicial, que mostra as três mais recentes, são atualizadas sozinhas, pela data.
+
+```
+---
+titulo: Título da notícia
+data: 2027-01-15
+resumo: Uma ou duas frases para a lista de notícias.
+foto: nome-da-foto.jpg
+---
+
+Texto da notícia. Deixe uma linha em branco entre os parágrafos.
+```
+
+Só `titulo`, `data` e `resumo` são obrigatórios. Se o título ou o resumo tiver dois-pontos, ponha o texto entre aspas. Campos opcionais: `foto` (aparece na lista), `subtitulo`, `descricao` (para os buscadores), `abre` (parágrafo de abertura), `numeros` (faixa de destaques), `eixos`, `projeto` e `ficha` (coluna ao lado). O arquivo `chuva-25-dezembro-2026.md` usa todos.
+
+No texto:
+
+- Subtítulo: `## Subtítulo`
+- Link: `[texto](projetos/geovias.html)` ou `[texto](https://...)`
+- Imagem, guardada em `estatico/img/`: `![descrição para quem não vê](arquivo.png "Legenda com fonte e autoria")`
+- Nota pequena ou quadro de aviso: escreva `{: .nota }` ou `{: .aviso }` na linha logo abaixo do parágrafo.
 
 ## Ver no computador
 

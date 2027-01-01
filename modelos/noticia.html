@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% import 'pecas.html' as x %}
+{% block titulo %}{{ n.titulo }}{% endblock %}{% block descricao %}{{ n.get('descricao') or n.resumo }}{% endblock %}{% block tipo_og %}article{% endblock %}
+{% block conteudo %}{{ x.capa(n.titulo, n.get('subtitulo') or n.resumo, '', n.cor) }}
+<section class="bloco"><div class="caixa{% if n.e or n.p or n.get('ficha') %} duas{% endif %}"><div class="texto">
+<p class="nota"><time datetime="{{ n.data }}">{{ n.data|data }}</time></p>
+{% if n.get('abre') %}<p class="abre">{{ n.abre }}</p>{% endif %}
+{% if n.get('numeros') %}<dl class="ficha">{% for k, v in n.numeros.items() %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}</dl>{% endif %}
+{{ n.corpo(raiz) }}
+</div>{% if n.e or n.p or n.get('ficha') %}<aside><dl>
+{% if n.e %}<dt>{{ 'Eixos' if n.e|length > 1 else 'Eixo' }}</dt>{% for e in n.e %}<dd><a href="{{ raiz }}eixos/{{ e.id }}.html">{{ e.nome }}</a></dd>{% endfor %}{% endif %}
+{% if n.p %}<dt>Projeto</dt><dd><a href="{{ raiz }}projetos/{{ n.p.id }}.html">{{ n.p.nome }}</a></dd>{% endif %}
+{% for k, v in n.get('ficha', {}).items() %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}
+</dl></aside>{% endif %}</div>
+<div class="caixa"><p class="espaco"><a href="{{ raiz }}noticias.html">Ver todas as notícias</a></p></div></section>
+{% endblock %}

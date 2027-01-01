@@ -4,7 +4,10 @@ Uso:  python build.py            gera o site
       python build.py --servir   gera e abre em http://localhost:8000
 """
 import csv, json, os, re, shutil, sys
+from datetime import date
+from functools import partial
 from pathlib import Path
+import markdown
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from markupsafe import Markup
@@ -42,7 +45,36 @@ def endereco_publico(definido):
     return base if repo == f"{dono}.github.io" else f"{base}{os.environ['GITHUB_REPOSITORY'].split('/')[1]}/"
 
 
-def conferir(eixos, projetos, pubs, eventos):
+def ler_noticias():
+    """Notícias de dados/noticias/: cabeçalho com os dados e, depois, o texto em Markdown."""
+    itens = []
+    for arq in sorted((RAIZ / "dados/noticias").glob("*.md")):
+        partes = re.split(r"^---[ \t]*$", arq.read_text(encoding="utf-8-sig"), maxsplit=2, flags=re.M)
+        if len(partes) < 3 or partes[0].strip():
+            sys.exit(f"Notícia {arq.name}: o arquivo deve começar com o cabeçalho entre duas linhas ---")
+        # O número não se separa da unidade na quebra de linha.
+        partes = [re.sub(r"(\d) (mm|cm|m|km|ha)(?![\w])", "\\1\u00a0\\2", p) for p in partes]
+        itens.append({**(yaml.safe_load(partes[1]) or {}), "id": arq.stem, "texto": partes[2], "link": f"noticias/{arq.stem}.html"})
+    return itens
+
+
+def corpo_da_noticia(texto, raiz):
+    """Converte o texto da notícia em HTML, com figuras, tabelas e links internos no padrão do site."""
+    html = markdown.markdown(texto, extensions=["tables", "attr_list", "sane_lists"])
+    html = html.replace("<table>", '<div class="rolagem"><table class="campos">').replace("</table>", "</table></div>").replace("<th>", '<th scope="col">')
+
+    def figura(m):
+        attr = dict(re.findall(r'(\w+)="([^"]*)"', m[1]))
+        with Image.open(RAIZ / "estatico/img" / attr["src"]) as im:
+            largura, altura = im.size
+        legenda = f"<figcaption>{attr['title']}</figcaption>" if attr.get("title") else ""
+        return f'<figure><img src="{raiz}estatico/img/{attr["src"]}" width="{largura}" height="{altura}" loading="lazy" alt="{attr["alt"]}">{legenda}</figure>'
+
+    html = re.sub(r'href="(?!https?:|mailto:|#)', f'href="{raiz}', html)
+    return Markup(re.sub(r"<p><img ([^>]*?)/?></p>", figura, html))
+
+
+def conferir(eixos, projetos, pubs, eventos, noticias):
     """Para a geração quando um cadastro aponta para algo que não existe."""
     ids_e, ids_p = {e["id"] for e in eixos}, {p["id"] for p in projetos}
     erros = []
@@ -68,6 +100,20 @@ def conferir(eixos, projetos, pubs, eventos):
     for v in eventos["eventos"]:
         if not v.get("fontes"):
             erros.append(f"evento '{v['titulo']}': informe pelo menos uma fonte")
+    for n in noticias:
+        faltam = [c for c in ("titulo", "data", "resumo") if not n.get(c)]
+        if faltam:
+            erros.append(f"notícia {n['id']}: falta preencher {', '.join(faltam)}")
+        elif not isinstance(n["data"], date):
+            erros.append(f"notícia {n['id']}: escreva a data como 2027-01-15")
+        for e in n.get("eixos", []):
+            if e not in ids_e:
+                erros.append(f"notícia {n['id']}: eixo desconhecido '{e}'")
+        if n.get("projeto") and n["projeto"] not in ids_p:
+            erros.append(f"notícia {n['id']}: projeto desconhecido '{n['projeto']}'")
+        for img in [n.get("foto"), *re.findall(r"!\[[^\]]*\]\(([^\s)]+)", n["texto"])]:
+            if img and not (RAIZ / "estatico/img" / img).exists():
+                erros.append(f"notícia {n['id']}: imagem não encontrada '{img}'")
     if erros:
         sys.exit("Corrija os dados antes de gerar o site:\n- " + "\n- ".join(erros))
 
@@ -183,7 +229,8 @@ def gerar():
     site, eixos, projetos, pubs = ler("site"), ler("eixos"), ler("projetos"), ler("publicacoes")
     ind, camadas, eventos = ler("indicadores"), ler("camadas"), ler("eventos")
     chuva = ler_chuva()
-    conferir(eixos, projetos, pubs, eventos)
+    noticias = ler_noticias()
+    conferir(eixos, projetos, pubs, eventos, noticias)
     site["endereco"] = endereco_publico(site["endereco"])
     por_eixo = {e["id"]: e for e in eixos}
     for p in projetos:
@@ -198,6 +245,13 @@ def gerar():
     for b in pubs:
         b["p"] = por_projeto.get(b.get("projeto"))
         b["e"] = b["p"]["e"] if b["p"] else por_eixo[b["eixo"]]
+    for n in noticias:
+        n["e"] = [por_eixo[e] for e in n.get("eixos", [])]
+        n["p"] = por_projeto.get(n.get("projeto"))
+        n["cor"] = n["e"][0]["cor"] if n["e"] else ""
+        n["corpo"] = partial(corpo_da_noticia, n["texto"])
+    completas = noticias
+    noticias = sorted(completas + [{**n, "resumo": n["texto"]} for n in site["novidades"]], key=lambda n: n["data"], reverse=True)
     for e in eixos:
         e["projetos"] = [p for p in projetos if e["id"] in [p["eixo"], *p.get("outros_eixos", [])]]
         e["pubs"] = [b for b in pubs if b["e"] is e or e["id"] in b.get("outros_eixos", [])]
@@ -214,9 +268,14 @@ def gerar():
             p["miniatura"] = "mini-" + Path(p["imagem"]).stem + ".webp"
             reduzir(p["imagem"], p["miniatura"], 640, miniatura=True)
 
+    for n in completas:
+        if n.get("foto"):
+            n["miniatura"] = "mini-" + Path(n["foto"]).stem + ".webp"
+            reduzir(n["foto"], n["miniatura"], 640, miniatura=True)
+
     arroios = {f["properties"]["arroio"]: f["properties"]["extensao_km"] for f in json.loads((RAIZ / "estatico/dados/arroios_bage.geojson").read_text(encoding="utf-8"))["features"]}
     env = Environment(loader=FileSystemLoader(RAIZ / "modelos"), autoescape=select_autoescape(), undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
-    env.globals.update(site=site, eixos=eixos, projetos=projetos, pubs=pubs, ind=ind, camadas=camadas, eventos=eventos, chuva=chuva, arroios=arroios, icone=icone, conjuntos=conjuntos_de_dados(site, camadas))
+    env.globals.update(site=site, eixos=eixos, projetos=projetos, pubs=pubs, noticias=noticias, ind=ind, camadas=camadas, eventos=eventos, chuva=chuva, arroios=arroios, icone=icone, conjuntos=conjuntos_de_dados(site, camadas))
     env.filters.update(num=num, data=lambda d: f"{d.day} {MESES[d.month-1]} {d.year}")
 
     def pagina(modelo, destino, **ctx):
@@ -224,12 +283,14 @@ def gerar():
         alvo.parent.mkdir(parents=True, exist_ok=True)
         alvo.write_text(env.get_template(modelo).render(raiz=site["endereco"] if destino == "404.html" else "../" * destino.count("/"), pagina=destino, **ctx), encoding="utf-8")
 
-    for n in "index sobre eixos projetos dados mapas agua indicadores dados-e-sistemas publicacoes equipe contato 404".split():
+    for n in "index sobre eixos projetos dados mapas agua indicadores dados-e-sistemas publicacoes noticias equipe contato 404".split():
         pagina(f"{n}.html", f"{n}.html")
     for e in eixos:
         pagina("eixo.html", f"eixos/{e['id']}.html", e=e)
     for p in projetos:
         pagina("projeto.html", f"projetos/{p['id']}.html", p=p)
+    for n in completas:
+        pagina("noticia.html", n["link"], n=n)
     if site["endereco"]:
         gravar_mapa_do_site(site["endereco"])
     if site["google_verificacao"]:

@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% import 'pecas.html' as x %}
+{% block titulo %}Notícias{% endblock %}{% block descricao %}Notícias do Observatório Bagé: análises, lançamentos de dados e sistemas, trabalhos de campo, eventos e publicações.{% endblock %}
+{% block conteudo %}{{ x.capa('Notícias', 'Análises, lançamentos e atividades do Observatório Bagé.') }}
+<section class="bloco"><div class="caixa"><ul class="novidades noticias">{% for n in noticias %}{{ x.noticia(n, 'h2', true) }}{% endfor %}</ul></div></section>
+{% endblock %}
