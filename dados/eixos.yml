@@ -5,6 +5,11 @@
   cor: "#14804a"
   imagem: trevo-br-293.jpg
   legenda: "Trevo de acesso a Bagé, na BR-293. Foto: Alexandro Schäfer, janeiro de 2027."
+  fotos_titulo: Ferrovia e viaduto
+  fotos_credito: "Fotos: Alexandro Schäfer, janeiro de 2027."
+  fotos:
+    - {imagem: viaduto-ferrovia.jpg, legenda: "Viaduto sobre a ferrovia."}
+    - {imagem: ferrovia.jpg, legenda: "Ferrovia na área urbana."}
   curto: Vias, pavimentação, calçadas, acessibilidade e equipamentos públicos.
   apresentacao: A infraestrutura urbana e os sistemas de mobilidade são fundamentais para a qualidade de vida e para o desenvolvimento sustentável das cidades. Informações territoriais qualificadas permitem compreender a distribuição dos equipamentos urbanos, as condições da malha viária e os padrões de deslocamento da população.
   objetivo: Produzir informações, indicadores e ferramentas para caracterizar, monitorar e planejar a infraestrutura urbana e a mobilidade em Bagé.
@@ -15,6 +20,8 @@
   nome: Recursos Hídricos e Drenagem
   icone: droplets
   cor: "#5b3fb0"
+  imagem: arroio-bage-margens.jpg
+  legenda: "Arroio Bagé. Foto: Alexandro Schäfer, janeiro de 2027."
   curto: Mananciais, reservatórios, chuva, drenagem urbana e áreas inundáveis.
   apresentacao: A gestão dos recursos hídricos é essencial para garantir a segurança hídrica, reduzir riscos de eventos extremos e apoiar o desenvolvimento urbano e rural. As geotecnologias ajudam a compreender as bacias hidrográficas, a acompanhar reservatórios e a planejar a infraestrutura de drenagem.
   objetivo: Produzir informações, indicadores e ferramentas para a gestão dos recursos hídricos, a drenagem urbana e o monitoramento ambiental de Bagé.
@@ -27,6 +34,10 @@
   cor: "#4d7c0f"
   imagem: praca-da-matriz.jpg
   legenda: "Praça da Matriz vista de cima. Foto: Alexandro Schäfer, janeiro de 2027."
+  fotos_titulo: Uso da terra
+  fotos_credito: "Fotos: Alexandro Schäfer, janeiro de 2027."
+  fotos:
+    - {imagem: plantio-de-arvores.jpg, larga: true, legenda: "Área de reflorestamento em Bagé."}
   curto: Uso e cobertura da terra, APPs, áreas verdes e monitoramento ambiental.
   apresentacao: Este eixo reúne estudos sobre monitoramento ambiental, conservação dos recursos naturais e transformações da paisagem do município.
   objetivo: Monitorar, analisar e produzir informações sobre aspectos ambientais de Bagé.

@@ -11,6 +11,14 @@
   destaque: true
   imagem: geovias.jpg
   legenda: Vias de Bagé por tipo de pavimento. Dados do GeoVias, com base no OpenStreetMap.
+  fotos_titulo: Os tipos de pavimento, vistos de cima
+  fotos_credito: "Fotos: Alexandro Schäfer, janeiro de 2027."
+  fotos:
+    - {imagem: pavimentos-av-espanha.jpg, larga: true, legenda: "Quatro pavimentos no mesmo ponto da Avenida Espanha: bloco intertravado, paralelepípedo, asfalto e terra, da esquerda para a direita."}
+    - {imagem: asfalto-e-paralelepipedo.jpg, legenda: "Paralelepípedo à esquerda e asfalto à direita, na Avenida Espanha."}
+    - {imagem: bloco-intertravado.jpg, legenda: "Bloco intertravado, junto à Avenida Espanha."}
+    - {imagem: pedra-irregular.jpg, legenda: "Pedra irregular, na Rua Reverendo Guimarães."}
+    - {imagem: rua-de-terra.jpg, legenda: "Rua sem pavimento."}
   resumo: Base de dados, mapas e gráficos sobre a extensão e o pavimento das vias da cidade.
   o_que_e: "Um mapa das ruas de Bagé que mostra quais têm asfalto, paralelepípedo ou bloco e quais ainda são de terra. Qualquer pessoa pode procurar a própria rua."
   por_que_importa: "De cada dez quilômetros de rua mapeados na cidade, cerca de seis não têm pavimento. Saber onde eles estão ajuda a escolher onde investir primeiro e permite ao morador acompanhar a situação do seu bairro."

@@ -89,6 +89,10 @@ def conferir(eixos, projetos, pubs, eventos, noticias):
     for e in eixos:
         if e.get("imagem") and not (RAIZ / "estatico/img" / e["imagem"]).exists():
             erros.append(f"eixo {e['id']}: imagem não encontrada '{e['imagem']}'")
+    for d in [*projetos, *eixos]:
+        for f in d.get("fotos", []):
+            if not (RAIZ / "estatico/img" / f["imagem"]).exists():
+                erros.append(f"{d['id']}: foto não encontrada '{f['imagem']}'")
     for b in pubs:
         if b.get("projeto") and b["projeto"] not in ids_p:
             erros.append(f"publicação '{b['titulo']}': projeto desconhecido '{b['projeto']}'")
