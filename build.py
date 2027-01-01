@@ -106,6 +106,8 @@ def conferir(eixos, projetos, pubs, eventos, noticias):
             erros.append(f"notícia {n['id']}: falta preencher {', '.join(faltam)}")
         elif not isinstance(n["data"], date):
             erros.append(f"notícia {n['id']}: escreva a data como 2027-01-15")
+        if n.get("autor") and not (isinstance(n["autor"], dict) and n["autor"].get("nome")):
+            erros.append(f"notícia {n['id']}: escreva o autor como {{nome: ..., papel: ..., email: ...}}")
         for e in n.get("eixos", []):
             if e not in ids_e:
                 erros.append(f"notícia {n['id']}: eixo desconhecido '{e}'")

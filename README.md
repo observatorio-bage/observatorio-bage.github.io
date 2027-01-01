@@ -34,6 +34,7 @@ Crie um arquivo em `dados/noticias/`. O nome do arquivo vira o endereço da pág
 ---
 titulo: Título da notícia
 data: 2027-01-15
+autor: {nome: Nome de quem escreveu, papel: professor da Unipampa, email: nome@unipampa.edu.br}
 resumo: Uma ou duas frases para a lista de notícias.
 foto: nome-da-foto.jpg
 ---
@@ -41,7 +42,7 @@ foto: nome-da-foto.jpg
 Texto da notícia. Deixe uma linha em branco entre os parágrafos.
 ```
 
-Só `titulo`, `data` e `resumo` são obrigatórios. Se o título ou o resumo tiver dois-pontos, ponha o texto entre aspas. Campos opcionais: `foto` (aparece na lista), `subtitulo`, `descricao` (para os buscadores), `abre` (parágrafo de abertura), `numeros` (faixa de destaques), `eixos`, `projeto` e `ficha` (coluna ao lado). O arquivo `chuva-25-dezembro-2026.md` usa todos.
+Só `titulo`, `data` e `resumo` são obrigatórios. Se o título ou o resumo tiver dois-pontos, ponha o texto entre aspas. Campos opcionais: `autor` (aparece junto da data e no fim do texto; `papel` e `email` podem faltar), `foto` (aparece na lista), `subtitulo`, `descricao` (para os buscadores), `abre` (parágrafo de abertura), `numeros` (faixa de destaques), `eixos`, `projeto` e `ficha` (coluna ao lado). O arquivo `chuva-25-dezembro-2026.md` usa todos.
 
 No texto:
 

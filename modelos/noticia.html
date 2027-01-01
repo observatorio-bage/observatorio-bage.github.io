@@ -1,11 +1,13 @@
 {% extends 'base.html' %}{% import 'pecas.html' as x %}
 {% block titulo %}{{ n.titulo }}{% endblock %}{% block descricao %}{{ n.get('descricao') or n.resumo }}{% endblock %}{% block tipo_og %}article{% endblock %}
+{% block cabeca %}{% if n.get('autor') %}<meta name="author" content="{{ n.autor.nome }}">{% endif %}{% endblock %}
 {% block conteudo %}{{ x.capa(n.titulo, n.get('subtitulo') or n.resumo, '', n.cor) }}
 <section class="bloco"><div class="caixa{% if n.e or n.p or n.get('ficha') %} duas{% endif %}"><div class="texto">
-<p class="nota"><time datetime="{{ n.data }}">{{ n.data|data }}</time></p>
+<p class="nota">{% if n.get('autor') %}Por {{ n.autor.nome }} · {% endif %}<time datetime="{{ n.data }}">{{ n.data|data }}</time></p>
 {% if n.get('abre') %}<p class="abre">{{ n.abre }}</p>{% endif %}
 {% if n.get('numeros') %}<dl class="ficha">{% for k, v in n.numeros.items() %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}</dl>{% endif %}
 {{ n.corpo(raiz) }}
+{% if n.get('autor') %}<p class="nota">Análise e texto: {{ n.autor.nome }}{% if n.autor.get('papel') %}, {{ n.autor.papel }}{% endif %}.{% if n.autor.get('email') %} Contato: <a href="mailto:{{ n.autor.email }}">{{ n.autor.email }}</a>{% endif %}</p>{% endif %}
 </div>{% if n.e or n.p or n.get('ficha') %}<aside><dl>
 {% if n.e %}<dt>{{ 'Eixos' if n.e|length > 1 else 'Eixo' }}</dt>{% for e in n.e %}<dd><a href="{{ raiz }}eixos/{{ e.id }}.html">{{ e.nome }}</a></dd>{% endfor %}{% endif %}
 {% if n.p %}<dt>Projeto</dt><dd><a href="{{ raiz }}projetos/{{ n.p.id }}.html">{{ n.p.nome }}</a></dd>{% endif %}
