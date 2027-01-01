@@ -13,4 +13,5 @@
 </div></section>
 <section class="bloco claro"><div class="caixa"><h2>História</h2><ol class="historia">{% for h in site.historia %}<li><b>{{ h.quando }}</b><div><h3>{{ h.titulo }}</h3><p>{{ h.texto }}</p></div></li>{% endfor %}</ol></div></section>
 <section class="bloco"><div class="caixa"><h2>Instituições</h2><div class="lista-2">{% for i in site.instituicoes %}<div><h3>{% if i.get('link') %}<a href="{{ i.link }}">{{ i.nome }}</a>{% else %}{{ i.nome }}{% endif %}</h3><p>{{ i.papel }}</p></div>{% endfor %}</div></div></section>
-{% endblock %}
+{% if site.goatcounter %}<section class="bloco claro"><div class="caixa texto"><h2>Contagem de visitas</h2><p>Este site conta as visitas com o <a href="https://www.goatcounter.com">GoatCounter</a>, sem usar cookies e sem identificar as pessoas.</p></div></section>
+{% endif %}{% endblock %}
