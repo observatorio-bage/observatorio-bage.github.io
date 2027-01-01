@@ -156,6 +156,13 @@ eventos:
     tipo: Enxurrada
     titulo: Mais de 700 pessoas fora de casa
     texto: O registro oficial soma 722 pessoas desabrigadas ou desalojadas, o maior número em uma enxurrada em Bagé entre 1991 e 2024.
+    fotos_credito: "Fotos: Alexandro Schäfer, novembro de 2009."
+    fotos:
+      - {imagem: cheia-2009-rua-silvio-tavares.jpg, legenda: "Rua Silvio da Silva Tavares, perto da José do Patrocínio."}
+      - {imagem: cheia-2009-esquina.jpg, legenda: "Rua Silvio da Silva Tavares, alagada pelo Arroio Bagé."}
+      - {imagem: cheia-2009-correnteza.jpg, legenda: "Água do Arroio Bagé sobre o asfalto, no Jardim do Castelo."}
+      - {imagem: cheia-2009-castelo.jpg, legenda: "Rua alagada, no Jardim do Castelo."}
+      - {imagem: cheia-2009-muro.jpg, legenda: "Muro danificado pela enchente, no Jardim do Castelo."}
     fontes:
       - {nome: "ANA, Atlas de Risco a Inundações do RS", url: "https://metadados.snirh.gov.br/geonetwork/srv/api/records/62980619-ed9f-44f3-910c-2177af70c73a/attachments/Planilha_Atlas_RS.xlsx"}
       - {nome: Atlas Digital de Desastres, url: "https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml"}
@@ -187,6 +194,21 @@ eventos:
     texto: É o registro mais antigo de Bagé no Atlas. Não há detalhes sobre os danos.
     fontes:
       - {nome: Atlas Digital de Desastres, url: "https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml"}
+
+# Fotos de cheias que não estão na lista acima por falta de fonte sobre o evento.
+galerias:
+  - fotos_titulo: Cheia do Arroio Bagé em outubro de 2015
+    fotos_credito: "Fotos: Alexandro Schäfer, outubro de 2015."
+    fotos:
+      - {imagem: cheia-2015-castelo.jpg, legenda: "Rua alagada, no Jardim do Castelo."}
+      - {imagem: cheia-2015-rua-alagada.jpg, legenda: "Rua alagada, no Jardim do Castelo."}
+      - {imagem: cheia-2015-arroio.jpg, legenda: "Arroio Bagé fora do leito."}
+      - {imagem: cheia-2015-ponte.jpg, legenda: "Arroio Bagé com nível elevado, junto a uma ponte."}
+  - fotos_titulo: Outros registros de ruas alagadas
+    fotos_credito: "Fotos: Alexandro Schäfer."
+    fotos:
+      - {imagem: rua-coberta-2012.jpg, legenda: "Rua alagada, com lixo arrastado pela água, em fevereiro de 2012."}
+      - {imagem: rua-coberta-2014.jpg, legenda: "Rua alagada, em julho de 2014."}
 
 # Dias com 100 mm de chuva ou mais na estação A827 do INMET, de 2007 a 2025 (soma das 24 horas do dia, horário de Brasília).
 chuvas:

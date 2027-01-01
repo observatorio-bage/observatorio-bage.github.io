@@ -54,6 +54,15 @@
   icone: droplets
   imagem: arroio-bage.jpg
   legenda: "Arroio Bagé na área urbana. Foto: Alexandro Schäfer, janeiro de 2027."
+  fotos_titulo: Arroios de Bagé em 2014
+  fotos_credito: "Fotos: Alexandro Schäfer, fevereiro de 2014. A do Arroio Gontan é de julho de 2014."
+  fotos:
+    - {imagem: arroio-barragem-antiga-2014.jpg, legenda: "Barramento antigo no Arroio Bagé."}
+    - {imagem: arroio-pilares-2014.jpg, legenda: "Pilares no leito do Arroio Bagé."}
+    - {imagem: arroio-urbano-2014.jpg, legenda: "Arroio Bagé na área urbana."}
+    - {imagem: arroio-pedras-2014.jpg, legenda: "Arroio Bagé, trecho com leito de pedra."}
+    - {imagem: arroio-coleta-2014.jpg, legenda: "Coleta de água no Arroio Bagé."}
+    - {imagem: arroio-gontan-2014.jpg, legenda: "Arroio Gontan."}
   resumo: Base única sobre a água do município, com arroios, bacias, barragens, poços e chuva.
   o_que_e: "Um trabalho que reúne, em um só lugar, os dados sobre a água do município: arroios, bacias, barragens, poços e chuva. As primeiras informações abertas ao público são o mapa dos arroios da cidade e a chuva mensal."
   por_que_importa: "A água que abastece a cidade vem de barragens, e os arroios que cruzam os bairros podem transbordar em períodos de chuva intensa. Conhecer o caminho da água e o volume de chuva ajuda a enfrentar os dois problemas."
@@ -193,6 +202,50 @@
   equipe: [Alexandro Gularte Schäfer]
   links:
     - {rotulo: Ver os dados, url: "dados.html"}
+- id: bacia-do-rio-negro
+  nome: "Bacia Hidrográfica do Rio Negro: conhecer para gerenciar"
+  subtitulo: Projeto de extensão da Unipampa sobre a bacia onde fica a cidade de Bagé
+  eixo: recursos-hidricos
+  outros_eixos: [educacao-inovacao, meio-ambiente]
+  tipo: Extensão
+  situacao: Concluído
+  periodo: "2012 a 2025"
+  icone: waves
+  imagem: rio-negro-ponte-2013.jpg
+  legenda: "Ponte sobre o rio Negro. Foto: Alexandro Schäfer, março de 2013."
+  resumo: Projeto de extensão que produziu conhecimento sobre a bacia do rio Negro e o divulgou à população, às prefeituras e ao comitê da bacia.
+  o_que_e: "Um projeto de extensão universitária da Universidade Federal do Pampa (Unipampa), ligado ao projeto de pesquisa \"Desenvolvimento de uma base de dados da bacia hidrográfica do Rio Negro-RS\". A pesquisa analisou os rios, o relevo e o uso da terra na parte brasileira da bacia do rio Negro. A extensão divulgou esse conhecimento à população por meio de palestras, cursos, exposições e seminários. O trabalho também resultou em artigos científicos e em um atlas da bacia, listados no fim desta página."
+  por_que_importa: "Quase metade do município de Bagé fica na bacia do rio Negro, e o Arroio Bagé integra essa bacia. Bacia hidrográfica é a área em que toda a água da chuva escoa para um mesmo rio. Assim, a retirada da mata ou o lançamento de esgoto em um ponto traz consequências para os trechos situados rio abaixo. Por esse motivo, a Política Nacional de Recursos Hídricos (Lei nº 9.433, de 1997) define a bacia como a unidade de gerenciamento da água. Conhecê-la ajuda Bagé a planejar o abastecimento, a se preparar para cheias e estiagens e a participar das decisões sobre o uso da água na região."
+  titulo_detalhes: Como foi o projeto
+  fotos_titulo: O projeto em fotos
+  fotos_credito: "Fotos: Alexandro Schäfer, 2013 e 2014."
+  fotos:
+    - {imagem: rio-negro-leito-2013.jpg, larga: true, legenda: "Rio Negro visto da ponte, março de 2013."}
+    - {imagem: arroio-quebracho-2014.jpg, legenda: "Arroio Quebracho, novembro de 2014."}
+    - {imagem: arroio-quebrachinho-2014.jpg, legenda: "Arroio Quebrachinho, novembro de 2014."}
+    - {imagem: rio-negro-campo-2013.jpg, legenda: "Equipamento de posicionamento por satélite em saída a campo, março de 2013."}
+    - {imagem: rio-negro-mostra-2014.jpg, legenda: "Mostra fotográfica da bacia, novembro de 2014."}
+  descricao:
+    - A parte brasileira da bacia tem cerca de 3.000 km² e abrange, em parte, os municípios de Aceguá, Bagé, Candiota, Dom Pedrito e Hulha Negra. Cerca de dois terços dessa área ficam em Bagé.
+    - O projeto começou no fim de 2012 e terminou em 2025, com a conclusão do Atlas da Bacia Hidrográfica do Rio Negro.
+    - Estudantes de uma escola pública de ensino médio de Bagé também participaram do projeto de pesquisa, aprovado no edital PICMEL, da Fundação de Amparo à Pesquisa do Estado do Rio Grande do Sul (FAPERGS).
+    - O atlas teve apoio da FAPERGS e das pró-reitorias de Extensão e Cultura e de Pesquisa e Pós-Graduação da Unipampa.
+    - Os números de palestras, cursos, saídas a campo e participantes são do artigo publicado em 2016 e não incluem as atividades posteriores.
+  objetivos:
+    - Reunir e produzir conhecimento sobre a bacia, com ênfase em mapas e dados espaciais
+    - Fornecer informações ao comitê de gerenciamento da bacia
+    - Divulgar o conhecimento à população e mostrar a importância de preservar os cursos d'água
+  resultados:
+    - Atlas da Bacia Hidrográfica do Rio Negro, disponível gratuitamente em PDF
+    - Dez palestras, com cerca de 350 pessoas
+    - Doze saídas a campo, com 64 participantes
+    - Cinco cursos de extensão, dois seminários e duas mostras fotográficas e cartográficas
+    - Sistema de informações geográficas da bacia, com mapas de uso da terra
+    - Participação de 21 estudantes de graduação
+  equipe: [Alexandro Gularte Schäfer (coordenação), estudantes de graduação da Unipampa]
+  links:
+    - {rotulo: Abrir o atlas da bacia, url: "https://alexandrogschafer.github.io/atlas-bacia-rio-negro/"}
+    - {rotulo: Ler o artigo sobre o projeto, url: "https://doi.org/10.5212/Rev.Conexao.v.12.i3.0010"}
 - id: pontes-e-viadutos
   nome: Pontes e viadutos de Bagé
   subtitulo: Registro por imagens

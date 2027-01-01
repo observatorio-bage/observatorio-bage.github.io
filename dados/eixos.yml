@@ -38,6 +38,18 @@
   fotos_credito: "Fotos: Alexandro Schäfer, janeiro de 2027."
   fotos:
     - {imagem: plantio-de-arvores.jpg, larga: true, legenda: "Área de reflorestamento em Bagé."}
+  galerias:
+    - fotos_titulo: Lixo e limpeza no Arroio Bagé
+      fotos_credito: "Fotos: Alexandro Schäfer, 2010 (máquina) e fevereiro de 2014 (pneus e galhos)."
+      fotos:
+        - {imagem: arroio-lixo-pneus-2014.jpg, legenda: "Pneus e plástico na margem do arroio."}
+        - {imagem: arroio-lixo-galhos-2014.jpg, legenda: "Lixo preso nos galhos pela água da cheia."}
+        - {imagem: arroio-limpeza.jpg, larga: true, legenda: "Máquina em serviço no leito do arroio, 2010."}
+    - fotos_titulo: Canos na margem do Arroio Gontan
+      fotos_credito: "Fotos: Alexandro Schäfer, junho de 2014. As imagens registram a situação daquele ano, não a atual."
+      fotos:
+        - {imagem: gontan-cano-muro-2014.jpg, legenda: "Cano em um muro, na margem do arroio."}
+        - {imagem: gontan-cano-mata-2014.jpg, legenda: "Cano em meio à vegetação da margem."}
   curto: Uso e cobertura da terra, APPs, áreas verdes e monitoramento ambiental.
   apresentacao: Este eixo reúne estudos sobre monitoramento ambiental, conservação dos recursos naturais e transformações da paisagem do município.
   objetivo: Monitorar, analisar e produzir informações sobre aspectos ambientais de Bagé.

@@ -7,7 +7,7 @@
 {% if p.partes %}<h2>Estudos deste projeto</h2><ul class="simples partes">{% for q in p.partes %}<li><h3><a href="{{ q.id }}.html">{{ q.nome }}</a></h3><p>{{ q.resumo }}</p></li>{% endfor %}</ul>{% endif %}
 {% if p.get('fotos') %}{{ x.galeria(p, raiz) }}{% endif %}
 {% for g in p.get('registros', []) %}<h2>{{ g.titulo }}</h2><p>Registro de {{ g.data }}.</p>{% for s in g.grupos %}<h3>{{ s.titulo }}</h3>{{ x.fotos(s.fotos, raiz) }}{% endfor %}<p class="nota">{{ g.credito }}</p>{% endfor %}
-{% if p.get('registros') %}<h2>Como as fotos foram feitas</h2>{% elif p.get('o_que_e') %}<h2 class="tecnica">Para técnicos e pesquisadores</h2>{% endif %}
+{% if p.get('registros') %}<h2>Como as fotos foram feitas</h2>{% elif p.get('o_que_e') %}<h2 class="tecnica">{{ p.get('titulo_detalhes', 'Sobre o projeto') }}</h2>{% endif %}
 {% for d in p.descricao %}<p>{{ d }}</p>{% endfor %}
 {% if p.get('imagem') and not p.get('registros') %}<figure><img src="{{ raiz }}estatico/img/{{ p.imagem }}" alt="{{ p.legenda }}"><figcaption>{{ p.legenda }}</figcaption></figure>{% endif %}
 {% set h = 'h3' if p.get('o_que_e') else 'h2' %}
@@ -18,6 +18,6 @@
 </div><aside>
 {% if p.get('links') %}<div class="botoes coluna">{% for l in p.links %}<a class="botao{% if not loop.first %} vazado{% endif %}" href="{{ l.url if l.externo else raiz ~ l.url }}">{{ l.rotulo }}{% if l.externo %} {{ icone('external-link') }}{% endif %}</a>{% endfor %}</div>{% endif %}
 {% if p.get('aviso') %}<p class="aviso">{{ p.aviso }}</p>{% endif %}
-<dl><dt>Situação</dt><dd>{{ p.situacao }}</dd><dt>Tipo</dt><dd>{{ p.tipo }}</dd><dt>Eixo</dt><dd><a href="{{ raiz }}eixos/{{ p.eixo }}.html">{{ p.e.nome }}</a></dd><dt>Equipe</dt><dd>{{ p.equipe|join('; ') }}</dd></dl></aside></div></section>
+<dl><dt>Situação</dt><dd>{{ p.situacao }}</dd>{% if p.get('periodo') %}<dt>Período</dt><dd>{{ p.periodo }}</dd>{% endif %}<dt>Tipo</dt><dd>{{ p.tipo }}</dd><dt>Eixo</dt><dd><a href="{{ raiz }}eixos/{{ p.eixo }}.html">{{ p.e.nome }}</a></dd><dt>Equipe</dt><dd>{{ p.equipe|join('; ') }}</dd></dl></aside></div></section>
 {% if p.pubs %}<section class="bloco claro"><div class="caixa"><h2>Publicações</h2><ul class="pubs">{% for b in p.pubs %}{{ x.publicacao(b, raiz) }}{% endfor %}</ul></div></section>{% endif %}
 {% endblock %}
