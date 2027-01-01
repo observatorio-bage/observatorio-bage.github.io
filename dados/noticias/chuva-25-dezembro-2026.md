@@ -52,7 +52,7 @@ O solo já úmido pelas chuvas anteriores é uma explicação provável para a r
 
 ## Efeitos na cidade
 
-O arroio transbordou e inundou casas no bairro Castro Alves, e houve alagamentos em outros bairros, [segundo a MetSul](https://metsul.com/2026-12-25-chuva-rs-alagamentos/). Em 29 de dezembro, a Prefeitura [decretou situação de emergência](https://jornalminuano.com.br/noticia/2026/12/29/prefeitura-de-bage-decreta-situacao-de-emergencia) por 180 dias, conforme o Jornal Minuano.
+Houve alagamentos em vários bairros de Bagé. Em 29 de dezembro, a Prefeitura [decretou situação de emergência](https://jornalminuano.com.br/noticia/2026/12/29/prefeitura-de-bage-decreta-situacao-de-emergencia) por 180 dias, conforme o Jornal Minuano.
 
 ## Limites dos dados
 
