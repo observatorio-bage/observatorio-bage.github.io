@@ -1,7 +1,7 @@
 # Eventos climáticos extremos em Bagé, do mais recente para o mais antigo. Aparecem na página do eixo e na planilha.
 # tipo: Enxurrada | Chuva intensa | Granizo | Vendaval | Estiagem
 # Todo evento precisa de pelo menos uma fonte com link.
-atualizado: 31 de dezembro de 2026
+atualizado: 1º de janeiro de 2027
 
 eventos:
   - inicio: 2026-12-25
@@ -123,6 +123,21 @@ eventos:
     texto: A chuva danificou 298 km de estradas rurais, prejudicou as lavouras e deixou 115 alunos sem transporte escolar.
     fontes:
       - {nome: Atlas Digital de Desastres, url: "https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml"}
+  - inicio: 2015-10-20
+    quando: 20 de outubro de 2015
+    tipo: Enxurrada
+    titulo: Cheia do Arroio Bagé
+    texto: O Arroio Bagé transbordou e cerca de 40 casas foram alagadas. A Defesa Civil do município registrou 85 mm de chuva entre 5h e 9h. Uma escola de educação infantil ficou alagada e suspendeu as aulas.
+    fotos_credito: "Fotos: Alexandro Schäfer, outubro de 2015."
+    fotos:
+      - {imagem: cheia-2015-castelo.jpg, legenda: "Rua alagada, no Jardim do Castelo."}
+      - {imagem: cheia-2015-rua-alagada.jpg, legenda: "Rua alagada, no Jardim do Castelo."}
+      - {imagem: cheia-2015-arroio.jpg, legenda: "Arroio Bagé fora do leito."}
+      - {imagem: cheia-2015-ponte.jpg, legenda: "Arroio Bagé com nível elevado, junto a uma ponte."}
+    fontes:
+      - {nome: Correio do Povo, url: "https://www.correiodopovo.com.br/not%C3%ADcias/geral/arroio-bag%C3%A9-transborda-e-alaga-cerca-de-40-casas-no-munic%C3%ADpio-1.185570"}
+      - {nome: GZH, url: "https://gauchazh.clicrbs.com.br/geral/noticia/2015/10/em-quatro-horas-chuva-em-bage-atinge-60-da-media-mensal-4882451.html"}
+      - {nome: G1, url: "https://g1.globo.com/rs/rio-grande-do-sul/noticia/2015/10/area-de-instabilidade-avanca-pelo-rs-e-causa-chuva-forte-e-alagamentos.html"}
   - inicio: 2015-07-19
     quando: 19 de julho de 2015
     tipo: Enxurrada
@@ -195,15 +210,8 @@ eventos:
     fontes:
       - {nome: Atlas Digital de Desastres, url: "https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml"}
 
-# Fotos de cheias que não estão na lista acima por falta de fonte sobre o evento.
+# Fotos de ruas alagadas em dias que não estão na lista acima.
 galerias:
-  - fotos_titulo: Cheia do Arroio Bagé em outubro de 2015
-    fotos_credito: "Fotos: Alexandro Schäfer, outubro de 2015."
-    fotos:
-      - {imagem: cheia-2015-castelo.jpg, legenda: "Rua alagada, no Jardim do Castelo."}
-      - {imagem: cheia-2015-rua-alagada.jpg, legenda: "Rua alagada, no Jardim do Castelo."}
-      - {imagem: cheia-2015-arroio.jpg, legenda: "Arroio Bagé fora do leito."}
-      - {imagem: cheia-2015-ponte.jpg, legenda: "Arroio Bagé com nível elevado, junto a uma ponte."}
   - fotos_titulo: Outros registros de ruas alagadas
     fotos_credito: "Fotos: Alexandro Schäfer."
     fotos:
