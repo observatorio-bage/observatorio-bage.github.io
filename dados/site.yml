@@ -24,8 +24,8 @@ novidades:
 
 # Foto da página Sobre
 foto_sobre:
-  imagem: catedral-sao-sebastiao.jpg
-  legenda: "Catedral São Sebastião e Praça da Matriz. Foto: Alexandro Gularte Schäfer, janeiro de 2027."
+  imagem: entrada-de-bage.jpg
+  legenda: "Portal de entrada de Bagé, com a cidade ao fundo. Foto: Alexandro Gularte Schäfer, janeiro de 2027."
 
 historia:
   - {quando: "2024", titulo: "Mananciais de Bagé", texto: "Pesquisa sobre as fontes de água potável do município com geotecnologias, a partir da bacia da Barragem da Arvorezinha."}
