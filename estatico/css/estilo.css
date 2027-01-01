@@ -20,7 +20,7 @@ svg[aria-hidden]{width:1.15em;height:1.15em;flex:none}
 .marca b{display:block;white-space:nowrap;font:800 1.05rem/1.2 Montserrat,sans-serif}.marca small{font-size:.7rem;font-weight:600;color:var(--marinho);white-space:nowrap}
 nav#menu{display:flex;gap:1.6rem}
 nav#menu a{font:600 .86rem/1 Montserrat,sans-serif;color:var(--marinho);text-decoration:none;padding:.7rem 0;border-bottom:3px solid transparent;white-space:nowrap}
-nav#menu a:hover,nav#menu a[aria-current],nav#menu a.secao{color:var(--verde);border-color:var(--verde)}
+nav#menu a:hover{color:var(--verde)}nav#menu a[aria-current],nav#menu a.secao{color:var(--verde);border-color:var(--verde)}
 .menu-botao{display:none;align-items:center;gap:.4rem;background:none;border:1px solid var(--linha);border-radius:6px;padding:.55rem .8rem;font:600 .9rem Montserrat,sans-serif;color:var(--marinho)}
 .abertura{position:relative;background:linear-gradient(90deg,#fff 30%,#e3f1f7)}
 .abertura-texto{position:relative;max-width:470px;padding:1.6rem 0 1.4rem}.abertura-texto p:last-child{margin:0;font-size:.95rem}
@@ -98,3 +98,4 @@ summary{cursor:pointer;font-weight:600;color:var(--verde);padding:.4rem 0}.campo
 @media(max-width:360px){.topo .marca small{display:none}.topo .marca .marca-svg{width:34px}.topo .marca b{font-size:.8rem}.menu-botao{padding-inline:.5rem}}
 .abre{font-size:1.08rem}.tecnica{border-top:1px solid var(--linha);padding-top:1.6rem}.partes h3{margin:0 0 .2rem}.partes p{margin:0}.grupo+.grupo{margin-top:2.6rem}
 .lista-titulo{font-size:1rem;margin-bottom:.5rem}.lista-arroios{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.5rem}.lista-arroios button{flex:1 1 auto;display:flex;justify-content:space-between;gap:.6rem;background:#fff;border:1px solid #9fb3ba;border-radius:6px;padding:.5rem .7rem;font:600 .88rem "Open Sans",sans-serif;color:var(--marinho);cursor:pointer}.lista-arroios small{font-weight:400;color:var(--texto);white-space:nowrap}.lista-arroios [aria-pressed=true]{border-color:#c2570c;box-shadow:inset 0 0 0 1px #c2570c}.legenda .tracejado{height:0;border-top:2px dashed #0f6b5c}
+.pessoas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:1.2rem;margin-bottom:2.6rem}.pessoa{display:flex;gap:1.2rem;border:1px solid var(--linha);border-radius:8px;padding:1.3rem}.pessoa>div{min-width:0}.pessoa h3{margin-bottom:.3rem}.pessoa p{margin:0 0 .3rem}.pessoa img,.iniciais{width:96px;height:96px;flex:none;border-radius:50%;object-fit:cover}.iniciais{display:grid;place-items:center;background:var(--claro);color:var(--verde);font:700 1.7rem Montserrat,sans-serif}

@@ -26,3 +26,7 @@
   <a href="mapas.html"><b>526 km</b><span>de vias urbanas mapeadas</span></a>
   <a href="projetos/geovias.html"><b>63%</b><span>dessa extensão sem pavimento</span></a>
 {% endmacro %}
+{% macro pessoa(i) %}
+<article class="pessoa">{% if i.get('foto') %}<img src="estatico/img/{{ i.foto }}" alt="Foto de {{ i.nome }}" width="96" height="96" loading="lazy">{% else %}<span class="iniciais" aria-hidden="true">{{ i.nome.split()[0][0] }}{{ i.nome.split()[-1][0] }}</span>{% endif %}
+<div><h3>{{ i.nome }}</h3><p>{{ i.papel }}</p>{% if i.get('area') %}<p><b>Área:</b> {{ i.area }}</p>{% endif %}{% if i.get('links') %}<p class="ligacoes">{% for n, u in i.links.items() %}<a href="{{ u }}">{{ n }}</a>{% endfor %}</p>{% endif %}</div></article>
+{% endmacro %}

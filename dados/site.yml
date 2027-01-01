@@ -39,6 +39,7 @@ instituicoes:
   - {nome: "Departamento de Água e Esgoto de Bagé (DAEB)", papel: "Parceiro nos trabalhos sobre segurança hídrica."}
   - {nome: "GAIT", papel: "Grupo de Pesquisa em Análise Espacial e Inteligência Territorial, certificado pelo CNPq.", link: "https://alexandrogschafer.github.io/site-gait/"}
 
+# Campos de cada pessoa da equipe atual: nome, papel e, se houver, area, foto (arquivo em estatico/img) e links.
 equipe:
   coordenacao:
     - {nome: "Alexandro Gularte Schäfer", papel: "Coordenador. Professor da Unipampa, Campus Bagé, e líder do GAIT.", links: {Lattes: "http://lattes.cnpq.br/0395790058174680", ORCID: "https://orcid.org/0000-0001-8700-0860", GitHub: "https://github.com/Alexandrogschafer"}}
