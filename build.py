@@ -100,12 +100,15 @@ def gravar_planilha(camada, abas, endereco):
     livro.save(SAIDA / "estatico/dados" / camada["planilha"])
 
 
-def reduzir(origem, destino, largura, qualidade=75):
-    """Grava uma versão WebP leve de uma imagem de estatico/img."""
+def reduzir(origem, destino, largura, qualidade=75, miniatura=False):
+    """Grava uma versão WebP leve de uma imagem de estatico/img, com a autoria gravada no original. A miniatura sai sem a faixa da marca d'água."""
     with Image.open(RAIZ / "estatico/img" / origem) as im:
+        autoria = {k: im.info[k] for k in ("exif", "xmp")} if im.info.get("xmp") else {}
         im = im.convert("RGB")
+        if miniatura and autoria:
+            im = im.crop((0, 0, im.width, round(im.height * .84)))
         largura = min(largura, im.width)
-        im.resize((largura, round(im.height * largura / im.width)), Image.LANCZOS).save(SAIDA / "estatico/img" / destino, quality=qualidade, method=6)
+        im.resize((largura, round(im.height * largura / im.width)), Image.LANCZOS).save(SAIDA / "estatico/img" / destino, quality=qualidade, method=6, **autoria)
 
 
 def gravar_mapa_do_site(endereco):
@@ -209,7 +212,7 @@ def gerar():
     for p in projetos:
         if p.get("imagem"):
             p["miniatura"] = "mini-" + Path(p["imagem"]).stem + ".webp"
-            reduzir(p["imagem"], p["miniatura"], 640)
+            reduzir(p["imagem"], p["miniatura"], 640, miniatura=True)
 
     arroios = {f["properties"]["arroio"]: f["properties"]["extensao_km"] for f in json.loads((RAIZ / "estatico/dados/arroios_bage.geojson").read_text(encoding="utf-8"))["features"]}
     env = Environment(loader=FileSystemLoader(RAIZ / "modelos"), autoescape=select_autoescape(), undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
