@@ -8,10 +8,9 @@ eventos:
     quando: 25 de dezembro de 2026
     tipo: Enxurrada
     titulo: Enxurrada de Natal
-    texto: O Arroio Bagé transbordou no bairro Castro Alves e houve alagamentos em outros bairros, segundo a imprensa. A Prefeitura decretou situação de emergência por 180 dias.
+    texto: Houve alagamentos em vários bairros de Bagé. A Prefeitura decretou situação de emergência por 180 dias.
     fontes:
       - {nome: Jornal Minuano, url: "https://www.jornalminuano.com.br/noticia/2026/12/29/prefeitura-de-bage-decreta-situacao-de-emergencia"}
-      - {nome: MetSul, url: "https://metsul.com/2026-12-25-chuva-rs-alagamentos/"}
   - inicio: 2026-07-17
     quando: 17 a 20 de julho de 2026
     tipo: Vendaval
