@@ -44,6 +44,8 @@
   situacao: Em andamento
   destaque: true
   icone: droplets
+  imagem: arroio-bage.jpg
+  legenda: "Arroio Bagé na área urbana. Foto: Alexandro Gularte Schäfer, janeiro de 2027."
   resumo: Base única sobre a água do município, com arroios, bacias, barragens, poços e chuva.
   o_que_e: "Um trabalho que junta, em um só lugar, os dados sobre a água do município: arroios, bacias, barragens, poços e chuva. A primeira parte aberta ao público é o mapa dos arroios da cidade e a chuva de cada mês."
   por_que_importa: "A água que abastece a cidade vem de barragens, e os arroios que cruzam os bairros podem transbordar quando chove muito. Saber por onde a água passa e quanto chove ajuda a cuidar dos dois problemas."
@@ -168,6 +170,8 @@
   situacao: Em andamento
   destaque: true
   icone: map-pinned
+  imagem: centro-de-bage.jpg
+  legenda: "Vista aérea do centro de Bagé. Foto: Alexandro Gularte Schäfer, janeiro de 2027."
   resumo: Reúne e organiza dados sobre o município para apoiar o planejamento do território.
   o_que_e: "Um trabalho de reunir, conferir e organizar dados sobre o município, como população, economia, limites e ruas."
   por_que_importa: "Planejar o crescimento da cidade exige saber como ela é hoje. Aqui, esses dados ficam disponíveis para qualquer pessoa, com a fonte indicada."

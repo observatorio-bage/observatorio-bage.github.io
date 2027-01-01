@@ -54,6 +54,9 @@ def conferir(eixos, projetos, pubs, eventos):
                 erros.append(f"projeto {p['id']}: eixo desconhecido '{e}'")
         if p.get("imagem") and not (RAIZ / "estatico/img" / p["imagem"]).exists():
             erros.append(f"projeto {p['id']}: imagem não encontrada '{p['imagem']}'")
+    for e in eixos:
+        if e.get("imagem") and not (RAIZ / "estatico/img" / e["imagem"]).exists():
+            erros.append(f"eixo {e['id']}: imagem não encontrada '{e['imagem']}'")
     for b in pubs:
         if b.get("projeto") and b["projeto"] not in ids_p:
             erros.append(f"publicação '{b['titulo']}': projeto desconhecido '{b['projeto']}'")
@@ -202,7 +205,7 @@ def gerar():
     (SAIDA / ".nojekyll").write_text("")
     gravar_dados(ind, camadas, eventos, chuva, site["endereco"])
     for largura in (900, 1600):
-        reduzir("abertura.png", f"abertura-{largura}.webp", largura, 68)
+        reduzir("abertura.jpg", f"abertura-{largura}.webp", largura, 68)
     for p in projetos:
         if p.get("imagem"):
             p["miniatura"] = "mini-" + Path(p["imagem"]).stem + ".webp"
